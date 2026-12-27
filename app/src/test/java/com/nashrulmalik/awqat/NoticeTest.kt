@@ -257,7 +257,7 @@ class NoticeTest {
         notice.sync(start(Prayer.DHUHR))
         assertEquals(
             "Ayo sholat Dzuhur, Malik. Di awal siang ini pintu-pintu langit dibuka (HR Tirmidzi). " +
-                "Saya bantu senyapkan HP-mu selama 35 menit, ya 😊",
+                "Saya bantu senyapkan HP-mu selama 35 menit, yaa 😊",
             body,
         )
         notice.sync(start(Prayer.DHUHR, 9))

@@ -102,16 +102,16 @@
     <string-array name="greet_silent">
         <item>HP-mu sudah saya senyapkan %s, jadi aman 👌</item>
         <item>Biar tenang, HP-mu saya senyapkan %s 🤫</item>
-        <item>Saya bantu senyapkan HP-mu selama %s, ya 😊</item>
+        <item>Saya bantu senyapkan HP-mu selama %s, yaa 😊</item>
         <item>Soal HP, biar saya senyapkan %s 👍</item>
-        <item>HP-mu saya jaga tetap senyap selama %s.</item>
+        <item>Seperti biasa, HP-mu saya jaga tetap senyap selama %s.</item>
     </string-array>
     <string-array name="greet_vibrate">
         <item>HP-mu sudah saya ubah ke mode getar %s, jadi aman 👌</item>
         <item>Biar tenang, HP-mu saya jadikan getar saja selama %s 📳</item>
-        <item>Saya bantu ubah HP-mu ke mode getar selama %s, ya 😊</item>
+        <item>Saya bantu ubah HP-mu ke mode getar selama %s, yaa 😊</item>
         <item>Soal HP, biar saya atur ke mode getar %s 👍</item>
-        <item>HP-mu saya jaga dalam mode getar selama %s.</item>
+        <item>Seperti biasa, HP-mu saya jaga dalam mode getar selama %s.</item>
     </string-array>
     <string-array name="greet_closing">
         <item>Semoga dimudahkan 🤲</item>
