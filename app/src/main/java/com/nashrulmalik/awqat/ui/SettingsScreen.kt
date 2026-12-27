@@ -219,10 +219,7 @@ fun SettingsScreen(settings: Settings, now: Instant, update: ((Settings) -> Sett
     val close = { dialog = null }
     when (dialog) {
         null -> Unit
-        Dialog.LOCATION -> LocationDialog(close) { place ->
-            update { it.copy(place = place, placeIsGuess = false, phoneZone = TimeZone.getDefault().id) }
-            close()
-        }
+        Dialog.LOCATION -> LocationDialog(close, update)
         Dialog.METHOD -> ChoiceDialog(
             R.string.method,
             listOf<Pair<Method?, String>>(null to stringResource(R.string.automatic, settings.autoMethod.label)) +
@@ -511,14 +508,18 @@ private fun AdjustDialog(
 private fun plain(s: String) = Normalizer.normalize(s, Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "")
     .replace('ة', 'ه').replace('ى', 'ي').lowercase()
 
+/** Lets the user take the phone's location or choose a city. */
 @Composable
-private fun LocationDialog(close: () -> Unit, onPick: (Place) -> Unit) {
+internal fun LocationDialog(close: () -> Unit, update: ((Settings) -> Settings) -> Unit) {
     AlertDialog(
         onDismissRequest = close,
         confirmButton = { TextButton(close) { Text(stringResource(R.string.close)) } },
         title = { Text(stringResource(R.string.location)) },
         text = {
-            PlacePicker(onPick)
+            PlacePicker { place ->
+                update { it.copy(place = place, placeIsGuess = false, phoneZone = TimeZone.getDefault().id) }
+                close()
+            }
         },
     )
 }

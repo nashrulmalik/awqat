@@ -64,7 +64,7 @@ import kotlin.math.roundToInt
 private const val NEAR_KM = 10
 
 @Composable
-fun QiblaScreen(settings: Settings, openSettings: () -> Unit) {
+fun QiblaScreen(settings: Settings, openLocation: () -> Unit) {
     val context = LocalContext.current
     val view = LocalView.current
     val reading = remember { mutableStateOf<CompassReading?>(null) }
@@ -75,7 +75,7 @@ fun QiblaScreen(settings: Settings, openSettings: () -> Unit) {
         compass.start()
         onPauseOrDispose { compass.stop() }
     }
-    QiblaContent(settings, compass.available, reading, openSettings)
+    QiblaContent(settings, compass.available, reading, openLocation)
 }
 
 private enum class Hint(val text: Int) {
@@ -87,7 +87,7 @@ fun QiblaContent(
     settings: Settings,
     hasCompass: Boolean,
     reading: State<CompassReading?>,
-    openSettings: () -> Unit,
+    openLocation: () -> Unit,
 ) {
     val formats = rememberFormats()
     val place = settings.place
@@ -106,7 +106,7 @@ fun QiblaContent(
             )
         }
         if (settings.placeIsGuess) {
-            ActionCard(stringResource(R.string.location_guess), stringResource(R.string.location), onClick = openSettings)
+            ActionCard(stringResource(R.string.location_guess), stringResource(R.string.location), onClick = openLocation)
         }
         if (distance < NEAR_KM) {
             Notice(R.string.qibla_near)

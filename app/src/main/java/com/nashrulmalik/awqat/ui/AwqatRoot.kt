@@ -66,7 +66,9 @@ fun AwqatRoot(
     var tab by rememberSaveable { mutableStateOf(startTab) }
     var editing by rememberSaveable { mutableStateOf<PrayerAlarm?>(null) }
     var yearPrayer by rememberSaveable { mutableStateOf(startPrayer) }
+    var locating by rememberSaveable { mutableStateOf(false) }
     val update: ((Settings) -> Settings) -> Unit = { change -> store.updateAndRefresh(context, change) }
+    if (locating) LocationDialog({ locating = false }, update)
 
     BackHandler(enabled = tab != Tab.TODAY) { tab = Tab.TODAY }
     Scaffold(
@@ -91,12 +93,12 @@ fun AwqatRoot(
             when (tab) {
                 Tab.TODAY -> TodayScreen(
                     settings, now, update,
-                    openSettings = { tab = Tab.SETTINGS },
+                    openLocation = { locating = true },
                     openYear = { yearPrayer = it; tab = Tab.YEAR },
                 )
                 Tab.YEAR -> YearScreen(settings, now, yearPrayer, { yearPrayer = it }, update)
                 Tab.ALARM -> AlarmScreen(settings, now, update) { editing = it }
-                Tab.QIBLA -> QiblaScreen(settings) { tab = Tab.SETTINGS }
+                Tab.QIBLA -> QiblaScreen(settings) { locating = true }
                 Tab.SETTINGS -> SettingsScreen(settings, now, update)
             }
         }

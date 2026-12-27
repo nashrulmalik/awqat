@@ -51,6 +51,7 @@ import com.nashrulmalik.awqat.ui.languagesByName
 import com.nashrulmalik.awqat.ui.TodayScreen
 import com.nashrulmalik.awqat.widget.PrayerWidget
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -61,6 +62,7 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowAlarmManager
+import org.robolectric.shadows.ShadowDialog
 import java.io.File
 import java.time.DayOfWeek
 import java.time.Duration
@@ -343,6 +345,18 @@ class ScreenshotTest {
         }
         compose.onNodeWithText("المدينة المنورة").performClick()
         assertEquals("Madinah", picked?.name)
+    }
+
+    @Test @Config(qualifiers = "in-w392dp-h750dp-xhdpi")
+    fun thePlaceOnTheFirstPageOpensThePicker() {
+        settings()
+        compose.setContent { AwqatTheme { AwqatRoot(Tab.TODAY, clock = { evening }) } }
+        assertNull(ShadowDialog.getLatestDialog())
+        compose.onNodeWithText("Yogyakarta").performClick()
+        // Robolectric never comes to rest with a text field in a dialog, so look at the window only.
+        compose.mainClock.autoAdvance = false
+        repeat(5) { compose.mainClock.advanceTimeByFrame() }
+        assertTrue(ShadowDialog.getLatestDialog()!!.isShowing)
     }
 
     @Test @Config(qualifiers = "in-w392dp-h1300dp-xhdpi")

@@ -42,6 +42,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.nashrulmalik.awqat.R
 import com.nashrulmalik.awqat.core.Prayer
@@ -59,7 +60,7 @@ fun TodayScreen(
     settings: Settings,
     now: Instant,
     update: ((Settings) -> Settings) -> Unit,
-    openSettings: () -> Unit,
+    openLocation: () -> Unit,
     openYear: (Prayer?) -> Unit,
 ) {
     val formats = rememberFormats()
@@ -76,7 +77,7 @@ fun TodayScreen(
     ) {
         Column(Modifier.padding(horizontal = 4.dp)) {
             Row(
-                Modifier.clip(MaterialTheme.shapes.medium).clickable(onClick = openSettings).padding(vertical = 4.dp),
+                Modifier.clip(MaterialTheme.shapes.medium).clickable(role = Role.Button, onClick = openLocation).padding(vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(painterResource(R.drawable.ic_location), null, Modifier.size(24.dp), MaterialTheme.colorScheme.primary)
@@ -90,13 +91,13 @@ fun TodayScreen(
             )
         }
         if (settings.placeIsGuess) {
-            ActionCard(stringResource(R.string.location_guess), stringResource(R.string.location), onClick = openSettings)
+            ActionCard(stringResource(R.string.location_guess), stringResource(R.string.location), onClick = openLocation)
         }
         if (settings.hasTravelled()) {
             ActionCard(
                 stringResource(R.string.zone_changed), stringResource(R.string.location),
                 dismiss = { update { it.copy(phoneZone = TimeZone.getDefault().id) } },
-                onClick = openSettings,
+                onClick = openLocation,
             )
         }
 
