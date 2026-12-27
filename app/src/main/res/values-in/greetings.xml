@@ -2,7 +2,7 @@
 <!-- Only English and Indonesian; see Greeting.kt. [ name] and [, name] vanish while there is no name. -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="greeting">Asisten pengingat</string>
-    <string name="greeting_desc">Menyapa dan mengajakmu mendirikan sholat, dengan kalimat yang selalu berganti.</string>
+    <string name="greeting_desc">Menyapa dan mengajakmu mendirikan sholat.</string>
     <string name="nickname">Saya panggil kamu siapa?</string>
     <string name="nickname_empty">Belum diisi</string>
     <string-array name="greet_fajr">
