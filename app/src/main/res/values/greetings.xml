@@ -122,4 +122,59 @@
         <item>May your heart be at ease.</item>
         <item>See you at the next prayer.</item>
     </string-array>
+
+    <!-- Paraphrased from the Quran and hadith. Each has its reference; check it before changing the wording. -->
+    <string-array name="greet_reason_fajr">
+        <item>Let\'s pray Fajr[, name]. The angels witness it (Quran 17:78).</item> <!-- QS 17:78; Bukhari 555, Muslim 632 -->
+        <item>Let\'s pray Fajr[, name]. Whoever prays it is under Allah\'s protection (Muslim).</item> <!-- Muslim 657 -->
+        <item>It\'s Fajr[, name]. The two rak\'ahs before it are better than the world and all it holds (Muslim).</item> <!-- Muslim 725 -->
+        <item>Let\'s pray Fajr[, name]. Paradise is promised to those who pray Fajr and Asr (Bukhari and Muslim).</item> <!-- Bukhari 574, Muslim 635 -->
+        <item>Fajr has begun[, name]. Praying it in congregation is like praying the whole night (Muslim).</item> <!-- Muslim 656 -->
+        <item>Time to get up[, name]. If people knew the reward of Fajr in congregation, they would come even crawling (Bukhari).</item> <!-- Bukhari 615 -->
+    </string-array>
+    <string-array name="greet_reason_dhuhr">
+        <item>Let\'s pray Dhuhr[, name]. The gates of heaven open as the sun starts to decline (Tirmidhi).</item> <!-- Tirmidhi 478 -->
+        <item>It\'s Dhuhr[, name]. The deed Allah loves most is prayer at its time (Bukhari).</item> <!-- Bukhari 527 -->
+        <item>If today feels heavy[, name], seek help through patience and prayer (Quran 2:45). It\'s Dhuhr.</item> <!-- QS 2:45 -->
+        <item>Let\'s pray Dhuhr[, name]. The five prayers are like bathing in a river five times a day: they wash sins away (Bukhari and Muslim).</item> <!-- Bukhari 528, Muslim 667 -->
+        <item>Let\'s pause to remember Allah[, name]. That is what prayer is for (Quran 20:14). It\'s Dhuhr.</item> <!-- QS 20:14 -->
+        <item>Dhuhr has begun[, name]. The sunnah around it is part of the 12 rak\'ahs that earn a house in Paradise (Muslim and Tirmidhi).</item> <!-- Muslim 728, Tirmidhi 415 -->
+    </string-array>
+    <string-array name="greet_reason_asr">
+        <item>Let\'s pray Asr[, name]. The angels of the night and the day meet at this time (Bukhari and Muslim).</item> <!-- Bukhari 555, Muslim 632 -->
+        <item>It\'s Asr[, name]. Paradise is promised to those who pray Fajr and Asr (Bukhari and Muslim).</item> <!-- Bukhari 574, Muslim 635 -->
+        <item>Let\'s guard our Asr[, name]. Allah asks us to take special care of the middle prayer (Quran 2:238).</item> <!-- QS 2:238 -->
+        <item>Asr has begun[, name]. The deed Allah loves most is prayer at its time (Bukhari).</item> <!-- Bukhari 527 -->
+        <item>Let\'s pray Asr first[, name]. Prayer keeps us from indecency and wrongdoing (Quran 29:45).</item> <!-- QS 29:45 -->
+        <item>Tired today[, name]? Seek help through patience and prayer (Quran 2:45). It\'s Asr.</item> <!-- QS 2:45 -->
+    </string-array>
+    <string-array name="greet_reason_maghrib">
+        <item>Let\'s not delay Maghrib[, name]. This ummah stays upon good as long as it does not put Maghrib off (Abu Dawud).</item> <!-- Abu Dawud 418 -->
+        <item>It\'s Maghrib[, name]. The deed Allah loves most is prayer at its time (Bukhari).</item> <!-- Bukhari 527 -->
+        <item>Let\'s pray Maghrib[, name]. The two rak\'ahs after it are part of the 12 that earn a house in Paradise (Muslim and Tirmidhi).</item> <!-- Muslim 728, Tirmidhi 415 -->
+        <item>Maghrib has begun[, name]. The five prayers wipe out the minor sins between them (Muslim).</item> <!-- Muslim 233 -->
+        <item>Let\'s end the day by remembering Allah[, name]. That is what prayer is for (Quran 20:14).</item> <!-- QS 20:14 -->
+        <item>Let\'s pray Maghrib[, name]. The five prayers are like bathing in a river five times a day: they wash sins away (Bukhari and Muslim).</item> <!-- Bukhari 528, Muslim 667 -->
+    </string-array>
+    <string-array name="greet_reason_isha">
+        <item>Let\'s pray Isha[, name]. Praying it in congregation is like praying half the night (Muslim).</item> <!-- Muslim 656 -->
+        <item>It\'s Isha[, name]. Those who walk to the mosque in the dark are promised perfect light on the Last Day (Abu Dawud).</item> <!-- Abu Dawud 561 -->
+        <item>Isha has begun[, name]. If people knew the reward of Isha in congregation, they would come even crawling (Bukhari).</item> <!-- Bukhari 615 -->
+        <item>Let\'s close the day with Isha[, name]. The five prayers wipe out the minor sins between them (Muslim).</item> <!-- Muslim 233 -->
+        <item>Let\'s pray Isha[, name]. The two rak\'ahs after it are part of the 12 that earn a house in Paradise (Muslim and Tirmidhi).</item> <!-- Muslim 728, Tirmidhi 415 -->
+        <item>Is something still on your mind[, name]? Seek help through patience and prayer (Quran 2:45). It\'s Isha.</item> <!-- QS 2:45 -->
+    </string-array>
+    <string-array name="greet_reason_jumuah">
+        <item>Jumu\'ah time has begun[, name]. Friday is the best day the sun rises on (Muslim).</item> <!-- Muslim 854 -->
+        <item>It\'s time for Jumu\'ah[, name]. This day holds an hour in which prayers are answered (Bukhari).</item> <!-- Bukhari 935 -->
+        <item>Jumu\'ah time is here[, name]. From one Friday to the next, the minor sins between them are wiped out (Muslim).</item> <!-- Muslim 233 -->
+    </string-array>
+    <string-array name="greet_reason_ramadan_fajr">
+        <item>Let\'s begin the fast with Fajr[, name]. The angels witness it (Quran 17:78).</item> <!-- QS 17:78; Bukhari 555, Muslim 632 -->
+        <item>It\'s Fajr[, name]. From one Ramadan to the next, the minor sins between them are wiped out (Muslim).</item> <!-- Muslim 233 -->
+    </string-array>
+    <string-array name="greet_reason_ramadan_maghrib">
+        <item>It\'s Maghrib[, name]. The fasting person has two joys, and one of them is breaking the fast (Bukhari).</item> <!-- Bukhari 1904 -->
+        <item>Enjoy your iftar[, name]. Then let\'s pray Maghrib: prayer at its time is what Allah loves most (Bukhari).</item> <!-- Bukhari 527 -->
+    </string-array>
 </resources>

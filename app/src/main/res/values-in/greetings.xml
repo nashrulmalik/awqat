@@ -122,4 +122,59 @@
         <item>Semoga hatimu tenang.</item>
         <item>Sampai jumpa di waktu sholat berikutnya.</item>
     </string-array>
+
+    <!-- Paraphrased from the Quran and hadith. Each has its reference; check it before changing the wording. -->
+    <string-array name="greet_reason_fajr">
+        <item>Ayo kita sholat Subuh[, name]. Disaksikan malaikat, lho (QS Al-Isra: 78).</item> <!-- QS 17:78; Bukhari 555, Muslim 632 -->
+        <item>Yuk sholat Subuh[, name]. Siapa yang sholat Subuh, ia berada dalam jaminan Allah (HR Muslim).</item> <!-- Muslim 657 -->
+        <item>Sudah Subuh[, name]. Dua rakaat sebelum Subuh lebih baik daripada dunia dan seisinya (HR Muslim).</item> <!-- Muslim 725 -->
+        <item>Ayo sholat Subuh[, name]. Yang menjaga Subuh dan Ashar dijanjikan surga (HR Bukhari dan Muslim).</item> <!-- Bukhari 574, Muslim 635 -->
+        <item>Subuh sudah masuk[, name]. Subuh berjamaah pahalanya seperti sholat semalam penuh (HR Muslim).</item> <!-- Muslim 656 -->
+        <item>Yuk bangun[, name]. Andai orang tahu keutamaan Subuh berjamaah, mereka akan datang walau merangkak (HR Bukhari).</item> <!-- Bukhari 615 -->
+    </string-array>
+    <string-array name="greet_reason_dhuhr">
+        <item>Ayo sholat Dzuhur[, name]. Di awal siang ini pintu-pintu langit dibuka (HR Tirmidzi).</item> <!-- Tirmidhi 478 -->
+        <item>Sudah Dzuhur[, name]. Amalan yang paling dicintai Allah adalah sholat pada waktunya (HR Bukhari).</item> <!-- Bukhari 527 -->
+        <item>Kalau harimu terasa berat[, name], mintalah pertolongan dengan sabar dan sholat (QS Al-Baqarah: 45). Sudah Dzuhur.</item> <!-- QS 2:45 -->
+        <item>Yuk sholat Dzuhur[, name]. Sholat lima waktu itu seperti mandi di sungai lima kali sehari, dosa pun luruh (HR Bukhari dan Muslim).</item> <!-- Bukhari 528, Muslim 667 -->
+        <item>Jeda sejenak untuk mengingat Allah[, name]. Untuk itulah sholat didirikan (QS Thaha: 14). Sudah Dzuhur.</item> <!-- QS 20:14 -->
+        <item>Dzuhur sudah masuk[, name]. Sunnah sebelum dan sesudahnya termasuk 12 rakaat yang dijanjikan rumah di surga (HR Muslim dan Tirmidzi).</item> <!-- Muslim 728, Tirmidhi 415 -->
+    </string-array>
+    <string-array name="greet_reason_asr">
+        <item>Ayo sholat Ashar[, name]. Malaikat malam dan siang bertemu di waktu ini (HR Bukhari dan Muslim).</item> <!-- Bukhari 555, Muslim 632 -->
+        <item>Sudah Ashar[, name]. Yang menjaga Subuh dan Ashar dijanjikan surga (HR Bukhari dan Muslim).</item> <!-- Bukhari 574, Muslim 635 -->
+        <item>Yuk jaga sholat Ashar[, name]. Allah berpesan khusus agar kita menjaga sholat wustha (QS Al-Baqarah: 238).</item> <!-- QS 2:238 -->
+        <item>Ashar sudah masuk[, name]. Amalan yang paling dicintai Allah adalah sholat pada waktunya (HR Bukhari).</item> <!-- Bukhari 527 -->
+        <item>Ayo sholat Ashar dulu[, name]. Sholat mencegah kita dari perbuatan keji dan mungkar (QS Al-Ankabut: 45).</item> <!-- QS 29:45 -->
+        <item>Lelah hari ini[, name]? Mintalah pertolongan dengan sabar dan sholat (QS Al-Baqarah: 45). Sudah Ashar.</item> <!-- QS 2:45 -->
+    </string-array>
+    <string-array name="greet_reason_maghrib">
+        <item>Yuk segerakan Maghrib[, name]. Umat ini tetap dalam kebaikan selama tidak menunda Maghrib (HR Abu Dawud).</item> <!-- Abu Dawud 418 -->
+        <item>Sudah Maghrib[, name]. Amalan yang paling dicintai Allah adalah sholat pada waktunya (HR Bukhari).</item> <!-- Bukhari 527 -->
+        <item>Ayo sholat Maghrib[, name]. Dua rakaat sesudahnya termasuk 12 rakaat yang dijanjikan rumah di surga (HR Muslim dan Tirmidzi).</item> <!-- Muslim 728, Tirmidhi 415 -->
+        <item>Maghrib sudah tiba[, name]. Sholat lima waktu menghapus dosa-dosa kecil di antaranya (HR Muslim).</item> <!-- Muslim 233 -->
+        <item>Mari akhiri siang dengan mengingat Allah[, name]. Untuk itulah sholat didirikan (QS Thaha: 14).</item> <!-- QS 20:14 -->
+        <item>Yuk sholat Maghrib[, name]. Sholat lima waktu itu seperti mandi di sungai lima kali sehari, dosa pun luruh (HR Bukhari dan Muslim).</item> <!-- Bukhari 528, Muslim 667 -->
+    </string-array>
+    <string-array name="greet_reason_isha">
+        <item>Ayo sholat Isya[, name]. Isya berjamaah pahalanya seperti sholat separuh malam (HR Muslim).</item> <!-- Muslim 656 -->
+        <item>Sudah Isya[, name]. Yang berjalan ke masjid dalam gelap dijanjikan cahaya sempurna di hari kiamat (HR Abu Dawud).</item> <!-- Abu Dawud 561 -->
+        <item>Isya sudah tiba[, name]. Andai orang tahu keutamaan Isya berjamaah, mereka akan datang walau merangkak (HR Bukhari).</item> <!-- Bukhari 615 -->
+        <item>Yuk tutup hari dengan Isya[, name]. Sholat lima waktu menghapus dosa-dosa kecil di antaranya (HR Muslim).</item> <!-- Muslim 233 -->
+        <item>Ayo sholat Isya[, name]. Dua rakaat sesudahnya termasuk 12 rakaat yang dijanjikan rumah di surga (HR Muslim dan Tirmidzi).</item> <!-- Muslim 728, Tirmidhi 415 -->
+        <item>Ada yang masih mengganjal hari ini[, name]? Mintalah pertolongan dengan sabar dan sholat (QS Al-Baqarah: 45). Sudah Isya.</item> <!-- QS 2:45 -->
+    </string-array>
+    <string-array name="greet_reason_jumuah">
+        <item>Waktu Jumat sudah masuk[, name]. Inilah hari terbaik dalam sepekan (HR Muslim).</item> <!-- Muslim 854 -->
+        <item>Sudah waktu Jumat[, name]. Di hari ini ada satu saat ketika doa dikabulkan (HR Bukhari).</item> <!-- Bukhari 935 -->
+        <item>Waktu Jumat sudah tiba[, name]. Dari Jumat ke Jumat, dosa-dosa kecil di antaranya dihapus (HR Muslim).</item> <!-- Muslim 233 -->
+    </string-array>
+    <string-array name="greet_reason_ramadan_fajr">
+        <item>Ayo awali puasa dengan sholat Subuh[, name]. Disaksikan malaikat, lho (QS Al-Isra: 78).</item> <!-- QS 17:78; Bukhari 555, Muslim 632 -->
+        <item>Sudah Subuh[, name]. Dari Ramadan ke Ramadan, dosa-dosa kecil di antaranya dihapus (HR Muslim).</item> <!-- Muslim 233 -->
+    </string-array>
+    <string-array name="greet_reason_ramadan_maghrib">
+        <item>Sudah Maghrib[, name]. Orang yang berpuasa punya dua kebahagiaan, salah satunya saat berbuka (HR Bukhari).</item> <!-- Bukhari 1904 -->
+        <item>Selamat berbuka[, name]. Lalu yuk sholat Maghrib: sholat pada waktunya paling dicintai Allah (HR Bukhari).</item> <!-- Bukhari 527 -->
+    </string-array>
 </resources>

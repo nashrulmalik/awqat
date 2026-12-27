@@ -186,10 +186,11 @@ class NoticeTest {
             assertTrue(title!!.startsWith("Asr · "))
             body!!
         }
-        assertEquals(28, asr.toSet().size) // 12 sentences with 7 endings make 84
+        assertEquals(14 + 6, asr.toSet().size) // every other day one of the 6 reasons
+        assertTrue(asr[1], asr[1].endsWith("(Bukhari and Muslim)."))
         assertTrue(asr[0], asr[0].startsWith("Hello Malik, it's time for Asr."))
-        val sunset = start(Prayer.MAGHRIB, 2).atZone(store.flow.value.place.zone).toLocalTime()
-        assertTrue(asr[1], asr[1].endsWith("There is time until ${Formats(context).time(sunset)}."))
+        val sunset = start(Prayer.MAGHRIB, 3).atZone(store.flow.value.place.zone).toLocalTime()
+        assertTrue(asr[2], asr[2].endsWith("There is time until ${Formats(context).time(sunset)}."))
         context.preferences("alarms").edit().clear().commit()
         repeat(14) { day ->
             notice.sync(start(Prayer.ISHA, day + 1))
@@ -254,10 +255,16 @@ class NoticeTest {
         shadowOf(manager).setNotificationPolicyAccessGranted(true)
         greet { it.copy(autoSilent = true, silentMode = SilentMode.SILENT, silentMinutes = 35) }
         notice.sync(start(Prayer.DHUHR))
-        assertEquals("Halo Malik, ayo kita sholat dulu. Saya bantu senyapkan HP-mu selama 35 menit.", body)
+        assertEquals(
+            "Ayo sholat Dzuhur, Malik. Di awal siang ini pintu-pintu langit dibuka (HR Tirmidzi). " +
+                "Saya bantu senyapkan HP-mu selama 35 menit.",
+            body,
+        )
+        notice.sync(start(Prayer.DHUHR, 9))
+        assertEquals("Halo Malik, ayo kita sholat dulu. Soal HP, biar saya senyapkan 35 menit.", body)
         // Ramadan 1448 began on 8 February 2027.
         notice.sync(store.flow.value.schedule.day(LocalDate.of(2027, 2, 15)).instant(Prayer.MAGHRIB))
-        assertTrue(body, body!!.contains("Selamat berbuka"))
+        assertTrue(body, Regex("berbuka").containsMatchIn(body!!))
     }
 
     @Test
