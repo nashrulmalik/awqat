@@ -351,11 +351,11 @@ class ScreenshotTest {
         compose.setContent { AwqatTheme { AwqatRoot(Tab.SETTINGS, clock = { evening }) } }
         compose.onNodeWithText("Malik").assertExists()
         save("settings_greeting", draw(compose.activity.window.decorView))
-        compose.onNodeWithText("Sapaan").performClick()
-        compose.onNodeWithText("Nama panggilan").assertDoesNotExist()
+        compose.onNodeWithText("Asisten pengingat").performClick()
+        compose.onNodeWithText("Dengan nama apa saya memanggilmu?").assertDoesNotExist()
         assertEquals(false, SettingsStore.get(context).flow.value.greeting)
         compose.onNodeWithText("Notifikasi waktu sholat").performClick()
-        compose.onNodeWithText("Sapaan").assertDoesNotExist()
+        compose.onNodeWithText("Asisten pengingat").assertDoesNotExist()
     }
 
     @Test @Config(qualifiers = "in-w392dp-h750dp-xhdpi")

@@ -17,6 +17,7 @@ import com.nashrulmalik.awqat.data.preferences
 import com.nashrulmalik.awqat.notice.Greeting
 import com.nashrulmalik.awqat.notice.PrayerNotice
 import com.nashrulmalik.awqat.silence.SilenceController
+import com.nashrulmalik.awqat.ui.Formats
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -180,18 +181,40 @@ class NoticeTest {
     @Test
     fun greetsWithSentencesInTurn() {
         greet()
-        val asr = (1..5).map { day ->
+        val asr = (1..28).map { day ->
             notice.sync(start(Prayer.ASR, day))
             assertTrue(title!!.startsWith("Asr · "))
-            assertTrue(body, body!!.contains("Malik"))
-            body
+            body!!
         }
-        assertEquals(5, asr.toSet().size)
-        notice.sync(start(Prayer.ASR, 6))
-        assertEquals(asr[0], body)
+        assertEquals(28, asr.toSet().size) // 12 sentences with 7 endings make 84
+        assertTrue(asr[0], asr[0].startsWith("Hello Malik, it's time for Asr."))
+        val sunset = start(Prayer.MAGHRIB, 2).atZone(store.flow.value.place.zone).toLocalTime()
+        assertTrue(asr[1], asr[1].endsWith("There is time until ${Formats(context).time(sunset)}."))
+        context.preferences("alarms").edit().clear().commit()
+        repeat(14) { day ->
+            notice.sync(start(Prayer.ISHA, day + 1))
+            assertFalse(body, "until" in body!!)
+        }
         notice.sync(start(Prayer.DHUHR, 8))
         assertTrue(title!!.startsWith("Jumu'ah · "))
         assertTrue(body, body!!.contains("Friday"))
+    }
+
+    @Test
+    fun theSilenceSentenceAlsoTakesTurns() {
+        context.getSystemService(AudioManager::class.java).ringerMode = AudioManager.RINGER_MODE_NORMAL
+        greet { it.copy(autoSilent = true) }
+        val said = (10..14).flatMap { day -> // Sunday to Thursday
+            Prayer.obligatory.map { p ->
+                notice.sync(start(p, day))
+                p to body!!
+            }
+        }
+        val variants = context.resources.getStringArray(R.array.greet_vibrate).map { it.format("20 minutes") }
+        for (p in Prayer.obligatory) {
+            val used = said.filter { it.first == p }.map { (_, text) -> variants.single { text.endsWith(it) } }
+            assertEquals(5, used.toSet().size)
+        }
     }
 
     @Test
@@ -201,6 +224,7 @@ class NoticeTest {
         greet { it.copy(autoSilent = true, silentMinutes = 35) }
         notice.sync(start(Prayer.ASR, 1))
         assertTrue(body, body!!.endsWith("vibrate for 35 minutes."))
+        assertFalse(body, "[" in body!!)
         notice.sync(start(Prayer.DHUHR, 8))
         assertTrue(body, body!!.endsWith("vibrate for 1 hour."))
         fun silent(p: Prayer, day: Int): Boolean {
@@ -230,7 +254,7 @@ class NoticeTest {
         shadowOf(manager).setNotificationPolicyAccessGranted(true)
         greet { it.copy(autoSilent = true, silentMode = SilentMode.SILENT, silentMinutes = 35) }
         notice.sync(start(Prayer.DHUHR))
-        assertEquals("Halo Malik, ayo kita sholat dulu. HP-mu saya senyapkan 35 menit.", body)
+        assertEquals("Halo Malik, ayo kita sholat dulu. Saya bantu senyapkan HP-mu selama 35 menit.", body)
         // Ramadan 1448 began on 8 February 2027.
         notice.sync(store.flow.value.schedule.day(LocalDate.of(2027, 2, 15)).instant(Prayer.MAGHRIB))
         assertTrue(body, body!!.contains("Selamat berbuka"))
@@ -254,7 +278,7 @@ class NoticeTest {
                 for (sentence in text.resources.getStringArray(id)) {
                     val named = Greeting.withName(sentence, "Malik")
                     val plain = Greeting.withName(sentence, "")
-                    assertTrue(named, "Malik" in named && '[' !in named)
+                    assertTrue(named, '[' !in named && ("Malik" in named) == ('[' in sentence))
                     assertTrue(plain, '[' !in plain && "  " !in plain && " ," !in plain && " ." !in plain)
                 }
             }

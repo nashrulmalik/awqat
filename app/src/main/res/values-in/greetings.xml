@@ -1,18 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Only English and Indonesian; see Greeting.kt. [ name] and [, name] vanish while there is no name. -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="greeting">Sapaan</string>
-    <string name="greeting_desc">Kalimat ramah yang berganti-ganti tiap waktu sholat.</string>
-    <string name="nickname">Nama panggilan</string>
+    <string name="greeting">Asisten pengingat</string>
+    <string name="greeting_desc">Asisten ramah yang mengajakmu mendirikan sholat.</string>
+    <string name="nickname">Dengan nama apa saya memanggilmu?</string>
     <string name="nickname_empty">Belum diisi</string>
-    <string name="greeting_silent">HP-mu saya senyapkan %s.</string>
-    <string name="greeting_vibrate">HP-mu saya ubah ke mode getar selama %s.</string>
     <string-array name="greet_fajr">
         <item>Selamat pagi[, name]. Sudah masuk waktu Subuh.</item>
         <item>Halo[ name], ayo awali hari dengan sholat Subuh.</item>
         <item>Subuh sudah tiba[, name]. Yuk sholat dulu sebelum mulai beraktivitas.</item>
         <item>Assalamu\'alaikum[ name]. Ayo bangun, waktunya sholat Subuh.</item>
         <item>Hari baru sudah datang[, name]. Yuk kita mulai dengan sholat.</item>
+        <item>Pagi[, name]! Udara masih segar, pas untuk sholat Subuh.</item>
+        <item>Saya bangunkan pelan-pelan ya[, name]. Sudah Subuh.</item>
+        <item>Ambil wudu dulu, yuk. Subuh sudah masuk.</item>
+        <item>Semoga tidurmu nyenyak[, name]. Sekarang waktunya Subuh.</item>
+        <item>Sebelum membuka pesan yang lain, yuk sholat Subuh dulu.</item>
+        <item>Masih mengantuk[, name]? Air wudu biasanya membantu. Sudah Subuh.</item>
+        <item>Hari ini kita mulai dengan tenang[, name]. Ayo sholat Subuh.</item>
     </string-array>
     <string-array name="greet_dhuhr">
         <item>Halo[ name], ayo kita sholat dulu.</item>
@@ -20,6 +25,13 @@
         <item>Waktu Dzuhur sudah masuk[, name]. Kegiatannya dilanjut nanti, ya.</item>
         <item>Assalamu\'alaikum[ name]. Ayo sholat Dzuhur dulu.</item>
         <item>Sudah setengah hari[, name]. Yuk jeda sebentar untuk sholat Dzuhur.</item>
+        <item>Kalau sedang sibuk, ini saat yang pas untuk berhenti sebentar. Sudah Dzuhur.</item>
+        <item>Saya cuma mau mengingatkan[, name]: Dzuhur sudah masuk.</item>
+        <item>Siang[, name]! Yuk wudu dulu, biar segar lagi.</item>
+        <item>Bagaimana harimu[, name]? Yuk rehat dulu dengan sholat Dzuhur.</item>
+        <item>Pekerjaan bisa menunggu sebentar. Ayo sholat Dzuhur.</item>
+        <item>Tarik napas dulu[, name]. Waktunya sholat Dzuhur.</item>
+        <item>Ini pengingat Dzuhur untukmu[, name]. Semoga siangmu lancar.</item>
     </string-array>
     <string-array name="greet_asr">
         <item>Halo[ name], sudah masuk waktu Ashar.</item>
@@ -27,6 +39,13 @@
         <item>Hari sudah sore[, name]. Yuk jeda sebentar untuk sholat Ashar.</item>
         <item>Assalamu\'alaikum[ name]. Ayo sholat Ashar dulu.</item>
         <item>Waktunya rehat sejenak[, name]. Ashar sudah masuk.</item>
+        <item>Sore[, name]! Sebelum lanjut lagi, yuk sholat Ashar.</item>
+        <item>Saya datang mengingatkan lagi[, name]. Sudah Ashar.</item>
+        <item>Mungkin badan mulai lelah. Yuk segarkan diri dengan wudu, sudah Ashar.</item>
+        <item>Tinggal sedikit lagi hari ini[, name]. Ayo sholat Ashar dulu.</item>
+        <item>Letakkan dulu yang sedang dikerjakan, yuk. Ashar sudah masuk.</item>
+        <item>Semoga urusanmu hari ini lancar[, name]. Sekarang waktunya Ashar.</item>
+        <item>Kalau sedang di jalan, hati-hati ya[, name]. Ashar sudah masuk.</item>
     </string-array>
     <string-array name="greet_maghrib">
         <item>Matahari sudah terbenam[, name]. Ayo sholat Maghrib.</item>
@@ -34,27 +53,73 @@
         <item>Maghrib sudah tiba[, name]. Yuk sholat dulu.</item>
         <item>Assalamu\'alaikum[ name]. Ayo sholat Maghrib dulu.</item>
         <item>Selamat petang[, name]. Waktunya sholat Maghrib.</item>
+        <item>Terima kasih sudah berusaha hari ini[, name]. Yuk sholat Maghrib.</item>
+        <item>Maghrib sudah masuk, dan waktunya tidak panjang. Yuk sholat sekarang.</item>
+        <item>Langit sudah mulai gelap[, name]. Saatnya sholat Maghrib.</item>
+        <item>Saya ingatkan ya[, name]: sudah Maghrib.</item>
+        <item>Kalau baru sampai rumah, yuk wudu lalu sholat Maghrib.</item>
+        <item>Petang[, name]! Yuk kumpul dan sholat Maghrib bersama kalau bisa.</item>
+        <item>Hari berganti malam[, name]. Ayo sholat Maghrib.</item>
     </string-array>
     <string-array name="greet_isha">
         <item>Selamat malam[, name]. Sudah masuk waktu Isya.</item>
         <item>Isya sudah tiba[, name]. Yuk sholat dulu sebelum istirahat.</item>
-        <item>Halo[ name], tinggal satu sholat lagi hari ini. Ayo sholat Isya.</item>
+        <item>Halo[ name], sekarang waktunya sholat Isya.</item>
         <item>Assalamu\'alaikum[ name]. Ayo sholat Isya dulu.</item>
         <item>Hari hampir selesai[, name]. Yuk kita tutup dengan sholat Isya.</item>
+        <item>Malam[, name]! Isya sudah masuk. Sholat dulu, baru bersantai.</item>
+        <item>Ini pengingat terakhir saya untuk hari ini[, name]. Sudah Isya.</item>
+        <item>Semoga harimu menyenangkan[, name]. Yuk sholat Isya.</item>
+        <item>Sebelum rebahan, yuk sholat Isya dulu.</item>
+        <item>Sudah lelah[, name]? Sholat Isya dulu, lalu istirahat yang cukup.</item>
+        <item>Malam yang tenang untuk sholat Isya[, name]. Yuk.</item>
+        <item>Apa pun yang terjadi hari ini, mari kita tutup dengan Isya[, name].</item>
     </string-array>
     <string-array name="greet_jumuah">
         <item>Sudah hari Jumat[, name]. Waktu sholat Jumat sudah masuk.</item>
         <item>Halo[ name], sudah masuk waktu sholat Jumat.</item>
         <item>Assalamu\'alaikum[ name]. Semoga Jumatmu penuh berkah.</item>
+        <item>Jumat lagi[, name]. Yuk tinggalkan dulu kesibukan dan sholat.</item>
+        <item>Saya ingatkan ya[, name]: waktu Jumat sudah masuk.</item>
+        <item>Semoga Jumat ini membawa kebaikan untukmu[, name]. Ayo sholat.</item>
     </string-array>
     <string-array name="greet_ramadan_fajr">
         <item>Subuh sudah masuk[, name]. Semoga puasa hari ini lancar.</item>
         <item>Selamat pagi[, name]. Waktunya sholat Subuh. Semoga Ramadanmu penuh berkah.</item>
         <item>Assalamu\'alaikum[ name]. Yuk awali hari Ramadan ini dengan sholat Subuh.</item>
+        <item>Sudah Subuh[, name]. Semoga sahurnya cukup. Yuk sholat.</item>
+        <item>Satu hari Ramadan lagi untuk kita[, name]. Ayo sholat Subuh.</item>
+        <item>Pagi Ramadan yang tenang[, name]. Waktunya sholat Subuh.</item>
     </string-array>
     <string-array name="greet_ramadan_maghrib">
         <item>Maghrib sudah tiba[, name]. Selamat berbuka bagi yang berpuasa.</item>
         <item>Matahari sudah terbenam[, name]. Waktunya berbuka dan sholat Maghrib.</item>
         <item>Halo[ name], sudah Maghrib. Semoga ibadah hari ini diterima.</item>
+        <item>Alhamdulillah, sudah Maghrib[, name]. Selamat berbuka.</item>
+        <item>Selamat berbuka[, name]. Setelah itu, yuk sholat Maghrib.</item>
+        <item>Waktu yang ditunggu sudah tiba[, name]. Jangan lupa sholat Maghrib, ya.</item>
+    </string-array>
+    <string-array name="greet_silent">
+        <item>HP-mu saya senyapkan %s.</item>
+        <item>Biar tenang, HP-mu saya senyapkan %s.</item>
+        <item>Saya bantu senyapkan HP-mu selama %s.</item>
+        <item>Soal HP, biar saya senyapkan %s.</item>
+        <item>HP-mu saya jaga tetap senyap selama %s.</item>
+    </string-array>
+    <string-array name="greet_vibrate">
+        <item>HP-mu saya ubah ke mode getar selama %s.</item>
+        <item>Biar tenang, HP-mu saya jadikan getar saja selama %s.</item>
+        <item>Saya bantu ubah HP-mu ke mode getar selama %s.</item>
+        <item>Soal HP, biar saya atur ke mode getar %s.</item>
+        <item>HP-mu saya jaga dalam mode getar selama %s.</item>
+    </string-array>
+    <string-array name="greet_closing">
+        <item>Semoga dimudahkan.</item>
+        <item>Waktunya sampai pukul %s.</item>
+        <item>Saya temani mengingatkan, ya.</item>
+        <item>Pelan-pelan saja, tidak perlu terburu-buru.</item>
+        <item>Masih ada waktu sampai pukul %s.</item>
+        <item>Semoga hatimu tenang.</item>
+        <item>Sampai jumpa di waktu sholat berikutnya.</item>
     </string-array>
 </resources>

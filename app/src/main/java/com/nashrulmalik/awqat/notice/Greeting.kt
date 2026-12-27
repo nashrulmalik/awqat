@@ -37,14 +37,28 @@ object Greeting {
                 Prayer.ISHA -> R.array.greet_isha
             }
         }
-        val all = text.resources.getStringArray(sentences)
-        val index = prefs.getInt("greeting_$key", 0) % all.size
-        prefs.edit { putInt("greeting_$key", index + 1) }
-        val silence = SilenceController(context).announce(prayer, now)?.let { (mode, minutes) ->
-            val sentence = if (mode == SilentMode.SILENT) R.string.greeting_silent else R.string.greeting_vibrate
-            text.getString(sentence, Formats(text).duration(minutes, wide = true))
+        fun turn(name: String, array: Int, first: Int = 0, fits: (String) -> Boolean = { true }): String {
+            val all = text.resources.getStringArray(array).filter(fits)
+            val index = prefs.getInt("greeting_$name", first) % all.size
+            prefs.edit { putInt("greeting_$name", index + 1) }
+            return all[index]
         }
-        return listOfNotNull(withName(all[index], settings.nickname), silence).joinToString(" ")
+        val formats = Formats(text)
+        val silence = SilenceController(context).announce(prayer, now)
+        // Each prayer has its own turn: five sentences shared by five prayers would come back every day.
+        val first = prayer.prayer.ordinal
+        val second = if (silence != null) {
+            val (mode, minutes) = silence
+            val full = mode == SilentMode.SILENT
+            turn("SILENCE_$key", if (full) R.array.greet_silent else R.array.greet_vibrate, first)
+                .format(formats.duration(minutes, wide = true))
+        } else {
+            // The end of Isha is a matter of opinion, and Jumu'ah follows the mosque's own time.
+            val ends = prayer.prayer != Prayer.ISHA && key != "JUMUAH"
+            val end = settings.schedule.next(prayer.at).at.atZone(settings.place.zone).toLocalTime()
+            turn("CLOSING_$key", R.array.greet_closing, first) { ends || "%s" !in it }.format(formats.time(end))
+        }
+        return withName(turn(key, sentences), settings.nickname) + " " + second
     }
 
     fun withName(sentence: String, name: String) =
