@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/WidgetFooter">
+
+    <ProgressBar
+        android:id="@+id/remaining"
+        style="@style/WidgetBar" />
+
+    <TextView
+        android:id="@+id/target"
+        style="@style/WidgetInfo"
+        android:layout_marginStart="8dp"
+        android:ellipsize="end"
+        android:maxWidth="140dp" />
+
+    <Chronometer
+        android:id="@+id/countdown"
+        style="@style/WidgetInfo"
+        android:layout_marginStart="4dp" />
+</LinearLayout>

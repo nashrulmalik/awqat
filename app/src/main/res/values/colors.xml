@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="window">#F5FBF7</color>
+    <color name="launcher_background">#00574B</color>
+    <color name="widget_background">#EAF2EC</color>
+    <color name="widget_next">#00695C</color>
+    <color name="widget_on_next">#FFFFFF</color>
+    <color name="widget_name">#43524C</color>
+    <color name="widget_time">#171D1A</color>
+</resources>

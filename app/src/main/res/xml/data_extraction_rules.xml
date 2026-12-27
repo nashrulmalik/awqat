@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The silence and snooze states describe this phone now, so they must not move to another phone. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude
+            domain="sharedpref"
+            path="silence.xml" />
+        <exclude
+            domain="device_sharedpref"
+            path="silence.xml" />
+        <exclude
+            domain="sharedpref"
+            path="alarms.xml" />
+        <exclude
+            domain="device_sharedpref"
+            path="alarms.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude
+            domain="sharedpref"
+            path="silence.xml" />
+        <exclude
+            domain="device_sharedpref"
+            path="silence.xml" />
+        <exclude
+            domain="sharedpref"
+            path="alarms.xml" />
+        <exclude
+            domain="device_sharedpref"
+            path="alarms.xml" />
+    </device-transfer>
+</data-extraction-rules>

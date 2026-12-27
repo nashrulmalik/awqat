@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    style="@style/WidgetRoot"
+    tools:ignore="HardcodedText">
+
+    <LinearLayout
+        style="@style/WidgetHeader">
+
+        <ImageView
+            style="@style/WidgetIcon"
+            android:src="@drawable/ic_location" />
+
+        <TextView
+            android:id="@+id/place"
+            style="@style/WidgetInfo"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="Yogyakarta" />
+
+        <ImageView
+            style="@style/WidgetIcon"
+            android:src="@drawable/ic_calendar" />
+
+        <TextView
+            android:id="@+id/date"
+            style="@style/WidgetInfo"
+            android:text="12/26" />
+    </LinearLayout>
+
+    <!-- This id with clipToOutline tells launchers that the widget rounds its own corners; otherwise
+         Android 12 and later clip everything outside this box, the header included. -->
+    <LinearLayout
+        android:id="@android:id/background"
+        style="@style/WidgetBox"
+        android:clipToOutline="true"
+        tools:targetApi="31">
+
+        <LinearLayout style="@style/WidgetCell">
+
+            <TextView
+                style="@style/WidgetName"
+                android:text="@string/fajr" />
+
+            <TextView
+                style="@style/WidgetTime"
+                android:text="4:20" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/WidgetCell.Next">
+
+            <TextView
+                style="@style/WidgetName.Next"
+                android:text="@string/dhuhr" />
+
+            <TextView
+                style="@style/WidgetTime.Next"
+                android:text="11:45" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/WidgetCell">
+
+            <TextView
+                style="@style/WidgetName"
+                android:text="@string/asr" />
+
+            <TextView
+                style="@style/WidgetTime"
+                android:text="15:05" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/WidgetCell">
+
+            <TextView
+                style="@style/WidgetName"
+                android:text="@string/maghrib" />
+
+            <TextView
+                style="@style/WidgetTime"
+                android:text="17:58" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/WidgetCell">
+
+            <TextView
+                style="@style/WidgetName"
+                android:text="@string/isha" />
+
+            <TextView
+                style="@style/WidgetTime"
+                android:text="19:10" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        style="@style/WidgetFooter">
+
+        <ProgressBar
+            android:id="@+id/remaining"
+            style="@style/WidgetBar"
+            android:progress="640" />
+
+        <TextView
+            android:id="@+id/countdown"
+            style="@style/WidgetInfo"
+            android:layout_marginStart="8dp"
+            android:text="1:23:45" />
+    </LinearLayout>
+</LinearLayout>

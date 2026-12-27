@@ -1,0 +1,33 @@
+Awqat shows the prayer times for your location in a clean design, with no ads and no account.
+
+THE WHOLE YEAR IN ONE CHART
+Prayer times shift through the year. See how they move, then pin one fixed clock time, such as Dhuhr at 12:00 to fit your lunch break. Awqat checks whether that time falls within the prayer's window every day, and suggests one that does.
+
+4×1 WIDGET
+The five prayer times, date, place and a countdown to the next prayer, on your home screen.
+
+AUTO SILENT
+Your phone vibrates or goes silent when a prayer starts, and the sound comes back afterwards. Choose the prayers and the duration, with a separate one for Jumu'ah.
+
+NOTIFICATIONS
+A notification when a prayer begins, for the prayers you choose.
+
+ALARMS
+Alarms that follow a prayer, such as 30 minutes before Fajr. The time moves by itself every day. Choose the days and the sound, and add a label such as Suhoor. For the night prayer, choose the middle or the last third of the night.
+
+QIBLA
+A compass to the Kaaba that tells you which way to turn.
+
+ALSO
+• Calculation methods from Kemenag, JAKIM, MUIS, Muslim World League, Umm al-Qura, ISNA and others
+• Standard and Hanafi Asr
+• Adjustment for each prayer
+• Hijri date, adjustable by a day or two
+• Imsak during Ramadan in South-East Asia, also as an alarm
+• 21 languages
+• Material 3 Expressive, with colours from your wallpaper on Android 12 and later
+
+PRIVACY
+Everything is calculated on your phone. Your location is read only when you ask for it, or choose a city from the list.
+
+The times shown are calculated. Check them against the official timetable or your local mosque.

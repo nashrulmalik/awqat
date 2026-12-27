@@ -1,0 +1,559 @@
+package com.nashrulmalik.awqat
+
+import android.Manifest
+import android.app.Application
+import android.app.WallpaperColors
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Chronometer
+import android.widget.FrameLayout
+import android.widget.ProgressBar
+import android.widget.TextView
+import androidx.activity.ComponentActivity
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextReplacement
+import com.nashrulmalik.awqat.alarm.RingingScreen
+import com.nashrulmalik.awqat.core.AlarmTime
+import com.nashrulmalik.awqat.core.Prayer
+import com.nashrulmalik.awqat.core.PrayerAlarm
+import com.nashrulmalik.awqat.data.CompassReading
+import com.nashrulmalik.awqat.data.Place
+import com.nashrulmalik.awqat.data.Places
+import com.nashrulmalik.awqat.data.Settings
+import com.nashrulmalik.awqat.data.SettingsStore
+import com.nashrulmalik.awqat.data.nameIn
+import com.nashrulmalik.awqat.ui.AwqatRoot
+import com.nashrulmalik.awqat.ui.AwqatTheme
+import com.nashrulmalik.awqat.ui.LANGUAGES
+import com.nashrulmalik.awqat.ui.QiblaContent
+import com.nashrulmalik.awqat.ui.PlacePicker
+import com.nashrulmalik.awqat.ui.Tab
+import com.nashrulmalik.awqat.ui.languagesByName
+import com.nashrulmalik.awqat.ui.TodayScreen
+import com.nashrulmalik.awqat.widget.PrayerWidget
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowAlarmManager
+import java.io.File
+import java.time.DayOfWeek
+import java.time.Duration
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+
+/** Renders the screens and the widget to app/build/screenshots, and checks they survive every language. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [36], qualifiers = "in-w392dp-h1500dp-xhdpi")
+class ScreenshotTest {
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>()
+    private val context: Application = RuntimeEnvironment.getApplication()
+
+    private fun settings(change: (Settings) -> Settings = { it }) = SettingsStore.get(context).update {
+        change(
+            Settings(
+                Places.all.first { p -> p.name == "Yogyakarta" }, placeIsGuess = false,
+                pins = mapOf(Prayer.DHUHR to 12 * 60), autoSilent = true,
+            ),
+        )
+    }
+
+    private fun save(name: String, bitmap: Bitmap) {
+        val file = File("build/screenshots/$name.png").apply { parentFile!!.mkdirs() }
+        file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    private fun draw(view: View) = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+        .also { view.draw(Canvas(it)) }
+
+    private fun shoot(name: String, tab: Tab, prayer: Prayer? = Prayer.DHUHR) {
+        settings()
+        compose.setContent { AwqatTheme { AwqatRoot(tab, prayer) } }
+        compose.waitUntil(20_000) { compose.waitForIdle(); true }
+        Thread.sleep(500) // the year is computed on a background thread
+        compose.waitForIdle()
+        compose.onRoot().assertExists()
+        save(name, draw(compose.activity.window.decorView))
+    }
+
+    @Test fun today() = shoot("today", Tab.TODAY)
+    @Test
+    fun indonesianIsTheFirstLanguage() {
+        assertEquals("Bahasa Indonesia", languagesByName().first().second)
+        assertEquals(LANGUAGES.size, languagesByName().map { it.second }.toSet().size)
+        shoot("settings_language", Tab.SETTINGS)
+        compose.onNodeWithText("Bahasa Indonesia", substring = true).assertDoesNotExist() // follows the system
+        compose.onAllNodes(hasText("Ikuti sistem")).onFirst().performScrollTo().performClick()
+        compose.onNodeWithText("Bahasa Indonesia").assertExists()
+    }
+
+    @Test fun yearDhuhr() = shoot("year_dhuhr", Tab.YEAR)
+    @Test fun yearFajr() = shoot("year_fajr", Tab.YEAR, Prayer.FAJR)
+    @Test fun yearAll() = shoot("year_all", Tab.YEAR, null)
+    @Test fun settingsScreen() = shoot("settings", Tab.SETTINGS)
+
+    @Test @Config(qualifiers = "ar-ldrtl-w392dp-h1500dp-night-xhdpi")
+    fun yearArabicDark() = shoot("year_ar_dark", Tab.YEAR)
+
+    @Test @Config(qualifiers = "de-w360dp-h1500dp-night-xhdpi")
+    fun todayGermanDark() = shoot("today_de_dark", Tab.TODAY)
+
+    @Test @Config(qualifiers = "ur-ldrtl-w392dp-h1500dp-xhdpi", sdk = [29])
+    fun settingsOnOldAndroid() = shoot("settings_sdk29", Tab.SETTINGS)
+
+    private val alarms = listOf(
+        PrayerAlarm(1, AlarmTime.FAJR, -30, label = "Sahur"),
+        PrayerAlarm(2, AlarmTime.DHUHR, -10, DayOfWeek.entries.take(5).toSet()),
+        PrayerAlarm(3, AlarmTime.MAGHRIB, 0, enabled = false),
+    )
+    private val evening = LocalDate.of(2027, 1, 7).atTime(20, 0).atZone(ZoneId.of("Asia/Jakarta")).toInstant()
+
+    private fun alarmTab(name: String, list: List<PrayerAlarm> = alarms) {
+        settings { it.copy(alarms = list) }
+        shadowOf(context).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
+        ShadowAlarmManager.setCanScheduleExactAlarms(true)
+        compose.setContent { AwqatTheme { AwqatRoot(Tab.ALARM, clock = { evening }) } }
+        compose.waitForIdle()
+        save(name, draw(compose.activity.window.decorView))
+    }
+
+    private fun editor(name: String) {
+        alarmTab(name)
+        compose.onAllNodes(hasText("10", substring = true) and hasClickAction()).onFirst().performClick()
+        compose.waitForIdle()
+        save(name, draw(compose.activity.window.decorView))
+    }
+
+    @Test @Config(qualifiers = "in-w392dp-h750dp-xhdpi")
+    fun alarmList() = alarmTab("alarm")
+
+    @Test @Config(qualifiers = "ru-w360dp-h750dp-night-xhdpi")
+    fun alarmListRussian() = alarmTab("alarm_ru")
+
+    @Test @Config(qualifiers = "in-w392dp-h750dp-xhdpi")
+    fun alarmEmpty() = alarmTab("alarm_empty", emptyList())
+
+    @Test @Config(qualifiers = "in-w392dp-h750dp-xhdpi")
+    fun alarmEditor() = editor("alarm_editor")
+
+    @Test @Config(qualifiers = "de-w360dp-h640dp-xhdpi")
+    fun alarmEditorGerman() = editor("alarm_editor_de")
+
+    @Test @Config(qualifiers = "ar-ldrtl-w360dp-h750dp-night-xhdpi")
+    fun alarmEditorArabic() = editor("alarm_editor_ar")
+
+    @Test @Config(qualifiers = "in-w392dp-h750dp-xhdpi")
+    fun alarmRinging() {
+        settings()
+        compose.setContent { AwqatTheme { RingingScreen(alarms[0], evening, {}, {}) } }
+        compose.waitForIdle()
+        save("alarm_ringing", draw(compose.activity.window.decorView))
+    }
+
+    @Test @Config(qualifiers = "in-w392dp-h750dp-xhdpi")
+    fun alarmIsAddedAndDeleted() {
+        alarmTab("alarm_add", emptyList())
+        compose.onNodeWithText("Tambah alarm").performClick()
+        compose.onNodeWithText("Setahun").assertDoesNotExist() // the editor has the whole screen
+        fun saved() = SettingsStore.get(context).flow.value.alarms.single()
+        compose.onNodeWithText("Simpan").performClick()
+        assertEquals(PrayerAlarm(1, AlarmTime.FAJR, -30), saved())
+
+        compose.onNodeWithText("30 mnt sebelum Subuh").performClick()
+        fun top(text: String) = compose.onNodeWithText(text).fetchSemanticsNode().positionInRoot.y
+        assertTrue(top("Sebelum") < top("Subuh") && top("Subuh") < top("Berapa lama"))
+        compose.onNodeWithText("Sesudah").performScrollTo().performClick()
+        compose.onNodeWithContentDescription("Tambah").performScrollTo().performClick()
+        compose.onNodeWithText("Simpan").performClick()
+        assertEquals(31, saved().offset)
+
+        compose.onNodeWithText("31 mnt setelah Subuh").performClick()
+        compose.onNodeWithText("Sebelum").performScrollTo().performClick()
+        compose.onNodeWithContentDescription("Tutup").performClick() // without saving
+        assertEquals(31, saved().offset)
+
+        compose.onNodeWithText("31 mnt setelah Subuh").performClick()
+        compose.onNodeWithText("Saat").performScrollTo().performClick()
+        compose.onNodeWithText("Berapa lama").assertDoesNotExist()
+        compose.onNodeWithText("Simpan").performClick()
+        assertEquals(0, saved().offset)
+
+        compose.onNodeWithText("Subuh").performClick()
+        compose.onNodeWithText("Sebelum").performScrollTo().performClick() // a length must come from somewhere
+        compose.onNodeWithText("30 mnt sebelum Subuh").assertExists()
+        repeat(2) { compose.onNodeWithContentDescription("Tambah").performScrollTo().performClick() }
+        compose.onNodeWithText("Saat").performScrollTo().performClick()
+        compose.onNodeWithText("Sesudah").performScrollTo().performClick()
+        compose.onNodeWithText("Simpan").performClick()
+        assertEquals(32, saved().offset) // kept while visiting "at"
+
+        compose.onNodeWithText("32 mnt setelah Subuh").performClick()
+        compose.onNodeWithText("Hapus").performClick()
+        compose.waitForIdle()
+        assertTrue(SettingsStore.get(context).flow.value.alarms.isEmpty())
+    }
+
+    @Test @Config(qualifiers = "in-w392dp-h750dp-xhdpi")
+    fun alarmEveryDaySwitch() {
+        editor("alarm_every_day") // Monday to Friday
+        fun saved() = SettingsStore.get(context).flow.value.alarms.first { it.id == 2 }.days
+        fun open() = compose.onAllNodes(hasText("10", substring = true) and hasClickAction()).onFirst().performClick()
+        val switch = compose.onNodeWithText("Setiap hari")
+        fun day(name: String) = compose.onNodeWithContentDescription(name)
+        day("Minggu").assertExists()
+        switch.performScrollTo().assertIsOff().performClick().assertIsOn()
+        day("Minggu").assertDoesNotExist()
+        compose.waitForIdle()
+        save("alarm_every_day", draw(compose.activity.window.decorView))
+        switch.performClick().assertIsOff() // back to Monday to Friday
+        day("Sabtu").performScrollTo().performClick()
+        compose.onNodeWithText("Simpan").performClick()
+        assertEquals(DayOfWeek.entries.toSet() - DayOfWeek.SUNDAY, saved())
+
+        open()
+        day("Minggu").performScrollTo().performClick()
+        day("Minggu").assertExists() // the buttons stay while in use, though all seven are chosen
+        compose.onNodeWithText("Simpan").performClick()
+        assertEquals(DayOfWeek.entries.toSet(), saved())
+
+        open()
+        switch.performScrollTo().assertIsOn()
+        day("Minggu").assertDoesNotExist()
+    }
+
+    @Test @Config(qualifiers = "in-w392dp-h850dp-xhdpi")
+    fun alarmAtNight() {
+        editor("alarm_night_before")
+        compose.onNodeWithText("Sepertiga malam terakhir").performScrollTo().performClick()
+        compose.waitForIdle()
+        save("alarm_night", draw(compose.activity.window.decorView))
+        compose.onNodeWithText("Simpan").performClick()
+        val saved = SettingsStore.get(context).flow.value.alarms.first { it.id == 2 }
+        assertEquals(AlarmTime.NIGHT_LAST_THIRD to 0, saved.time to saved.offset)
+        compose.waitForIdle()
+        save("alarm_night_list", draw(compose.activity.window.decorView))
+    }
+
+    @Test @Config(qualifiers = "in-w392dp-h750dp-xhdpi")
+    fun alarmLabel() {
+        editor("alarm_label_before")
+        fun saved() = SettingsStore.get(context).flow.value.alarms.first { it.id == 2 }.label
+        fun open() = compose.onAllNodes(hasText("10", substring = true) and hasClickAction()).onFirst().performClick()
+        val chip = compose.onNode(hasText("Sholat malam") and hasClickAction() and !hasSetTextAction())
+        chip.performScrollTo().performClick().assertIsSelected()
+        compose.onNodeWithText("Suara").performScrollTo()
+        compose.waitForIdle()
+        save("alarm_label", draw(compose.activity.window.decorView))
+        compose.onNodeWithText("Simpan").performClick()
+        assertEquals("Sholat malam", saved())
+        compose.onNodeWithText("Sholat malam").assertExists() // in the list
+
+        open()
+        chip.performScrollTo().performClick() // off again
+        val input = compose.onNode(hasSetTextAction())
+        input.performScrollTo().performTextInput("  Kajian " + "x".repeat(60))
+        compose.onNodeWithText("Simpan").performClick()
+        assertEquals("Kajian " + "x".repeat(31), saved())
+    }
+
+    @Test @Config(qualifiers = "in-w392dp-h1300dp-xhdpi")
+    fun hijriCorrectionAndLegend() {
+        settings()
+        compose.setContent { AwqatTheme { AwqatRoot(Tab.SETTINGS, clock = { evening }) } }
+        compose.onNodeWithText("29 Rajab 1448").assertExists()
+        compose.onNodeWithText("-1").assertDoesNotExist()
+        SettingsStore.get(context).update { it.copy(hijriShift = -1) }
+        compose.waitForIdle()
+        compose.onNodeWithText("28 Rajab 1448").assertExists()
+        save("settings_full", draw(compose.activity.window.decorView))
+        compose.onNodeWithText("Hari ini").performClick()
+        compose.onNodeWithText("28 Rajab 1448", substring = true).assertExists()
+        compose.onNodeWithText("Ketuk ikon untuk mengatur tiap waktu sholat.").assertExists()
+        compose.onNodeWithContentDescription("Tutup").performClick()
+        compose.onNodeWithText("Ketuk ikon untuk mengatur tiap waktu sholat.").assertDoesNotExist()
+        save("today_no_legend", draw(compose.activity.window.decorView))
+    }
+
+    @Test @Config(qualifiers = "in-w392dp-h1000dp-xhdpi")
+    fun ramadanAfterAJourney() {
+        settings { it.copy(phoneZone = "Asia/Makassar") }
+        shadowOf(context).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
+        ShadowAlarmManager.setCanScheduleExactAlarms(true)
+        val fasting = LocalDate.of(2027, 2, 10).atTime(16, 0).atZone(ZoneId.of("Asia/Jakarta")).toInstant()
+        compose.setContent { AwqatTheme { AwqatRoot(Tab.TODAY, clock = { fasting }) } }
+        compose.onNodeWithText("Imsak").assertExists()
+        save("today_ramadan", draw(compose.activity.window.decorView))
+        compose.onAllNodes(hasText("Tutup")).onFirst().performClick()
+        compose.onNodeWithText("Zona waktu ponsel berubah", substring = true).assertDoesNotExist()
+        assertEquals(java.util.TimeZone.getDefault().id, SettingsStore.get(context).flow.value.phoneZone)
+    }
+
+    @Test @Config(qualifiers = "in-w392dp-h1000dp-xhdpi")
+    fun noImsakOutsideRamadan() {
+        settings()
+        compose.setContent { AwqatTheme { AwqatRoot(Tab.TODAY, clock = { evening }) } }
+        compose.onNodeWithText("Imsak").assertDoesNotExist()
+    }
+
+    @Test @Config(qualifiers = "ar-ldrtl-w392dp-h1300dp-xhdpi")
+    fun citiesInArabic() {
+        val arabic = java.util.Locale.forLanguageTag("ar")
+        for (place in Places.all) {
+            assertEquals(place.name, place.nameIn(java.util.Locale.ENGLISH))
+            assertTrue(place.name, place.nameIn(arabic).any { it in '\u0600'..'\u06ff' })
+            assertEquals(place.name, place.copy(zoneId = null).nameIn(arabic)) // found by the phone
+        }
+        settings()
+        var picked: Place? = null
+        compose.setContent { AwqatTheme { Surface { PlacePicker { picked = it } } } }
+        compose.waitForIdle()
+        save("places_ar", draw(compose.activity.window.decorView))
+        // Without the hamza, and by the Latin name.
+        for ((typed, shown) in listOf("ابو ظبي" to "أبو ظبي", "مكه" to "مكة المكرمة", "madinah" to "المدينة المنورة")) {
+            compose.onNode(hasSetTextAction()).performTextReplacement(typed)
+            compose.onNodeWithText(shown).assertExists()
+        }
+        compose.onNodeWithText("المدينة المنورة").performClick()
+        assertEquals("Madinah", picked?.name)
+    }
+
+    @Test @Config(qualifiers = "in-w392dp-h750dp-xhdpi")
+    fun noticeSettings() = notice("notice")
+
+    @Test @Config(qualifiers = "de-w360dp-h750dp-night-xhdpi")
+    fun noticeSettingsGerman() = notice("notice_de")
+
+    @Test @Config(qualifiers = "in-w392dp-h850dp-night-xhdpi")
+    fun todayBells() {
+        settings()
+        shadowOf(context).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
+        ShadowAlarmManager.setCanScheduleExactAlarms(true)
+        compose.setContent { AwqatTheme { AwqatRoot(Tab.TODAY, clock = { evening }) } }
+        compose.onNodeWithText("Tiba dalam").assertExists()
+        for (name in listOf("Dzuhur", "Ashar", "Isya")) {
+            compose.onNodeWithContentDescription("Notifikasi waktu sholat · $name").performScrollTo().performClick()
+        }
+        compose.waitForIdle()
+        assertEquals(setOf(Prayer.FAJR, Prayer.MAGHRIB), SettingsStore.get(context).flow.value.noticePrayers)
+        compose.onNodeWithContentDescription(context.getString(R.string.silence_during, "Isya")).performClick()
+        compose.waitForIdle()
+        assertEquals(Prayer.obligatory.toSet() - Prayer.ISHA, SettingsStore.get(context).flow.value.silentPrayers)
+        save("today_bells", draw(compose.activity.window.decorView))
+    }
+
+    private fun notice(name: String) {
+        settings()
+        shadowOf(context).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
+        ShadowAlarmManager.setCanScheduleExactAlarms(true)
+        compose.setContent { AwqatTheme { AwqatRoot(Tab.SETTINGS, clock = { evening }) } }
+        compose.waitForIdle()
+        save(name, draw(compose.activity.window.decorView))
+    }
+
+    private fun qibla(name: String, reading: CompassReading) {
+        settings()
+        val current = SettingsStore.get(context).flow.value
+        val state = mutableStateOf(reading)
+        compose.setContent {
+            AwqatTheme {
+                Surface { QiblaContent(current, true, state) {} }
+            }
+        }
+        compose.waitForIdle()
+        save(name, draw(compose.activity.window.decorView))
+    }
+
+    // Yogyakarta's qibla is at 294.7 degrees.
+    @Test @Config(qualifiers = "in-w392dp-h700dp-xhdpi")
+    fun qiblaTurnLeft() {
+        qibla("qibla_left", CompassReading(330f, flat = true, accurate = false))
+        compose.onNodeWithText("Putar ke kiri").assertExists()
+        compose.onNodeWithText("Kompas sedang", substring = true).assertExists()
+    }
+
+    @Test @Config(qualifiers = "in-w392dp-h700dp-night-xhdpi")
+    fun qiblaFacing() {
+        qibla("qibla_facing", CompassReading(296f, flat = true, accurate = true))
+        compose.onNodeWithText("Anda sudah menghadap kiblat").assertExists()
+        compose.onNodeWithText("Kompas sedang", substring = true).assertDoesNotExist()
+    }
+
+    @Test @Config(qualifiers = "ar-ldrtl-w392dp-h700dp-xhdpi")
+    fun qiblaArabicTurnRight() = qibla("qibla_ar", CompassReading(200f, flat = true, accurate = true))
+
+    @Test @Config(qualifiers = "in-w392dp-h750dp-xhdpi")
+    fun qiblaWithoutCompass() = shoot("qibla_none", Tab.QIBLA)
+
+    private fun widget(name: String, wDp: Int, hDp: Int, bar: Boolean = true, hour: Int = 10) {
+        settings()
+        val now = LocalDate.of(2027, 1, 7).atTime(hour, 0).atZone(ZoneId.of("Asia/Jakarta")).toInstant()
+        val density = context.resources.displayMetrics.density
+        val parent = FrameLayout(compose.activity)
+        val view = PrayerWidget.build(context, now, bar).apply(compose.activity, parent) as ViewGroup
+        assertEquals(5, view.findViewById<ViewGroup>(android.R.id.background).childCount)
+        val countdown = view.findViewById<Chronometer>(R.id.countdown)
+        countdown.base = countdown.base // what the first tick does once the view is on screen
+        assertTrue(countdown.isCountDown)
+        assertEquals(!bar, countdown.text.contains(" · "))
+        assertEquals(bar, view.findViewById<ProgressBar>(R.id.remaining) != null)
+        val w = (wDp * density).toInt()
+        val h = (hDp * density).toInt()
+        repeat(2) { // autosize settles on the second pass
+            view.measure(
+                View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY),
+            )
+            view.layout(0, 0, w, h)
+        }
+        // On a wallpaper, since the header has no background of its own.
+        parent.setBackgroundColor(0xFF5B7F95.toInt())
+        parent.addView(view)
+        parent.layout(0, 0, w, h)
+        save(name, draw(parent))
+    }
+
+    @Test
+    fun widgetBarRunsOutTowardsTheNextPrayer() {
+        settings()
+        val s = SettingsStore.get(context).flow.value
+        val dhuhr = s.schedule.day(LocalDate.of(2027, 1, 7)).instant(Prayer.DHUHR)
+        val asr = s.schedule.next(dhuhr).at
+        fun left(now: Instant) = PrayerWidget.build(context, now, bar = true).apply(compose.activity, null)
+            .findViewById<ProgressBar>(R.id.remaining).progress
+        assertEquals(1000, left(dhuhr))
+        assertEquals(500, left(dhuhr.plus(Duration.between(dhuhr, asr).dividedBy(2))))
+        assertEquals(0, left(asr.minusSeconds(1)))
+    }
+
+    @Test
+    fun widgetCountsDownToSunriseDuringFajr() {
+        settings()
+        val s = SettingsStore.get(context).flow.value
+        val day = s.schedule.day(LocalDate.of(2027, 1, 7))
+        val fajr = day.instant(Prayer.FAJR)
+        val sunrise = day.instant(Prayer.SUNRISE)
+        fun view(now: Instant) = PrayerWidget.build(context, now, bar = true).apply(compose.activity, null)
+        fun left(now: Instant) = view(now).findViewById<ProgressBar>(R.id.remaining).progress
+        // The box keeps showing Fajr: it is the day's timetable.
+        fun box(now: Instant) = view(now).findViewById<ViewGroup>(android.R.id.background)
+        fun highlighted(now: Instant) = (0 until 5).single { box(now).getChildAt(it).background != null }
+        for (now in listOf(fajr, sunrise)) {
+            assertEquals("Subuh", box(now).getChildAt(0).findViewById<TextView>(R.id.name).text.toString())
+            assertEquals("04.05", box(now).getChildAt(0).findViewById<TextView>(R.id.time).text.toString())
+        }
+        assertEquals(0, highlighted(fajr))
+        assertEquals(1, highlighted(sunrise))
+        assertEquals(1000, left(fajr))
+        assertEquals("Menuju Terbit", view(fajr).findViewById<TextView>(R.id.target).text.toString())
+        assertEquals("Menuju Dzuhur", view(sunrise).findViewById<TextView>(R.id.target).text.toString())
+        assertEquals(0, left(sunrise.minusSeconds(1)))
+        assertEquals(sunrise, PrayerWidget.nextChange(s, sunrise.minusSeconds(20)))
+        assertEquals(1000, left(sunrise))
+    }
+
+    @Test @Config(qualifiers = "in-w392dp-h800dp-xhdpi")
+    fun todayDuringFajr() {
+        settings()
+        val current = SettingsStore.get(context).flow.value
+        val now = LocalDate.of(2027, 1, 7).atTime(5, 0).atZone(ZoneId.of("Asia/Jakarta")).toInstant()
+        compose.setContent { AwqatTheme { Surface { TodayScreen(current, now, {}, {}, {}) } } }
+        compose.waitForIdle()
+        compose.onNodeWithText("Menuju Terbit").assertExists()
+        compose.onNodeWithText("Tiba dalam").assertDoesNotExist()
+        save("today_fajr", draw(compose.activity.window.decorView))
+    }
+
+    @Test fun widgetDuringFajr() = widget("widget_fajr", 340, 80, hour = 5)
+    @Test fun widgetSmallDuringFajr() = widget("widget_fajr_small", 250, 48, bar = false, hour = 5)
+
+    @Test
+    fun widgetCornersShareACentre() {
+        settings()
+        val now = LocalDate.of(2027, 1, 7).atTime(5, 0).atZone(ZoneId.of("Asia/Jakarta")).toInstant()
+        val box = PrayerWidget.build(context, now, bar = true).apply(compose.activity, null)
+            .findViewById<ViewGroup>(android.R.id.background)
+        val outer = (box.background as GradientDrawable).cornerRadius
+        val inner = (box.getChildAt(0).background as GradientDrawable).cornerRadius
+        assertEquals(box.paddingLeft.toFloat(), outer - inner, 0.01f)
+        assertEquals(box.paddingTop, box.paddingLeft)
+    }
+
+    @Test @Config(qualifiers = "in-night-xhdpi")
+    fun widgetTallDark() = widget("widget_tall_dark", 360, 115, hour = 5)
+
+    @Test
+    fun widgetHeaderIsDarkOnALightWallpaper() {
+        val white = Bitmap.createBitmap(8, 8, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.WHITE) }
+        assertTrue(WallpaperColors.fromBitmap(white).colorHints and WallpaperColors.HINT_SUPPORTS_DARK_TEXT != 0)
+        val dark = View.inflate(compose.activity, R.layout.widget_header_dark, null)
+        val light = View.inflate(compose.activity, R.layout.widget_header, null)
+        assertTrue(Color.luminance(dark.findViewById<TextView>(R.id.date).currentTextColor) < 0.1f)
+        assertTrue(Color.luminance(light.findViewById<TextView>(R.id.date).currentTextColor) > 0.9f)
+    }
+
+    @Test
+    fun widgetIsRedrawnAtEachPrayerAndAtMidnight() {
+        settings()
+        val s = SettingsStore.get(context).flow.value
+        val zone = ZoneId.of("Asia/Jakarta")
+        val day = LocalDate.of(2027, 1, 7)
+        val morning = day.atTime(10, 0).atZone(zone).toInstant()
+        // From sunrise at 05:25 to Dhuhr at 11:47 a step is 191 seconds.
+        val step = Duration.between(morning, PrayerWidget.nextChange(s, morning)).seconds
+        assertTrue("$step", step in 1..195)
+        val last = s.schedule.next(morning).at
+        assertEquals(last, PrayerWidget.nextChange(s, last.minusSeconds(20)))
+        val evening = day.atTime(23, 59).atZone(zone).toInstant()
+        assertEquals(day.plusDays(1).atStartOfDay(zone).toInstant(), PrayerWidget.nextChange(s, evening))
+    }
+
+    @Test @Config(fontScale = 1.3f)
+    fun widgetLargeFont() = widget("widget_font", 340, 70)
+
+    @Test fun widgetLight() = widget("widget", 340, 70)
+    @Test fun widgetSmall() = widget("widget_small", 250, 48, bar = false)
+    @Test fun widgetTall() = widget("widget_tall", 340, 96)
+    @Test fun widgetLowest() = widget("widget_lowest", 250, 70)
+    @Test fun widgetAlmostOver() = widget("widget_almost", 340, 80, hour = 11)
+
+    @Test @Config(qualifiers = "ar-ldrtl-night-xhdpi")
+    fun widgetArabicDark() = widget("widget_ar_dark", 340, 70)
+
+    @Test
+    fun widgetBuildsInEveryLanguage() {
+        for (tag in LANGUAGES) {
+            RuntimeEnvironment.setQualifiers("+b+" + tag.replace('-', '+'))
+            widget("widget_$tag", 300, 76)
+            widget("widget_low_$tag", 300, 56, bar = false)
+            widget("widget_fajr_$tag", 250, 76, hour = 5)
+        }
+    }
+}

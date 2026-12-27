@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Awqat" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/window</item>
+    </style>
+
+    <style name="WidgetRoot">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <!-- The rows above and below the box have a fixed height, and text in dp, because the widget cannot
+         grow: larger text there would leave no room for the prayer times.
+         They lie directly on the wallpaper, so the text is light with a shadow, or dark on light wallpapers. -->
+    <style name="WidgetHeader">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">19dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingHorizontal">8dp</item>
+        <item name="android:paddingBottom">3dp</item>
+    </style>
+
+    <style name="WidgetIcon">
+        <item name="android:layout_width">14dp</item>
+        <item name="android:layout_height">14dp</item>
+        <item name="android:layout_marginEnd">3dp</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:tint">#FFFFFF</item>
+    </style>
+
+    <style name="WidgetIcon.Dark">
+        <item name="android:tint">#DE000000</item>
+    </style>
+
+    <style name="WidgetInfo">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:fallbackLineSpacing">false</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:shadowColor">#99000000</item>
+        <item name="android:shadowDy">1</item>
+        <item name="android:shadowRadius">3</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textSize">12dp</item>
+    </style>
+
+    <style name="WidgetInfo.Dark">
+        <item name="android:shadowColor">@android:color/transparent</item>
+        <item name="android:textColor">#DE000000</item>
+    </style>
+
+    <style name="WidgetFooter">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">18dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingHorizontal">8dp</item>
+        <item name="android:paddingTop">2dp</item>
+    </style>
+
+    <style name="WidgetBar" parent="@android:style/Widget.Material.ProgressBar.Horizontal">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">8dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:max">1000</item>
+        <item name="android:maxHeight">8dp</item>
+        <item name="android:minHeight">8dp</item>
+        <item name="android:mirrorForRtl">true</item>
+        <item name="android:progressDrawable">@drawable/widget_bar</item>
+    </style>
+
+    <style name="WidgetBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/widget_background</item>
+        <item name="android:baselineAligned">false</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:padding">@dimen/widget_padding</item>
+    </style>
+
+    <style name="WidgetCell">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingHorizontal">3dp</item>
+    </style>
+
+    <style name="WidgetCell.Next">
+        <item name="android:layout_weight">1.25</item>
+        <item name="android:background">@drawable/widget_next</item>
+    </style>
+
+    <style name="WidgetCell.Next.Countdown">
+        <item name="android:layout_weight">1.9</item>
+    </style>
+
+    <style name="WidgetName">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">2</item>
+        <item name="android:autoSizeMaxTextSize">13dp</item>
+        <item name="android:autoSizeMinTextSize">6dp</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:fallbackLineSpacing">false</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:gravity">bottom|center_horizontal</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/widget_name</item>
+    </style>
+
+    <style name="WidgetName.Next">
+        <item name="android:textColor">@color/widget_on_next</item>
+    </style>
+
+    <style name="WidgetTime">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">3</item>
+        <item name="android:autoSizeMaxTextSize">20dp</item>
+        <item name="android:autoSizeMinTextSize">8dp</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fallbackLineSpacing">false</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:gravity">top|center_horizontal</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/widget_time</item>
+    </style>
+
+    <style name="WidgetTime.Next">
+        <item name="android:textColor">@color/widget_on_next</item>
+    </style>
+</resources>

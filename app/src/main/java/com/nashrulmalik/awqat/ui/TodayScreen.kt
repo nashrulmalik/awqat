@@ -1,0 +1,314 @@
+@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
+
+package com.nashrulmalik.awqat.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledIconToggleButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearWavyProgressIndicator
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialShapes
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SegmentedListItem
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.toShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.nashrulmalik.awqat.R
+import com.nashrulmalik.awqat.core.Prayer
+import com.nashrulmalik.awqat.core.imsak
+import com.nashrulmalik.awqat.data.Settings
+import com.nashrulmalik.awqat.data.nameIn
+import com.nashrulmalik.awqat.silence.SilenceController
+import com.nashrulmalik.awqat.silence.nameRes
+import java.time.Duration
+import java.time.Instant
+import java.util.TimeZone
+
+@Composable
+fun TodayScreen(
+    settings: Settings,
+    now: Instant,
+    update: ((Settings) -> Settings) -> Unit,
+    openSettings: () -> Unit,
+    openYear: (Prayer?) -> Unit,
+) {
+    val formats = rememberFormats()
+    val schedule = remember(settings) { settings.schedule }
+    val zone = settings.place.zone
+    val date = now.atZone(zone).toLocalDate()
+    val day = remember(schedule, date) { schedule.day(date) }
+    val next = remember(schedule, now) { schedule.next(now) }
+    val previous = remember(schedule, now) { schedule.previous(now) }
+
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Column(Modifier.padding(horizontal = 4.dp)) {
+            Row(
+                Modifier.clip(MaterialTheme.shapes.medium).clickable(onClick = openSettings).padding(vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(painterResource(R.drawable.ic_location), null, Modifier.size(24.dp), MaterialTheme.colorScheme.primary)
+                Spacer(Modifier.width(8.dp))
+                Text(settings.place.nameIn(formats.locale), style = MaterialTheme.typography.headlineSmallEmphasized)
+            }
+            Text(
+                formats.fullDate(date) + " · " + formats.hijri(date, settings.hijriShift),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        if (settings.placeIsGuess) {
+            ActionCard(stringResource(R.string.location_guess), stringResource(R.string.location), onClick = openSettings)
+        }
+        if (settings.hasTravelled()) {
+            ActionCard(
+                stringResource(R.string.zone_changed), stringResource(R.string.location),
+                dismiss = { update { it.copy(phoneZone = TimeZone.getDefault().id) } },
+                onClick = openSettings,
+            )
+        }
+
+        val total = Duration.between(previous.at, next.at).toMinutes().coerceAtLeast(1)
+        val passed = Duration.between(previous.at, now).toMinutes()
+        // Round up, so that "1 min" shows until the time has really started.
+        val left = ((Duration.between(now, next.at).seconds + 59) / 60).toInt()
+        val nextName = if (schedule.isJumuah(next.prayer, next.day.date)) R.string.jumuah else next.prayer.nameRes()
+        Surface(
+            color = MaterialTheme.colorScheme.primaryContainer,
+            shape = MaterialTheme.shapes.extraLargeIncreased,
+        ) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 18.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(stringResource(nextName), style = MaterialTheme.typography.headlineMediumEmphasized)
+                        Text(
+                            formats.time(next.at.atZone(zone).toLocalTime()),
+                            style = MaterialTheme.typography.displayMediumEmphasized,
+                            maxLines = 1,
+                        )
+                    }
+                    Box(
+                        Modifier.size(56.dp)
+                            .background(MaterialTheme.colorScheme.primary, MaterialShapes.Cookie9Sided.toShape()),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            painterResource(R.drawable.ic_mosque), null, Modifier.size(28.dp),
+                            MaterialTheme.colorScheme.onPrimary,
+                        )
+                    }
+                }
+                Spacer(Modifier.height(10.dp))
+                LinearWavyProgressIndicator(
+                    progress = { passed.toFloat() / total },
+                    modifier = Modifier.fillMaxWidth(),
+                    trackColor = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.16f),
+                )
+                Spacer(Modifier.height(8.dp))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        // Sunrise is not a prayer that starts but the end of Fajr.
+                        if (next.prayer == Prayer.SUNRISE) {
+                            stringResource(R.string.countdown_to, stringResource(nextName))
+                        } else {
+                            stringResource(R.string.starts_in)
+                        },
+                        Modifier.alignByBaseline(), style = MaterialTheme.typography.titleMedium,
+                    )
+                    Text(
+                        formats.duration(left),
+                        Modifier.alignByBaseline(), style = MaterialTheme.typography.titleLargeEmphasized,
+                    )
+                }
+            }
+        }
+
+        SilenceStatus(now, zone, formats, update)
+        if (settings.noticePrayers.isNotEmpty()) NoticePermissionCard()
+        if (settings.legend && (settings.notice || settings.autoSilent)) {
+            ToggleLegend(settings.notice, settings.autoSilent) { update { it.copy(legend = false) } }
+        }
+
+        Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
+            val imsak = settings.hasImsak && settings.isRamadan(date)
+            val rows = Prayer.entries.size + if (imsak) 1 else 0
+            if (imsak) {
+                SegmentedListItem(
+                    onClick = { openYear(Prayer.FAJR) },
+                    shapes = ListItemDefaults.segmentedShapes(0, rows), colors = rowColors(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    trailingContent = {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                formats.time(day.imsak().atZone(zone).toLocalTime()),
+                                style = MaterialTheme.typography.titleLargeEmphasized,
+                            )
+                            // As wide as the icons of the other rows, to keep the times in one column.
+                            val icons = listOf(settings.notice, settings.autoSilent).count { it }
+                            Spacer(Modifier.width(4.dp + 48.dp * icons))
+                        }
+                    },
+                ) { Text(stringResource(R.string.imsak), style = MaterialTheme.typography.titleMediumEmphasized) }
+            }
+            Prayer.entries.forEachIndexed { index, prayer ->
+                val isNext = prayer == next.prayer && next.day.date == date
+                val jumuah = schedule.isJumuah(prayer, date)
+                val name = stringResource(if (jumuah) R.string.jumuah else prayer.nameRes())
+                val pin = settings.pins[prayer]
+                SegmentedListItem(
+                    selected = isNext,
+                    onClick = { openYear(prayer.takeIf { it != Prayer.SUNRISE }) },
+                    shapes = ListItemDefaults.segmentedShapes(index + rows - Prayer.entries.size, rows), colors = rowColors(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    supportingContent = if (pin != null && !jumuah) {
+                        { Text(stringResource(R.string.pinned_at, formats.time(pin))) }
+                    } else {
+                        null
+                    },
+                    trailingContent = {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                formats.time(day.instant(prayer).atZone(zone).toLocalTime()),
+                                style = MaterialTheme.typography.titleLargeEmphasized,
+                            )
+                            Spacer(Modifier.width(4.dp))
+                            if (settings.notice) {
+                                PrayerToggle(
+                                    R.drawable.ic_bell, R.drawable.ic_bell_off,
+                                    stringResource(R.string.notice) + " · " + name,
+                                    prayer in settings.noticeChoice, visible = prayer != Prayer.SUNRISE,
+                                ) { on ->
+                                    update {
+                                        it.copy(noticeChoice = if (on) it.noticeChoice + prayer else it.noticeChoice - prayer)
+                                    }
+                                }
+                            }
+                            if (settings.autoSilent) {
+                                PrayerToggle(
+                                    R.drawable.ic_dnd, R.drawable.ic_dnd_off, stringResource(R.string.silence_during, name),
+                                    prayer in settings.silentPrayers, visible = prayer != Prayer.SUNRISE,
+                                ) { on ->
+                                    update {
+                                        it.copy(silentPrayers = if (on) it.silentPrayers + prayer else it.silentPrayers - prayer)
+                                    }
+                                }
+                            }
+                        }
+                    },
+                ) { Text(name, style = MaterialTheme.typography.titleMedium) }
+            }
+        }
+    }
+}
+
+/** Keeps its space when it is not [visible], so that the times stay in one column. */
+@Composable
+private fun PrayerToggle(
+    iconOn: Int,
+    iconOff: Int,
+    description: String,
+    on: Boolean,
+    visible: Boolean,
+    onChange: (Boolean) -> Unit,
+) {
+    Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+        if (visible) {
+            FilledIconToggleButton(on, onChange) { Icon(painterResource(if (on) iconOn else iconOff), description) }
+        }
+    }
+}
+
+/** Says what the icons in the list are for, until the user closes it. */
+@Composable
+private fun ToggleLegend(notice: Boolean, silence: Boolean, close: () -> Unit) {
+    val color = MaterialTheme.colorScheme.onSurfaceVariant
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f).padding(start = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(stringResource(R.string.toggles_hint), style = MaterialTheme.typography.bodyMedium, color = color)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                listOfNotNull(
+                    (R.drawable.ic_bell to R.string.notice).takeIf { notice },
+                    (R.drawable.ic_dnd to R.string.auto_silent).takeIf { silence },
+                ).forEach { (icon, text) ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(painterResource(icon), null, Modifier.size(18.dp), MaterialTheme.colorScheme.primary)
+                        Spacer(Modifier.width(6.dp))
+                        Text(stringResource(text), style = MaterialTheme.typography.labelLarge, color = color)
+                    }
+                }
+            }
+        }
+        IconButton(close) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.close), tint = color) }
+    }
+}
+
+/** Shown while the phone is silenced by the app. */
+@Composable
+private fun SilenceStatus(
+    now: Instant,
+    zone: java.time.ZoneId,
+    formats: Formats,
+    update: ((Settings) -> Settings) -> Unit,
+) {
+    val context = LocalContext.current
+    var version by remember { mutableStateOf(0) }
+    val until = remember(now, version) { SilenceController(context).activeUntil } ?: return
+    ActionCard(
+        stringResource(R.string.auto_silent) + " · " +
+            stringResource(R.string.silenced_until, formats.time(until.atZone(zone).toLocalTime())),
+        stringResource(R.string.restore_sound),
+    ) {
+        SilenceController(context).dismiss(Instant.now())
+        update { it } // applies the dismissal
+        version++
+    }
+}
+
+@Composable
+fun ActionCard(text: String, action: String, dismiss: (() -> Unit)? = null, onClick: () -> Unit) {
+    Surface(
+        color = MaterialTheme.colorScheme.tertiaryContainer,
+        shape = MaterialTheme.shapes.largeIncreased,
+    ) {
+        Column(Modifier.fillMaxWidth().padding(start = 20.dp, top = 16.dp, end = 12.dp, bottom = 4.dp)) {
+            Text(text, Modifier.padding(end = 8.dp), style = MaterialTheme.typography.bodyMedium)
+            Row(Modifier.align(Alignment.End)) {
+                val color = MaterialTheme.colorScheme.onTertiaryContainer
+                if (dismiss != null) TextButton(dismiss) { Text(stringResource(R.string.close), color = color) }
+                TextButton(onClick) { Text(action, color = color) }
+            }
+        }
+    }
+}

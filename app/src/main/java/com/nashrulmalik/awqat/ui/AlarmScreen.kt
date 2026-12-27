@@ -1,0 +1,449 @@
+@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
+
+package com.nashrulmalik.awqat.ui
+
+import android.app.Activity
+import android.content.Context
+import android.content.Intent
+import android.media.RingtoneManager
+import android.net.Uri
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SegmentedListItem
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.ToggleButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.unit.dp
+import androidx.core.content.IntentCompat
+import com.nashrulmalik.awqat.R
+import com.nashrulmalik.awqat.alarm.AlarmController
+import com.nashrulmalik.awqat.alarm.nameRes
+import com.nashrulmalik.awqat.core.AlarmTime
+import com.nashrulmalik.awqat.core.PrayerAlarm
+import com.nashrulmalik.awqat.core.nextRing
+import com.nashrulmalik.awqat.data.Settings
+import java.time.DayOfWeek
+import java.time.Instant
+import java.time.temporal.WeekFields
+import kotlin.math.abs
+import kotlin.math.roundToInt
+import kotlin.math.sign
+
+@Composable
+fun AlarmScreen(
+    settings: Settings,
+    now: Instant,
+    update: ((Settings) -> Settings) -> Unit,
+    edit: (PrayerAlarm) -> Unit,
+) {
+    val context = LocalContext.current
+    val formats = rememberFormats()
+    val schedule = remember(settings) { settings.schedule }
+    val zone = settings.place.zone
+
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Text(
+            stringResource(R.string.alarm), Modifier.padding(horizontal = 4.dp),
+            style = MaterialTheme.typography.headlineSmallEmphasized,
+        )
+        if (settings.alarms.any { it.enabled }) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { AlarmPermissionCards() }
+        }
+
+        var version by remember { mutableStateOf(0) }
+        val snoozed = remember(now, settings, version) { AlarmController(context).snoozed }
+        if (snoozed != null) {
+            ActionCard(
+                AlarmController.title(context, formats, snoozed.alarm) + " · " +
+                    stringResource(R.string.alarm_snoozed, formats.time(snoozed.at.atZone(zone).toLocalTime())),
+                stringResource(R.string.alarm_stop),
+            ) {
+                AlarmController(context).cancelSnooze()
+                update { it } // reschedules
+                version++
+            }
+        }
+
+        if (settings.alarms.isEmpty()) {
+            Surface(color = MaterialTheme.colorScheme.surfaceContainer, shape = MaterialTheme.shapes.extraLarge) {
+                Text(
+                    stringResource(R.string.alarm_empty), Modifier.fillMaxWidth().padding(24.dp),
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+            }
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
+            // In the order of the day.
+            val rows = settings.alarms.map { it to schedule.nextRing(it, now) }
+                .sortedBy { (_, at) -> at?.atZone(zone)?.toLocalTime() }
+            rows.forEachIndexed { index, (alarm, at) ->
+                val description = AlarmController.describe(context, formats, alarm)
+                SegmentedListItem(
+                    onClick = { edit(alarm) },
+                    shapes = ListItemDefaults.segmentedShapes(index, rows.size), colors = rowColors(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    overlineContent = {
+                        Column {
+                            if (alarm.label.isNotEmpty()) {
+                                Text(
+                                    alarm.label, style = MaterialTheme.typography.titleMediumEmphasized,
+                                    color = MaterialTheme.colorScheme.primary,
+                                )
+                            }
+                            Text(description)
+                        }
+                    },
+                    supportingContent = { Text(formats.days(alarm.days, stringResource(R.string.alarm_every_day))) },
+                    trailingContent = {
+                        Switch(
+                            alarm.enabled,
+                            { on -> update { s -> s.withAlarm(alarm.copy(enabled = on)) } },
+                            Modifier.semantics { contentDescription = AlarmController.title(context, formats, alarm) },
+                        )
+                    },
+                ) {
+                    Text(
+                        at?.let { formats.time(it.atZone(zone).toLocalTime()) }.orEmpty(),
+                        style = MaterialTheme.typography.headlineMediumEmphasized,
+                        color = if (alarm.enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline,
+                    )
+                }
+            }
+        }
+        Button(
+            {
+                val id = (settings.alarms.maxOfOrNull { it.id } ?: 0) + 1
+                edit(PrayerAlarm(id, AlarmTime.FAJR, -30))
+            },
+            Modifier.fillMaxWidth().heightIn(min = 56.dp),
+        ) {
+            Icon(painterResource(R.drawable.ic_add), null, Modifier.size(24.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(R.string.alarm_add), style = MaterialTheme.typography.titleMedium)
+        }
+    }
+}
+
+private fun Settings.withAlarm(alarm: PrayerAlarm) =
+    copy(alarms = if (alarms.any { it.id == alarm.id }) alarms.map { if (it.id == alarm.id) alarm else it } else alarms + alarm)
+
+/** Fills the screen. Nothing changes until the user saves. */
+@Composable
+fun AlarmEditor(
+    settings: Settings,
+    now: Instant,
+    start: PrayerAlarm,
+    update: ((Settings) -> Settings) -> Unit,
+    close: () -> Unit,
+) {
+    val existing = settings.alarms.any { it.id == start.id }
+    var alarm by rememberSaveable { mutableStateOf(start) }
+    BackHandler(onBack = close)
+
+    Column(Modifier.fillMaxSize().imePadding()) { // keeps the label in sight above the keyboard
+        Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
+            IconButton(close) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.close)) }
+            Text(
+                stringResource(if (existing) R.string.alarm_edit else R.string.alarm_add),
+                Modifier.weight(1f).padding(horizontal = 8.dp).semantics { heading() },
+                style = MaterialTheme.typography.titleLargeEmphasized,
+            )
+            if (existing) {
+                TextButton({
+                    update { s -> s.copy(alarms = s.alarms.filter { it.id != start.id }) }
+                    close()
+                }) { Text(stringResource(R.string.alarm_delete), color = MaterialTheme.colorScheme.error) }
+            }
+        }
+        AlarmFields(settings, now, alarm, Modifier.weight(1f)) { alarm = it }
+        Button(
+            {
+                update { it.withAlarm(alarm.copy(enabled = true, label = alarm.label.trim())) }
+                close()
+            },
+            Modifier.fillMaxWidth().padding(16.dp).heightIn(min = 56.dp),
+        ) { Text(stringResource(R.string.alarm_save), style = MaterialTheme.typography.titleMedium) }
+    }
+}
+
+@Composable
+private fun AlarmFields(
+    settings: Settings,
+    now: Instant,
+    alarm: PrayerAlarm,
+    modifier: Modifier,
+    onChange: (PrayerAlarm) -> Unit,
+) {
+    val context = LocalContext.current
+    val formats = rememberFormats()
+    val schedule = remember(settings) { settings.schedule }
+    val next = remember(alarm, schedule, now) { schedule.nextRing(alarm, now) }?.atZone(settings.place.zone)
+    // Before, at or after. The length is kept apart, so that it comes back after a visit to "at".
+    val side = alarm.offset.sign
+    var minutes by rememberSaveable { mutableIntStateOf(if (side == 0) 30 else abs(alarm.offset)) }
+    fun set(newSide: Int, length: Int = minutes) {
+        minutes = length
+        onChange(alarm.copy(offset = newSide * length))
+    }
+
+    Column(
+        modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(20.dp),
+    ) {
+        Surface(color = MaterialTheme.colorScheme.primaryContainer, shape = MaterialTheme.shapes.extraLarge) {
+            Column(Modifier.fillMaxWidth().padding(20.dp)) {
+                Text(
+                    AlarmController.describe(context, formats, alarm),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                next?.let {
+                    Text(formats.time(it.toLocalTime()), style = MaterialTheme.typography.displayMediumEmphasized)
+                    Text(
+                        stringResource(R.string.alarm_next, formats.weekday(it.toLocalDate())),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+            }
+        }
+        // In the order of the sentence they make: before, Fajr, 30 minutes.
+        Field(stringResource(R.string.alarm_when)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
+                listOf(
+                    Triple(-1, R.string.alarm_side_before, ButtonGroupDefaults.connectedLeadingButtonShapes()),
+                    Triple(0, R.string.alarm_side_at, ButtonGroupDefaults.connectedMiddleButtonShapes()),
+                    Triple(1, R.string.alarm_side_after, ButtonGroupDefaults.connectedTrailingButtonShapes()),
+                ).forEach { (value, text, shapes) ->
+                    ToggleButton(
+                        side == value, { set(value) }, Modifier.weight(1f), shapes = shapes,
+                        contentPadding = PaddingValues(horizontal = 8.dp),
+                    ) { Text(stringResource(text), maxLines = 1) }
+                }
+            }
+        }
+        Field(stringResource(R.string.alarm_time)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                val times = AlarmTime.entries.filter { it != AlarmTime.IMSAK || settings.hasImsak || alarm.time == it }
+                times.forEach { time ->
+                    // An offset meant for a prayer makes no sense here, where most want the time itself.
+                    val toExact = time.prayer == null && alarm.time.prayer != null
+                    ToggleButton(
+                        alarm.time == time,
+                        { onChange(alarm.copy(time = time, offset = if (toExact) 0 else alarm.offset)) },
+                    ) { Text(stringResource(time.nameRes())) }
+                }
+            }
+        }
+        if (side != 0) {
+            val gap = stringResource(R.string.alarm_gap)
+            Field(gap, trailing = { Text(formats.duration(minutes), style = MaterialTheme.typography.titleMediumEmphasized) }) {
+                // The slider moves in steps of five minutes, the buttons by one.
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    StepButton(R.drawable.ic_remove, R.string.decrease, minutes > 1) { set(side, minutes - 1) }
+                    Slider(
+                        minutes.toFloat(), { set(side, ((it / 5).roundToInt() * 5).coerceAtLeast(1)) },
+                        Modifier.weight(1f).semantics { contentDescription = gap },
+                        valueRange = 1f..PrayerAlarm.MAX_OFFSET.toFloat(),
+                    )
+                    StepButton(R.drawable.ic_add, R.string.increase, minutes < PrayerAlarm.MAX_OFFSET) { set(side, minutes + 1) }
+                }
+            }
+        }
+        // What the switch returns to when it is turned off.
+        var someDays by rememberSaveable {
+            mutableStateOf(if (alarm.days.size < 7) alarm.days else DayOfWeek.entries.take(5).toSet())
+        }
+        // Not derived from the days, or the buttons would vanish under the finger that picks the seventh.
+        var everyDay by rememberSaveable { mutableStateOf(alarm.days.size == 7) }
+        Field(
+            stringResource(R.string.alarm_days),
+            trailing = {
+                Row(
+                    Modifier.toggleable(everyDay, role = Role.Switch) { on ->
+                        everyDay = on
+                        onChange(alarm.copy(days = if (on) DayOfWeek.entries.toSet() else someDays))
+                    }.heightIn(min = 48.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Text(stringResource(R.string.alarm_every_day), style = MaterialTheme.typography.bodyLarge)
+                    Switch(everyDay, null)
+                }
+            },
+        ) {
+            if (!everyDay) {
+                DayPicker(alarm.days, formats) {
+                    if (it.size < 7) someDays = it
+                    onChange(alarm.copy(days = it))
+                }
+            }
+        }
+        Field(stringResource(R.string.alarm_label)) { LabelInput(alarm.label) { onChange(alarm.copy(label = it)) } }
+        Field(stringResource(R.string.alarm_sound)) { SoundRow(alarm.sound) { onChange(alarm.copy(sound = it)) } }
+    }
+}
+
+/** An input under its label, with room for something more at the end of the label's line. */
+@Composable
+private fun Field(label: String, trailing: @Composable () -> Unit = {}, content: @Composable () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                label, Modifier.weight(1f),
+                style = MaterialTheme.typography.titleSmallEmphasized, color = MaterialTheme.colorScheme.primary,
+            )
+            trailing()
+        }
+        content()
+    }
+}
+
+@Composable
+private fun DayPicker(days: Set<DayOfWeek>, formats: Formats, onChange: (Set<DayOfWeek>) -> Unit) {
+    val first = WeekFields.of(formats.locale).firstDayOfWeek
+    Row(horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
+        for (i in 0L..6L) {
+            val day = first.plus(i)
+            val on = day in days
+            ToggleButton(
+                on,
+                // An alarm without days would never ring, so the last one stays.
+                { if (!on) onChange(days + day) else if (days.size > 1) onChange(days - day) },
+                Modifier.weight(1f),
+                contentPadding = PaddingValues(0.dp),
+                shapes = when (i) {
+                    0L -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                    6L -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+                    else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                },
+            ) {
+                val name = formats.dayName(day)
+                Text(formats.narrowDay(day), Modifier.clearAndSetSemantics { contentDescription = name }, maxLines = 1)
+            }
+        }
+    }
+}
+
+/** Free text, with the most common purposes one tap away. */
+@Composable
+private fun LabelInput(label: String, onChange: (String) -> Unit) {
+    val focus = LocalFocusManager.current
+    val name = stringResource(R.string.alarm_label)
+    Column {
+        OutlinedTextField(
+            label, { onChange(it.take(PrayerAlarm.MAX_LABEL)) },
+            Modifier.fillMaxWidth().semantics { contentDescription = name },
+            singleLine = true, shape = MaterialTheme.shapes.large,
+            keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
+            keyboardActions = KeyboardActions { focus.clearFocus() },
+        )
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf(R.string.alarm_label_suhoor, R.string.alarm_label_wake, R.string.alarm_label_night).forEach {
+                val text = stringResource(it)
+                FilterChip(label == text, { onChange(if (label == text) "" else text) }, { Text(text) })
+            }
+        }
+    }
+}
+
+@Composable
+private fun SoundRow(sound: String?, onChange: (String?) -> Unit) {
+    val context = LocalContext.current
+    val default = remember { RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM) }
+    val picker = rememberLauncherForActivityResult(StartActivityForResult()) { result ->
+        val data = result.data
+        if (result.resultCode == Activity.RESULT_OK && data != null) {
+            val uri = IntentCompat.getParcelableExtra(data, RingtoneManager.EXTRA_RINGTONE_PICKED_URI, Uri::class.java)
+            onChange(
+                when (uri) {
+                    null -> PrayerAlarm.VIBRATE_ONLY
+                    default -> null
+                    else -> uri.toString()
+                },
+            )
+        }
+    }
+    val title = when (sound) {
+        null -> stringResource(R.string.alarm_default_sound)
+        PrayerAlarm.VIBRATE_ONLY -> stringResource(R.string.alarm_vibrate_only)
+        else -> remember(sound) { soundTitle(context, sound) } ?: stringResource(R.string.alarm_default_sound)
+    }
+    SegmentedListItem(
+        onClick = {
+            val current = when (sound) {
+                null -> default
+                PrayerAlarm.VIBRATE_ONLY -> null
+                else -> Uri.parse(sound)
+            }
+            runCatching {
+                picker.launch(
+                    Intent(RingtoneManager.ACTION_RINGTONE_PICKER)
+                        .putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_ALARM)
+                        .putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true)
+                        .putExtra(RingtoneManager.EXTRA_RINGTONE_DEFAULT_URI, default)
+                        .putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, true)
+                        .putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, current),
+                )
+            }
+        },
+        shapes = ListItemDefaults.segmentedShapes(0, 1),
+        colors = rowColors(),
+        verticalAlignment = Alignment.CenterVertically,
+        trailingContent = { Icon(painterResource(R.drawable.ic_chevron), null, Modifier.size(24.dp)) },
+    ) { Text(title) }
+}
+
+private fun soundTitle(context: Context, uri: String): String? =
+    runCatching { RingtoneManager.getRingtone(context, Uri.parse(uri))?.getTitle(context) }.getOrNull()

@@ -1,0 +1,24 @@
+Awqat calculates prayer times on your phone. It has no accounts, ads, analytics or servers of its own, and it sends no data to the developer. Google Play may give the developer anonymous crash and performance statistics if you share them in Android.
+
+Location
+If you tap "Use my location", Awqat reads your approximate location to calculate prayer times and the qibla. To show the name of the town, the coordinates are passed to your phone's geocoding service. On most phones Google provides it, and it may process them online under its own privacy policy. The location is not read in the background. You can choose a city from the list instead, and then no location is read or sent.
+
+What is stored
+Your place, settings and alarms, with their labels, are stored on your phone. If backup is turned on in Android, they are included in your backup, for example in your Google account, and in transfers to a new phone.
+
+Permissions
+Do Not Disturb access, exact alarms, notifications, vibration and start at boot are used only to tell you when a prayer begins, silence the phone at prayer times, restore the sound, ring the alarms you set, and keep the widget up to date. The compass is used only to show the qibla.
+
+Sharing
+Awqat does not sell your data or share it for advertising.
+
+Deleting your data
+Clear the app's storage in Android's settings, or uninstall it. You can delete backups in your Google account.
+
+Children
+Awqat is suitable for all ages and does not knowingly collect data from children.
+
+Changes and contact
+Changes to this policy appear on this page and in the app. For questions, use the developer contact address on Awqat's Google Play page.
+
+Last updated: 27 December 2026

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The corners of the box and of the highlight share a centre only if the inner radius is the outer one
+         minus the padding. The system's widget radii assume another padding and differ per phone. -->
+    <dimen name="widget_radius">28dp</dimen>
+    <dimen name="widget_padding">4dp</dimen>
+    <dimen name="widget_inner_radius">24dp</dimen>
+</resources>
