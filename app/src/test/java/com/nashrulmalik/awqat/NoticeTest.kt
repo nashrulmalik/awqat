@@ -224,10 +224,10 @@ class NoticeTest {
         audio.ringerMode = AudioManager.RINGER_MODE_NORMAL
         greet { it.copy(autoSilent = true, silentMinutes = 35) }
         notice.sync(start(Prayer.ASR, 1))
-        assertTrue(body, body!!.endsWith("vibrate for 35 minutes."))
+        assertTrue(body, body!!.contains("vibrate for 35 minutes"))
         assertFalse(body, "[" in body!!)
         notice.sync(start(Prayer.DHUHR, 8))
-        assertTrue(body, body!!.endsWith("vibrate for 1 hour."))
+        assertTrue(body, body!!.contains("vibrate for 1 hour"))
         fun silent(p: Prayer, day: Int): Boolean {
             notice.sync(start(p, day))
             return "vibrate" in body!!
@@ -245,7 +245,7 @@ class NoticeTest {
         shadowOf(manager).setNotificationPolicyAccessGranted(true)
         greet { it.copy(autoSilent = true, silentMode = SilentMode.SILENT) }
         notice.sync(start(Prayer.ASR, 14))
-        assertTrue(body, body!!.endsWith("I'm silencing your phone for 20 minutes."))
+        assertTrue(body, body!!.endsWith("Your phone is on silent for 20 minutes, so you're all set 👌"))
     }
 
     @Test
@@ -257,11 +257,11 @@ class NoticeTest {
         notice.sync(start(Prayer.DHUHR))
         assertEquals(
             "Ayo sholat Dzuhur, Malik. Di awal siang ini pintu-pintu langit dibuka (HR Tirmidzi). " +
-                "Saya bantu senyapkan HP-mu selama 35 menit.",
+                "Saya bantu senyapkan HP-mu selama 35 menit, ya 😊",
             body,
         )
         notice.sync(start(Prayer.DHUHR, 9))
-        assertEquals("Halo Malik, ayo kita sholat dulu. Soal HP, biar saya senyapkan 35 menit.", body)
+        assertEquals("Halo Malik, ayo kita sholat dulu 😊 Soal HP, biar saya senyapkan 35 menit 👍", body)
         // Ramadan 1448 began on 8 February 2027.
         notice.sync(store.flow.value.schedule.day(LocalDate.of(2027, 2, 15)).instant(Prayer.MAGHRIB))
         assertTrue(body, Regex("berbuka").containsMatchIn(body!!))

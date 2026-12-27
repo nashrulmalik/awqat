@@ -6,121 +6,121 @@
     <string name="nickname">What should I call you?</string>
     <string name="nickname_empty">No name yet</string>
     <string-array name="greet_fajr">
-        <item>Good morning[, name]. It\'s time for Fajr.</item>
+        <item>Good morning[, name]. It\'s time for Fajr 🌅</item>
         <item>Hello[ name], the day begins with Fajr. Let\'s pray.</item>
         <item>Fajr has begun[, name]. Let\'s pray before the day gets busy.</item>
-        <item>Peace be upon you[, name]. Time to get up for Fajr.</item>
+        <item>Peace be upon you[, name]. Time to get up for Fajr 😊</item>
         <item>A new day[, name]. Let\'s start it with prayer.</item>
-        <item>Morning[, name]! The air is still fresh. A good moment for Fajr.</item>
+        <item>Morning[, name]! The air is still fresh. A good moment for Fajr 🌤️</item>
         <item>A gentle wake-up from me[, name]. It\'s Fajr.</item>
-        <item>Let\'s make wudu first. Fajr has begun.</item>
-        <item>I hope you slept well[, name]. It\'s time for Fajr.</item>
+        <item>Let\'s make wudu first. Fajr has begun 💧</item>
+        <item>I hope you slept well[, name]. It\'s time for Fajr 😊</item>
         <item>Before you open your other messages, let\'s pray Fajr.</item>
-        <item>Still sleepy[, name]? Wudu usually helps. It\'s Fajr.</item>
+        <item>Still sleepy[, name]? Wudu usually helps. It\'s Fajr 💧</item>
         <item>Let\'s start today calmly[, name]. Time to pray Fajr.</item>
     </string-array>
     <string-array name="greet_dhuhr">
-        <item>Hello[ name], let\'s pray first.</item>
-        <item>It\'s Dhuhr[, name]. Time for a break from the day.</item>
+        <item>Hello[ name], let\'s pray first 😊</item>
+        <item>It\'s Dhuhr[, name]. Time for a break from the day 🌿</item>
         <item>Dhuhr has begun[, name]. The rest can wait a moment.</item>
         <item>Peace be upon you[, name]. Let\'s pray Dhuhr.</item>
-        <item>Half the day is done[, name]. Let\'s pause for Dhuhr.</item>
+        <item>Half the day is done[, name]. Let\'s pause for Dhuhr ☀️</item>
         <item>If you\'re busy, this is a good moment to stop. It\'s Dhuhr.</item>
         <item>Just a reminder from me[, name]: Dhuhr has begun.</item>
-        <item>Hi[ name]! Some wudu will freshen you up. It\'s Dhuhr.</item>
+        <item>Hi[ name]! Some wudu will freshen you up. It\'s Dhuhr 💧</item>
         <item>How is your day going[, name]? Let\'s take a break for Dhuhr.</item>
-        <item>Work can wait a little. Let\'s pray Dhuhr.</item>
+        <item>Work can wait a little. Let\'s pray Dhuhr 👍</item>
         <item>Take a breath[, name]. It\'s time for Dhuhr.</item>
-        <item>Here is your Dhuhr reminder[, name]. I hope the day is going well.</item>
+        <item>Here is your Dhuhr reminder[, name]. I hope the day is going well ✨</item>
     </string-array>
     <string-array name="greet_asr">
         <item>Hello[ name], it\'s time for Asr.</item>
-        <item>Asr has begun[, name]. Let\'s pray first.</item>
-        <item>The afternoon is moving on[, name]. Let\'s pause for Asr.</item>
+        <item>Asr has begun[, name]. Let\'s pray first 😊</item>
+        <item>The afternoon is moving on[, name]. Let\'s pause for Asr 🌤️</item>
         <item>Peace be upon you[, name]. Let\'s pray Asr.</item>
         <item>Time for a short break[, name]. Asr has begun.</item>
-        <item>Good afternoon[, name]! Before you carry on, let\'s pray Asr.</item>
+        <item>Good afternoon[, name]! Before you carry on, let\'s pray Asr 👋</item>
         <item>Me again[, name]. It\'s Asr.</item>
-        <item>You may be getting tired. Wudu will help, and it\'s time for Asr.</item>
-        <item>Not much of the day is left[, name]. Let\'s pray Asr first.</item>
+        <item>You may be getting tired. Wudu will help, and it\'s time for Asr 💧</item>
+        <item>Not much of the day is left[, name]. Let\'s pray Asr first 💪</item>
         <item>Let\'s put things down for a moment. Asr has begun.</item>
         <item>I hope today is going well[, name]. Now it\'s time for Asr.</item>
-        <item>If you\'re on the road, take care[, name]. Asr has begun.</item>
+        <item>If you\'re on the road, take care[, name]. Asr has begun 🚗</item>
     </string-array>
     <string-array name="greet_maghrib">
-        <item>The sun has set[, name]. Let\'s pray Maghrib.</item>
+        <item>The sun has set[, name]. Let\'s pray Maghrib 🌇</item>
         <item>Good evening[, name]. It\'s time for Maghrib.</item>
         <item>Maghrib has begun[, name]. Let\'s pray first.</item>
         <item>Peace be upon you[, name]. Let\'s pray Maghrib.</item>
-        <item>Hello[ name], the evening begins with Maghrib.</item>
-        <item>You\'ve made it through the day[, name]. Let\'s pray Maghrib.</item>
+        <item>Hello[ name], the evening begins with Maghrib 🌆</item>
+        <item>You\'ve made it through the day[, name]. Let\'s pray Maghrib 💪</item>
         <item>Maghrib has begun, and its time is short. Let\'s pray now.</item>
-        <item>The sky is getting dark[, name]. Time for Maghrib.</item>
+        <item>The sky is getting dark[, name]. Time for Maghrib 🌙</item>
         <item>A reminder from me[, name]: it\'s Maghrib.</item>
-        <item>If you\'ve just come home, let\'s make wudu and pray Maghrib.</item>
+        <item>If you\'ve just come home, let\'s make wudu and pray Maghrib 🏠</item>
         <item>Evening[, name]! Let\'s pray Maghrib, together with others if you can.</item>
-        <item>Day turns to night[, name]. Let\'s pray Maghrib.</item>
+        <item>Day turns to night[, name]. Let\'s pray Maghrib 🌙</item>
     </string-array>
     <string-array name="greet_isha">
-        <item>Good evening[, name]. It\'s time for Isha.</item>
+        <item>Good evening[, name]. It\'s time for Isha 🌙</item>
         <item>Isha has begun[, name]. Let\'s pray before you rest.</item>
-        <item>Hello[ name], it\'s time to pray Isha.</item>
+        <item>Hello[ name], it\'s time to pray Isha 😊</item>
         <item>Peace be upon you[, name]. Let\'s pray Isha.</item>
-        <item>The day is nearly over[, name]. Let\'s close it with Isha.</item>
-        <item>Evening[, name]! Isha has begun. Prayer first, then relax.</item>
+        <item>The day is nearly over[, name]. Let\'s close it with Isha ✨</item>
+        <item>Evening[, name]! Isha has begun. Prayer first, then relax 👋</item>
         <item>My last reminder for today[, name]. It\'s Isha.</item>
         <item>I hope you had a good day[, name]. Let\'s pray Isha.</item>
         <item>Before you lie down, let\'s pray Isha.</item>
-        <item>Tired[, name]? Let\'s pray Isha, then get a good rest.</item>
-        <item>A quiet evening for Isha[, name]. Let\'s pray.</item>
+        <item>Tired[, name]? Let\'s pray Isha, then get a good rest 😴</item>
+        <item>A quiet evening for Isha[, name]. Let\'s pray 🌌</item>
         <item>Whatever today was like, let\'s close it with Isha[, name].</item>
     </string-array>
     <string-array name="greet_jumuah">
         <item>It\'s Friday[, name]. Jumu\'ah time has begun.</item>
-        <item>Hello[ name], it\'s time for Jumu\'ah.</item>
-        <item>Peace be upon you[, name]. A blessed Friday to you.</item>
+        <item>Hello[ name], it\'s time for Jumu\'ah 🕌</item>
+        <item>Peace be upon you[, name]. A blessed Friday to you 🤲</item>
         <item>Friday again[, name]. Let\'s leave our work for a while and pray.</item>
         <item>A reminder from me[, name]: Jumu\'ah time has begun.</item>
-        <item>May this Friday bring you good[, name]. Let\'s pray.</item>
+        <item>May this Friday bring you good[, name]. Let\'s pray ✨</item>
     </string-array>
     <string-array name="greet_ramadan_fajr">
-        <item>Fajr has begun[, name]. May today\'s fast go well.</item>
-        <item>Good morning[, name]. Time for Fajr. A blessed Ramadan to you.</item>
+        <item>Fajr has begun[, name]. May today\'s fast go well 💪</item>
+        <item>Good morning[, name]. Time for Fajr. A blessed Ramadan to you 🌙</item>
         <item>Peace be upon you[, name]. Let\'s start this day of Ramadan with Fajr.</item>
         <item>It\'s Fajr[, name]. I hope suhoor was enough. Let\'s pray.</item>
         <item>One more day of Ramadan for us[, name]. Let\'s pray Fajr.</item>
-        <item>A calm Ramadan morning[, name]. It\'s time for Fajr.</item>
+        <item>A calm Ramadan morning[, name]. It\'s time for Fajr 🌅</item>
     </string-array>
     <string-array name="greet_ramadan_maghrib">
-        <item>Maghrib has begun[, name]. A happy iftar to those who are fasting.</item>
+        <item>Maghrib has begun[, name]. A happy iftar to those who are fasting 😊</item>
         <item>The sun has set[, name]. Time for iftar and Maghrib.</item>
-        <item>Hello[ name], it\'s Maghrib. May today\'s worship be accepted.</item>
+        <item>Hello[ name], it\'s Maghrib. May today\'s worship be accepted 🤲</item>
         <item>Alhamdulillah, it\'s Maghrib[, name]. Enjoy your iftar.</item>
-        <item>Enjoy your iftar[, name]. After that, let\'s pray Maghrib.</item>
+        <item>Enjoy your iftar[, name]. After that, let\'s pray Maghrib 🌙</item>
         <item>The moment we waited for is here[, name]. Let\'s not forget Maghrib.</item>
     </string-array>
     <string-array name="greet_silent">
-        <item>I\'m silencing your phone for %s.</item>
-        <item>I\'ll keep your phone silent for %s.</item>
-        <item>So you can focus, I\'m silencing your phone for %s.</item>
-        <item>Leave the phone to me. It will be silent for %s.</item>
+        <item>Your phone is on silent for %s, so you\'re all set 👌</item>
+        <item>I\'ll keep your phone silent for %s 🤫</item>
+        <item>So you can focus, I\'m silencing your phone for %s 😊</item>
+        <item>Leave the phone to me. It will be silent for %s 👍</item>
         <item>Your phone will be silent for %s. I\'ll see to it.</item>
     </string-array>
     <string-array name="greet_vibrate">
-        <item>I\'m setting your phone to vibrate for %s.</item>
-        <item>I\'ll keep your phone on vibrate for %s.</item>
-        <item>So you can focus, your phone will only vibrate for %s.</item>
-        <item>Leave the phone to me. It will only vibrate for %s.</item>
+        <item>Your phone is on vibrate for %s, so you\'re all set 👌</item>
+        <item>I\'ll keep your phone on vibrate for %s 📳</item>
+        <item>So you can focus, your phone will only vibrate for %s 😊</item>
+        <item>Leave the phone to me. It will only vibrate for %s 👍</item>
         <item>Your phone will be on vibrate for %s. I\'ll see to it.</item>
     </string-array>
     <string-array name="greet_closing">
-        <item>May it be easy for you.</item>
-        <item>You have until %s.</item>
-        <item>I\'ll keep reminding you.</item>
-        <item>Take your time, no need to rush.</item>
+        <item>May it be easy for you 🤲</item>
+        <item>You have until %s ⏰</item>
+        <item>I\'ll keep reminding you 😊</item>
+        <item>Take your time, no need to rush 👌</item>
         <item>There is time until %s.</item>
-        <item>May your heart be at ease.</item>
-        <item>See you at the next prayer.</item>
+        <item>May your heart be at ease 🌿</item>
+        <item>See you at the next prayer 👋</item>
     </string-array>
 
     <!-- Paraphrased from the Quran and hadith. Each has its reference; check it before changing the wording. -->
