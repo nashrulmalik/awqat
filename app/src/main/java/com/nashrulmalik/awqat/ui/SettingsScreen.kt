@@ -34,6 +34,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonGroupDefaults
@@ -66,6 +68,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.app.NotificationManagerCompat
@@ -84,6 +88,7 @@ import com.nashrulmalik.awqat.data.SilentMode
 import com.nashrulmalik.awqat.data.ThemeChoice
 import com.nashrulmalik.awqat.data.nameIn
 import com.nashrulmalik.awqat.data.sortedFor
+import com.nashrulmalik.awqat.notice.Greeting
 import com.nashrulmalik.awqat.silence.SilenceController
 import com.nashrulmalik.awqat.silence.nameRes
 import com.nashrulmalik.awqat.widget.PrayerWidget
@@ -93,7 +98,7 @@ import java.time.Instant
 import java.util.Locale
 import java.util.TimeZone
 
-private enum class Dialog { LOCATION, METHOD, ADJUST, LANGUAGE, THEME, PRIVACY }
+private enum class Dialog { LOCATION, METHOD, ADJUST, LANGUAGE, THEME, PRIVACY, NICKNAME }
 
 /** Keep in step with res/xml/locales_config.xml. */
 val LANGUAGES = listOf(
@@ -117,13 +122,28 @@ fun SettingsScreen(settings: Settings, now: Instant, update: ((Settings) -> Sett
         )
 
         Spacer(Modifier.height(8.dp))
+        val greets = settings.notice && Greeting.speaks(formats.locale)
+        val noticeRows = if (!greets) 1 else if (settings.greeting) 3 else 2
         SegmentedListItem(
             checked = settings.notice,
             onCheckedChange = { on -> update { it.copy(notice = on) } },
-            shapes = ListItemDefaults.segmentedShapes(0, 1), colors = rowColors(),
+            shapes = ListItemDefaults.segmentedShapes(0, noticeRows), colors = rowColors(),
             supportingContent = { Text(stringResource(R.string.notice_desc)) },
             trailingContent = { Switch(settings.notice, null) },
         ) { Text(stringResource(R.string.notice)) }
+        if (greets) {
+            SegmentedListItem(
+                checked = settings.greeting,
+                onCheckedChange = { on -> update { it.copy(greeting = on) } },
+                shapes = ListItemDefaults.segmentedShapes(1, noticeRows), colors = rowColors(),
+                supportingContent = { Text(stringResource(R.string.greeting_desc)) },
+                trailingContent = { Switch(settings.greeting, null) },
+            ) { Text(stringResource(R.string.greeting)) }
+            if (settings.greeting) {
+                val name = settings.nickname.ifEmpty { stringResource(R.string.nickname_empty) }
+                Row1(stringResource(R.string.nickname), name, 2, noticeRows) { dialog = Dialog.NICKNAME }
+            }
+        }
         if (settings.notice) {
             NotificationCard(R.string.perm_notif_notice)
             if (!settings.autoSilent) ExactAlarmCard(R.string.perm_alarm_notice) // else asked for below
@@ -210,6 +230,7 @@ fun SettingsScreen(settings: Settings, now: Instant, update: ((Settings) -> Sett
             settings.method, close,
         ) { method -> update { it.copy(method = method) } }
         Dialog.PRIVACY -> PrivacyDialog(close)
+        Dialog.NICKNAME -> NicknameDialog(settings.nickname, close) { name -> update { it.copy(nickname = name) } }
         Dialog.THEME -> ChoiceDialog(
             R.string.theme, ThemeChoice.entries.map { it to stringResource(it.nameRes()) }, settings.theme, close,
         ) { theme ->
@@ -227,6 +248,28 @@ fun SettingsScreen(settings: Settings, now: Instant, update: ((Settings) -> Sett
             ) { tag -> AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tag.orEmpty())) }
         }
     }
+}
+
+@Composable
+private fun NicknameDialog(current: String, close: () -> Unit, onSave: (String) -> Unit) {
+    var name by rememberSaveable { mutableStateOf(current) }
+    val save = {
+        onSave(Greeting.cleanName(name))
+        close()
+    }
+    AlertDialog(
+        onDismissRequest = close,
+        confirmButton = { TextButton(save) { Text(stringResource(R.string.alarm_save)) } },
+        dismissButton = { TextButton(close) { Text(stringResource(R.string.close)) } },
+        title = { Text(stringResource(R.string.nickname)) },
+        text = {
+            OutlinedTextField(
+                name, { name = it.take(Greeting.MAX_NAME) }, Modifier.fillMaxWidth(), singleLine = true,
+                keyboardOptions = KeyboardOptions(KeyboardCapitalization.Words, imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions { save() },
+            )
+        },
+    )
 }
 
 private fun ThemeChoice.nameRes() = when (this) {

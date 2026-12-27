@@ -11,12 +11,15 @@ import android.service.notification.ZenPolicy
 import androidx.core.content.edit
 import com.nashrulmalik.awqat.MainActivity
 import com.nashrulmalik.awqat.R
+import com.nashrulmalik.awqat.canScheduleExact
 import com.nashrulmalik.awqat.core.Prayer
 import com.nashrulmalik.awqat.core.SilenceWindow
+import com.nashrulmalik.awqat.core.Upcoming
 import com.nashrulmalik.awqat.data.SettingsStore
 import com.nashrulmalik.awqat.data.preferences
 import com.nashrulmalik.awqat.data.SilentMode
 import com.nashrulmalik.awqat.notice.PrayerNotice
+import java.time.Duration
 import java.time.Instant
 
 /**
@@ -69,6 +72,20 @@ class SilenceController(private val context: Context) {
     }
 
     private fun wantedMode() = if (canSilenceFully) settings.silentMode else SilentMode.VIBRATE
+
+    /**
+     * How and for how many minutes the phone is about to be silenced for a prayer that has just begun.
+     * Null if it will not be, or if that is not certain.
+     */
+    fun announce(prayer: Upcoming, now: Instant): Pair<SilentMode, Int>? {
+        val window = windows(now).firstOrNull { it.prayer == prayer.prayer && it.start == prayer.at } ?: return null
+        val quiet = audio.ringerMode != AudioManager.RINGER_MODE_NORMAL ||
+            notifications.currentInterruptionFilter > NotificationManager.INTERRUPTION_FILTER_ALL
+        if (quiet || active != NONE || !canScheduleExact(context)) return null
+        if (window.start.toEpochMilli() == prefs.getLong(DISMISSED, 0)) return null
+        val minutes = (Duration.between(now, window.end).seconds + 59) / 60
+        return if (minutes > 0) wantedMode() to minutes.toInt() else null
+    }
 
     /** Ends the current silence at the user's request; it does not come back for this prayer. */
     fun dismiss(now: Instant) {

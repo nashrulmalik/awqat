@@ -10,7 +10,7 @@ AUTO SILENT
 Your phone vibrates or goes silent when a prayer starts, and the sound comes back afterwards. Choose the prayers and the duration, with a separate one for Jumu'ah.
 
 NOTIFICATIONS
-A notification when a prayer begins, for the prayers you choose.
+A notification when a prayer begins, for the prayers you choose. It can greet you by name, with wording that changes.
 
 ALARMS
 Alarms that follow a prayer, such as 30 minutes before Fajr. The time moves by itself every day. Choose the days and the sound, and add a label such as Suhoor. For the night prayer, choose the middle or the last third of the night.

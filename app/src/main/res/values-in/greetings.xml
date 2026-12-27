@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only English and Indonesian; see Greeting.kt. [ name] and [, name] vanish while there is no name. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="greeting">Sapaan</string>
+    <string name="greeting_desc">Kalimat ramah yang berganti-ganti tiap waktu sholat.</string>
+    <string name="nickname">Nama panggilan</string>
+    <string name="nickname_empty">Belum diisi</string>
+    <string name="greeting_silent">HP-mu saya senyapkan %s.</string>
+    <string name="greeting_vibrate">HP-mu saya ubah ke mode getar selama %s.</string>
+    <string-array name="greet_fajr">
+        <item>Selamat pagi[, name]. Sudah masuk waktu Subuh.</item>
+        <item>Halo[ name], ayo awali hari dengan sholat Subuh.</item>
+        <item>Subuh sudah tiba[, name]. Yuk sholat dulu sebelum mulai beraktivitas.</item>
+        <item>Assalamu\'alaikum[ name]. Ayo bangun, waktunya sholat Subuh.</item>
+        <item>Hari baru sudah datang[, name]. Yuk kita mulai dengan sholat.</item>
+    </string-array>
+    <string-array name="greet_dhuhr">
+        <item>Halo[ name], ayo kita sholat dulu.</item>
+        <item>Sudah Dzuhur[, name]. Yuk istirahat sejenak untuk sholat.</item>
+        <item>Waktu Dzuhur sudah masuk[, name]. Kegiatannya dilanjut nanti, ya.</item>
+        <item>Assalamu\'alaikum[ name]. Ayo sholat Dzuhur dulu.</item>
+        <item>Sudah setengah hari[, name]. Yuk jeda sebentar untuk sholat Dzuhur.</item>
+    </string-array>
+    <string-array name="greet_asr">
+        <item>Halo[ name], sudah masuk waktu Ashar.</item>
+        <item>Ashar sudah tiba[, name]. Ayo sholat dulu.</item>
+        <item>Hari sudah sore[, name]. Yuk jeda sebentar untuk sholat Ashar.</item>
+        <item>Assalamu\'alaikum[ name]. Ayo sholat Ashar dulu.</item>
+        <item>Waktunya rehat sejenak[, name]. Ashar sudah masuk.</item>
+    </string-array>
+    <string-array name="greet_maghrib">
+        <item>Matahari sudah terbenam[, name]. Ayo sholat Maghrib.</item>
+        <item>Halo[ name], sudah masuk waktu Maghrib.</item>
+        <item>Maghrib sudah tiba[, name]. Yuk sholat dulu.</item>
+        <item>Assalamu\'alaikum[ name]. Ayo sholat Maghrib dulu.</item>
+        <item>Selamat petang[, name]. Waktunya sholat Maghrib.</item>
+    </string-array>
+    <string-array name="greet_isha">
+        <item>Selamat malam[, name]. Sudah masuk waktu Isya.</item>
+        <item>Isya sudah tiba[, name]. Yuk sholat dulu sebelum istirahat.</item>
+        <item>Halo[ name], tinggal satu sholat lagi hari ini. Ayo sholat Isya.</item>
+        <item>Assalamu\'alaikum[ name]. Ayo sholat Isya dulu.</item>
+        <item>Hari hampir selesai[, name]. Yuk kita tutup dengan sholat Isya.</item>
+    </string-array>
+    <string-array name="greet_jumuah">
+        <item>Sudah hari Jumat[, name]. Waktu sholat Jumat sudah masuk.</item>
+        <item>Halo[ name], sudah masuk waktu sholat Jumat.</item>
+        <item>Assalamu\'alaikum[ name]. Semoga Jumatmu penuh berkah.</item>
+    </string-array>
+    <string-array name="greet_ramadan_fajr">
+        <item>Subuh sudah masuk[, name]. Semoga puasa hari ini lancar.</item>
+        <item>Selamat pagi[, name]. Waktunya sholat Subuh. Semoga Ramadanmu penuh berkah.</item>
+        <item>Assalamu\'alaikum[ name]. Yuk awali hari Ramadan ini dengan sholat Subuh.</item>
+    </string-array>
+    <string-array name="greet_ramadan_maghrib">
+        <item>Maghrib sudah tiba[, name]. Selamat berbuka bagi yang berpuasa.</item>
+        <item>Matahari sudah terbenam[, name]. Waktunya berbuka dan sholat Maghrib.</item>
+        <item>Halo[ name], sudah Maghrib. Semoga ibadah hari ini diterima.</item>
+    </string-array>
+</resources>

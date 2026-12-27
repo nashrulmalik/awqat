@@ -72,8 +72,9 @@ class Formats(context: Context) {
     fun kilometres(n: Int): String =
         MeasureFormat.getInstance(locale, MeasureFormat.FormatWidth.SHORT).format(Measure(n, MeasureUnit.KILOMETER))
 
-    fun duration(minutes: Int): String {
-        val format = MeasureFormat.getInstance(locale, MeasureFormat.FormatWidth.SHORT)
+    fun duration(minutes: Int, wide: Boolean = false): String {
+        val width = if (wide) MeasureFormat.FormatWidth.WIDE else MeasureFormat.FormatWidth.SHORT
+        val format = MeasureFormat.getInstance(locale, width)
         val h = Measure(minutes / 60, MeasureUnit.HOUR)
         val m = Measure(minutes % 60, MeasureUnit.MINUTE)
         return when {

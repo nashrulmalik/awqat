@@ -43,6 +43,10 @@ data class Settings(
     /** Whether to notify at the start of [noticeChoice]. */
     val notice: Boolean = true,
     val noticeChoice: Set<Prayer> = Prayer.obligatory.toSet(),
+    /** Whether the notification greets the user, in the languages that have greetings. */
+    val greeting: Boolean = true,
+    /** What the greeting calls the user; may be empty. Used only on the phone. */
+    val nickname: String = "",
     /** Days added to the Umm al-Qura calendar, to follow the local sighting. */
     val hijriShift: Int = 0,
     /** Whether the first page still explains its icons. */
@@ -119,6 +123,8 @@ class SettingsStore private constructor(context: Context) {
                 alarms = readAlarms(p.getString("alarms", null)),
                 notice = p.getBoolean("noticeOn", true),
                 noticeChoice = Prayer.obligatory.filter { p.getBoolean("notice_$it", true) }.toSet(),
+                greeting = p.getBoolean("greeting", true),
+                nickname = p.getString("nickname", null).orEmpty(),
                 hijriShift = p.getInt("hijriShift", 0),
                 legend = p.getBoolean("legend", true),
                 phoneZone = p.getString("phoneZone", null),
@@ -142,6 +148,8 @@ class SettingsStore private constructor(context: Context) {
                 putBoolean("silent_$prayer", prayer in s.silentPrayers)
                 putBoolean("notice_$prayer", prayer in s.noticeChoice)
             }
+            putBoolean("greeting", s.greeting)
+            putString("nickname", s.nickname)
             putInt("hijriShift", s.hijriShift)
             putBoolean("legend", s.legend)
             putString("phoneZone", s.phoneZone)

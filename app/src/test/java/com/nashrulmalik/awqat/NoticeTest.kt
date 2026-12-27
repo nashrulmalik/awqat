@@ -6,15 +6,19 @@ import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
+import android.content.res.Configuration
 import android.media.AudioManager
 import com.nashrulmalik.awqat.core.Prayer
 import com.nashrulmalik.awqat.data.Places
 import com.nashrulmalik.awqat.data.Settings
 import com.nashrulmalik.awqat.data.SettingsStore
+import com.nashrulmalik.awqat.data.SilentMode
 import com.nashrulmalik.awqat.data.preferences
+import com.nashrulmalik.awqat.notice.Greeting
 import com.nashrulmalik.awqat.notice.PrayerNotice
 import com.nashrulmalik.awqat.silence.SilenceController
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -30,6 +34,7 @@ import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29, 36])
@@ -46,7 +51,7 @@ class NoticeTest {
         store.flow.value.schedule.day(LocalDate.of(2027, 1, day)).instant(p)
 
     private fun set(change: (Settings) -> Settings = { it }) = store.update {
-        change(Settings(Places.all.first { p -> p.name == "Yogyakarta" }, placeIsGuess = false, notice = true))
+        change(Settings(Places.all.first { p -> p.name == "Yogyakarta" }, placeIsGuess = false, notice = true, greeting = false))
     }
 
     @Before
@@ -166,6 +171,96 @@ class NoticeTest {
         refresh(context, asr.plusSeconds(60), foreground = true)
         refresh(context, asr.plusSeconds(120), foreground = true)
         assertEquals(AudioManager.RINGER_MODE_NORMAL, audio.ringerMode)
+    }
+
+    private val body get() = shown?.extras?.getString(Notification.EXTRA_TEXT)
+
+    private fun greet(change: (Settings) -> Settings = { it }) = set { change(it.copy(greeting = true, nickname = "Malik")) }
+
+    @Test
+    fun greetsWithSentencesInTurn() {
+        greet()
+        val asr = (1..5).map { day ->
+            notice.sync(start(Prayer.ASR, day))
+            assertTrue(title!!.startsWith("Asr · "))
+            assertTrue(body, body!!.contains("Malik"))
+            body
+        }
+        assertEquals(5, asr.toSet().size)
+        notice.sync(start(Prayer.ASR, 6))
+        assertEquals(asr[0], body)
+        notice.sync(start(Prayer.DHUHR, 8))
+        assertTrue(title!!.startsWith("Jumu'ah · "))
+        assertTrue(body, body!!.contains("Friday"))
+    }
+
+    @Test
+    fun announcesOnlyARealSilence() {
+        val audio = context.getSystemService(AudioManager::class.java)
+        audio.ringerMode = AudioManager.RINGER_MODE_NORMAL
+        greet { it.copy(autoSilent = true, silentMinutes = 35) }
+        notice.sync(start(Prayer.ASR, 1))
+        assertTrue(body, body!!.endsWith("vibrate for 35 minutes."))
+        notice.sync(start(Prayer.DHUHR, 8))
+        assertTrue(body, body!!.endsWith("vibrate for 1 hour."))
+        fun silent(p: Prayer, day: Int): Boolean {
+            notice.sync(start(p, day))
+            return "vibrate" in body!!
+        }
+        audio.ringerMode = AudioManager.RINGER_MODE_VIBRATE // already quiet
+        assertFalse(silent(Prayer.ASR, 9))
+        audio.ringerMode = AudioManager.RINGER_MODE_NORMAL
+        assertTrue(silent(Prayer.ASR, 10))
+        greet { it.copy(autoSilent = true, silentPrayers = setOf(Prayer.FAJR)) }
+        assertFalse(silent(Prayer.ASR, 11))
+        greet { it.copy(autoSilent = true, pins = mapOf(Prayer.DHUHR to 12 * 60 + 30)) } // silenced later
+        assertFalse(silent(Prayer.DHUHR, 12))
+        greet()
+        assertFalse(silent(Prayer.ASR, 13))
+        shadowOf(manager).setNotificationPolicyAccessGranted(true)
+        greet { it.copy(autoSilent = true, silentMode = SilentMode.SILENT) }
+        notice.sync(start(Prayer.ASR, 14))
+        assertTrue(body, body!!.endsWith("I'm silencing your phone for 20 minutes."))
+    }
+
+    @Test
+    @Config(qualifiers = "in")
+    fun greetsInIndonesian() {
+        context.getSystemService(AudioManager::class.java).ringerMode = AudioManager.RINGER_MODE_NORMAL
+        shadowOf(manager).setNotificationPolicyAccessGranted(true)
+        greet { it.copy(autoSilent = true, silentMode = SilentMode.SILENT, silentMinutes = 35) }
+        notice.sync(start(Prayer.DHUHR))
+        assertEquals("Halo Malik, ayo kita sholat dulu. HP-mu saya senyapkan 35 menit.", body)
+        // Ramadan 1448 began on 8 February 2027.
+        notice.sync(store.flow.value.schedule.day(LocalDate.of(2027, 2, 15)).instant(Prayer.MAGHRIB))
+        assertTrue(body, body!!.contains("Selamat berbuka"))
+    }
+
+    @Test
+    @Config(qualifiers = "de")
+    fun otherLanguagesStayPlain() {
+        greet()
+        notice.sync(start(Prayer.ASR))
+        assertTrue(body, body!!.endsWith("Yogyakarta"))
+    }
+
+    @Test
+    fun everySentenceWorksWithAndWithoutAName() {
+        for (tag in listOf("en", "id")) {
+            val text = context.createConfigurationContext(
+                Configuration(context.resources.configuration).apply { setLocale(Locale.forLanguageTag(tag)) },
+            )
+            for (id in R.array::class.java.fields.filter { it.name.startsWith("greet_") }.map { it.getInt(null) }) {
+                for (sentence in text.resources.getStringArray(id)) {
+                    val named = Greeting.withName(sentence, "Malik")
+                    val plain = Greeting.withName(sentence, "")
+                    assertTrue(named, "Malik" in named && '[' !in named)
+                    assertTrue(plain, '[' !in plain && "  " !in plain && " ," !in plain && " ." !in plain)
+                }
+            }
+        }
+        assertEquals("Nashrul Malik", Greeting.cleanName("  Nashrul \n Malik "))
+        assertEquals(Greeting.MAX_NAME, Greeting.cleanName("x".repeat(50)).length)
     }
 
     @Test

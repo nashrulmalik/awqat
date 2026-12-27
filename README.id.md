@@ -25,7 +25,7 @@ Tanpa iklan, akun, atau server.
 - **Hari ini**: lima waktu sholat, hitung mundur, dan tanggal Hijriah. Selama Subuh, hitung mundurnya sampai terbit. Selama Ramadan ada juga imsak.
 - **Setahun**: grafik pergeseran waktu sholat selama satu tahun. Sematkan satu jam (misalnya Dzuhur pukul 12.00)
   dan lihat apakah jam itu selalu masuk waktu.
-- **Notifikasi** saat masuk waktu sholat, bisa dipilih per sholat.
+- **Notifikasi** saat masuk waktu sholat, bisa dipilih per sholat. Kalimatnya berganti-ganti dan bisa menyebut nama panggilan Anda.
 - **Alarm** yang mengikuti waktu sholat, imsak, terbit, pertengahan malam, atau sepertiga malam terakhir, misalnya 30 menit sebelum Subuh, dengan hari dan suara pilihan.
 - **Kiblat**: kompas ke arah Ka'bah dari lokasi yang dipilih, terhadap utara sejati.
 - **Widget 4×1**: lokasi dan tanggal, kotak lima waktu, dan bar hitung mundur yang menyusut sampai sholat berikutnya.

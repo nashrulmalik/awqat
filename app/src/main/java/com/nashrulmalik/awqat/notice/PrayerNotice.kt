@@ -79,10 +79,19 @@ class PrayerNotice(private val context: Context) {
         val open = PendingIntent.getActivity(
             context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE,
         )
+        val greeting = if (settings.greeting && Greeting.speaks(formats.locale)) {
+            Greeting.next(context, text, settings, prayer, now, prefs)
+        } else {
+            null
+        }
+        val title = if (greeting == null) text.getString(R.string.notice_now, text.getString(name)) else "${text.getString(name)} · $time"
+        val body = greeting
+            ?: listOf(time, settings.place.nameIn(formats.locale)).filter { it.isNotEmpty() }.joinToString(" · ")
         val notification = NotificationCompat.Builder(context, createChannel())
             .setSmallIcon(R.drawable.ic_mosque)
-            .setContentTitle(text.getString(R.string.notice_now, text.getString(name)))
-            .setContentText(listOf(time, settings.place.nameIn(formats.locale)).filter { it.isNotEmpty() }.joinToString(" · "))
+            .setContentTitle(title)
+            .setContentText(body)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(body))
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setContentIntent(open)

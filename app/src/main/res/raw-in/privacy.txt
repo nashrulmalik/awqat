@@ -4,7 +4,7 @@ Lokasi
 Jika Anda mengetuk "Gunakan lokasi saya", Awqat membaca perkiraan lokasi Anda untuk menghitung waktu sholat dan arah kiblat. Untuk menampilkan nama daerah, koordinatnya diteruskan ke layanan geocoding di ponsel. Di sebagian besar ponsel layanan ini disediakan Google, dan bisa memprosesnya secara online sesuai kebijakan privasinya sendiri. Lokasi tidak dibaca di latar belakang. Anda juga bisa memilih kota dari daftar, sehingga tidak ada lokasi yang dibaca atau dikirim.
 
 Yang disimpan
-Tempat, setelan, dan alarm Anda beserta labelnya disimpan di ponsel. Jika pencadangan Android aktif, semuanya ikut tersimpan di cadangan Anda, misalnya di akun Google, dan ikut berpindah saat Anda ganti ponsel.
+Tempat, setelan, nama panggilan, dan alarm Anda beserta labelnya disimpan di ponsel. Jika pencadangan Android aktif, semuanya ikut tersimpan di cadangan Anda, misalnya di akun Google, dan ikut berpindah saat Anda ganti ponsel.
 
 Izin
 Akses Jangan Ganggu, alarm presisi, notifikasi, getar, dan mulai saat ponsel dinyalakan hanya dipakai untuk memberi tahu saat masuk waktu sholat, menyenyapkan ponsel saat waktu sholat, mengembalikan suaranya, membunyikan alarm yang Anda pasang, dan memperbarui widget. Kompas hanya dipakai untuk menunjukkan arah kiblat.

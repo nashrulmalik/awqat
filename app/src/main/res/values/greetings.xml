@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only English and Indonesian; see Greeting.kt. [ name] and [, name] vanish while there is no name. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="greeting">Greetings</string>
+    <string name="greeting_desc">Friendly wording that changes from prayer to prayer.</string>
+    <string name="nickname">Your name</string>
+    <string name="nickname_empty">No name yet</string>
+    <string name="greeting_silent">I\'m silencing your phone for %s.</string>
+    <string name="greeting_vibrate">I\'m setting your phone to vibrate for %s.</string>
+    <string-array name="greet_fajr">
+        <item>Good morning[, name]. It\'s time for Fajr.</item>
+        <item>Hello[ name], the day begins with Fajr. Let\'s pray.</item>
+        <item>Fajr has begun[, name]. Let\'s pray before the day gets busy.</item>
+        <item>Peace be upon you[, name]. Time to get up for Fajr.</item>
+        <item>A new day[, name]. Let\'s start it with prayer.</item>
+    </string-array>
+    <string-array name="greet_dhuhr">
+        <item>Hello[ name], let\'s pray first.</item>
+        <item>It\'s Dhuhr[, name]. Time for a break from the day.</item>
+        <item>Dhuhr has begun[, name]. The rest can wait a moment.</item>
+        <item>Peace be upon you[, name]. Let\'s pray Dhuhr.</item>
+        <item>Half the day is done[, name]. Let\'s pause for Dhuhr.</item>
+    </string-array>
+    <string-array name="greet_asr">
+        <item>Hello[ name], it\'s time for Asr.</item>
+        <item>Asr has begun[, name]. Let\'s pray first.</item>
+        <item>The afternoon is moving on[, name]. Let\'s pause for Asr.</item>
+        <item>Peace be upon you[, name]. Let\'s pray Asr.</item>
+        <item>Time for a short break[, name]. Asr has begun.</item>
+    </string-array>
+    <string-array name="greet_maghrib">
+        <item>Good evening[, name]. It\'s time for Maghrib.</item>
+        <item>The sun has set[, name]. Let\'s pray Maghrib.</item>
+        <item>Maghrib has begun[, name]. Let\'s pray first.</item>
+        <item>Peace be upon you[, name]. Let\'s pray Maghrib.</item>
+        <item>Hello[ name], the evening begins with Maghrib.</item>
+    </string-array>
+    <string-array name="greet_isha">
+        <item>Good evening[, name]. It\'s time for Isha.</item>
+        <item>Isha has begun[, name]. Let\'s pray before you rest.</item>
+        <item>Hello[ name], one more prayer for today. It\'s Isha.</item>
+        <item>Peace be upon you[, name]. Let\'s pray Isha.</item>
+        <item>The day is nearly over[, name]. Let\'s close it with Isha.</item>
+    </string-array>
+    <string-array name="greet_jumuah">
+        <item>It\'s Friday[, name]. Jumu\'ah time has begun.</item>
+        <item>Hello[ name], it\'s time for Jumu\'ah.</item>
+        <item>Peace be upon you[, name]. A blessed Friday to you.</item>
+    </string-array>
+    <string-array name="greet_ramadan_fajr">
+        <item>Fajr has begun[, name]. May today\'s fast go well.</item>
+        <item>Good morning[, name]. Time for Fajr. A blessed Ramadan to you.</item>
+        <item>Peace be upon you[, name]. Let\'s start this day of Ramadan with Fajr.</item>
+    </string-array>
+    <string-array name="greet_ramadan_maghrib">
+        <item>Maghrib has begun[, name]. A happy iftar to those who are fasting.</item>
+        <item>The sun has set[, name]. Time for iftar and Maghrib.</item>
+        <item>Hello[ name], it\'s Maghrib. May today\'s worship be accepted.</item>
+    </string-array>
+</resources>

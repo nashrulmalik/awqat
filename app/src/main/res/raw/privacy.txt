@@ -4,7 +4,7 @@ Location
 If you tap "Use my location", Awqat reads your approximate location to calculate prayer times and the qibla. To show the name of the town, the coordinates are passed to your phone's geocoding service. On most phones Google provides it, and it may process them online under its own privacy policy. The location is not read in the background. You can choose a city from the list instead, and then no location is read or sent.
 
 What is stored
-Your place, settings and alarms, with their labels, are stored on your phone. If backup is turned on in Android, they are included in your backup, for example in your Google account, and in transfers to a new phone.
+Your place, settings, the name you enter and your alarms, with their labels, are stored on your phone. If backup is turned on in Android, they are included in your backup, for example in your Google account, and in transfers to a new phone.
 
 Permissions
 Do Not Disturb access, exact alarms, notifications, vibration and start at boot are used only to tell you when a prayer begins, silence the phone at prayer times, restore the sound, ring the alarms you set, and keep the widget up to date. The compass is used only to show the qibla.
