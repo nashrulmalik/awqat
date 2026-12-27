@@ -84,6 +84,7 @@
     <string name="alarm_snoozed">به تعویق افتاد تا %s</string>
     <string name="alarm_snooze">تعویق</string>
     <string name="alarm_stop">توقف</string>
+    <string name="alarm_slide">برای توقف بکشید</string>
     <string name="alarm_sound">صدا</string>
     <string name="alarm_default_sound">صدای پیش‌فرض هشدار</string>
     <string name="alarm_vibrate_only">فقط لرزش</string>

@@ -84,6 +84,7 @@
     <string name="alarm_snoozed">Ertelendi: %s</string>
     <string name="alarm_snooze">Ertele</string>
     <string name="alarm_stop">Kapat</string>
+    <string name="alarm_slide">Kapatmak için kaydır</string>
     <string name="alarm_sound">Ses</string>
     <string name="alarm_default_sound">Varsayılan alarm sesi</string>
     <string name="alarm_vibrate_only">Yalnızca titreşim</string>

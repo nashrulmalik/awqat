@@ -84,6 +84,7 @@
     <string name="alarm_snoozed">%s পর্যন্ত স্নুজ</string>
     <string name="alarm_snooze">স্নুজ</string>
     <string name="alarm_stop">বন্ধ করুন</string>
+    <string name="alarm_slide">বন্ধ করতে স্লাইড করুন</string>
     <string name="alarm_sound">শব্দ</string>
     <string name="alarm_default_sound">ডিফল্ট অ্যালার্মের শব্দ</string>
     <string name="alarm_vibrate_only">শুধু কম্পন</string>

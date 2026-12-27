@@ -19,7 +19,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.hasClickAction
@@ -178,6 +184,37 @@ class ScreenshotTest {
         compose.setContent { AwqatTheme { RingingScreen(alarms[0], evening, {}, {}) } }
         compose.waitForIdle()
         save("alarm_ringing", draw(compose.activity.window.decorView))
+    }
+
+    @Test @Config(qualifiers = "de-w360dp-h640dp-xhdpi")
+    fun alarmStopsOnlyWhenSlidToTheEnd() = slide("Stopp", 1)
+
+    @Test @Config(qualifiers = "ar-ldrtl-w360dp-h750dp-night-xhdpi")
+    fun alarmSlidesTheOtherWayInArabic() = slide("إيقاف", -1)
+
+    private fun slide(name: String, direction: Int) {
+        settings()
+        var stopped = 0
+        compose.setContent { AwqatTheme { RingingScreen(alarms[0], evening, {}, { stopped++ }) } }
+        val slider = compose.onNodeWithContentDescription(name)
+        fun drag(part: Float) {
+            slider.performTouchInput {
+                val start = if (direction > 0) height / 2f else width - height / 2f
+                swipe(Offset(start, centerY), Offset(start + direction * (width - height) * part, centerY), 400)
+            }
+            compose.waitForIdle()
+        }
+        slider.performTouchInput { click() }
+        slider.performTouchInput { click(Offset(if (direction > 0) height / 2f else width - height / 2f, centerY)) }
+        drag(0.6f)
+        drag(0.6f) // starts again from the beginning
+        drag(-0.3f)
+        assertEquals(0, stopped)
+        save("alarm_slide_$direction", draw(compose.activity.window.decorView))
+        drag(1f)
+        assertEquals(1, stopped)
+        slider.performSemanticsAction(SemanticsActions.OnClick) // what a screen reader does
+        assertEquals(2, stopped)
     }
 
     @Test @Config(qualifiers = "in-w392dp-h750dp-xhdpi")

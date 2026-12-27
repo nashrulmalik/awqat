@@ -84,6 +84,7 @@
     <string name="alarm_snoozed">Reportée à %s</string>
     <string name="alarm_snooze">Répéter</string>
     <string name="alarm_stop">Arrêter</string>
+    <string name="alarm_slide">Glisser pour arrêter</string>
     <string name="alarm_sound">Son</string>
     <string name="alarm_default_sound">Son d\'alarme par défaut</string>
     <string name="alarm_vibrate_only">Vibreur seul</string>

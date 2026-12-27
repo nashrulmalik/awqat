@@ -84,6 +84,7 @@
     <string name="alarm_snoozed">Posticipata alle %s</string>
     <string name="alarm_snooze">Posticipa</string>
     <string name="alarm_stop">Ferma</string>
+    <string name="alarm_slide">Scorri per fermare</string>
     <string name="alarm_sound">Suono</string>
     <string name="alarm_default_sound">Suono sveglia predefinito</string>
     <string name="alarm_vibrate_only">Solo vibrazione</string>

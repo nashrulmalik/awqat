@@ -84,6 +84,7 @@
     <string name="alarm_snoozed">Schlummert bis %s</string>
     <string name="alarm_snooze">Schlummern</string>
     <string name="alarm_stop">Stopp</string>
+    <string name="alarm_slide">Zum Stoppen schieben</string>
     <string name="alarm_sound">Ton</string>
     <string name="alarm_default_sound">Standard-Weckton</string>
     <string name="alarm_vibrate_only">Nur vibrieren</string>

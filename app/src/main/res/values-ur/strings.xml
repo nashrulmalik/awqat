@@ -84,6 +84,7 @@
     <string name="alarm_snoozed">%s تک مؤخر</string>
     <string name="alarm_snooze">مؤخر کریں</string>
     <string name="alarm_stop">بند کریں</string>
+    <string name="alarm_slide">بند کرنے کے لیے سلائیڈ کریں</string>
     <string name="alarm_sound">آواز</string>
     <string name="alarm_default_sound">ڈیفالٹ الارم آواز</string>
     <string name="alarm_vibrate_only">صرف وائبریٹ</string>

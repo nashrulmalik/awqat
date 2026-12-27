@@ -84,6 +84,7 @@
     <string name="alarm_snoozed">Ditunda hingga %s</string>
     <string name="alarm_snooze">Tunda</string>
     <string name="alarm_stop">Henti</string>
+    <string name="alarm_slide">Leret untuk henti</string>
     <string name="alarm_sound">Bunyi</string>
     <string name="alarm_default_sound">Bunyi penggera lalai</string>
     <string name="alarm_vibrate_only">Getar sahaja</string>

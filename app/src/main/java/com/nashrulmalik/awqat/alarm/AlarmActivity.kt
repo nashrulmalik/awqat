@@ -113,9 +113,7 @@ fun RingingScreen(alarm: PrayerAlarm, now: Instant, snooze: () -> Unit, stop: ()
             }
             Spacer(Modifier.height(64.dp))
             Column(Modifier.widthIn(max = 420.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Button(stop, Modifier.fillMaxWidth().heightIn(min = 96.dp)) {
-                    Text(stringResource(R.string.alarm_stop), style = MaterialTheme.typography.headlineSmallEmphasized)
-                }
+                SlideToStop(stop)
                 Button(
                     snooze, Modifier.fillMaxWidth().heightIn(min = 72.dp),
                     colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.surface, MaterialTheme.colorScheme.onSurface),

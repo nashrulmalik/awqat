@@ -84,6 +84,7 @@
     <string name="alarm_snoozed">%sまでスヌーズ中</string>
     <string name="alarm_snooze">スヌーズ</string>
     <string name="alarm_stop">停止</string>
+    <string name="alarm_slide">スライドして停止</string>
     <string name="alarm_sound">サウンド</string>
     <string name="alarm_default_sound">デフォルトのアラーム音</string>
     <string name="alarm_vibrate_only">バイブのみ</string>

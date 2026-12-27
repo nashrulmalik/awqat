@@ -84,6 +84,7 @@
     <string name="alarm_snoozed">Imeahirishwa hadi %s</string>
     <string name="alarm_snooze">Ahirisha</string>
     <string name="alarm_stop">Zima</string>
+    <string name="alarm_slide">Telezesha ili kuzima</string>
     <string name="alarm_sound">Sauti</string>
     <string name="alarm_default_sound">Sauti ya kawaida ya kengele</string>
     <string name="alarm_vibrate_only">Tetema tu</string>
