@@ -4,7 +4,7 @@ Nama menu di Play Console bisa sedikit berbeda. Bagian bertanda **[cek]** adalah
 
 ## 1. Tayangkan kebijakan privasi
 
-Di GitHub: **Settings → Pages → Deploy from a branch**, pilih branch `claude/tender-goodall-bfhet3` dan folder `/docs`, lalu simpan. Alamatnya menjadi:
+Di GitHub: **Settings → Pages → Deploy from a branch**, pilih branch `main` dan folder `/docs`, lalu simpan. Alamatnya menjadi:
 
     https://nashrulmalik.github.io/awqat/privacy/
 
