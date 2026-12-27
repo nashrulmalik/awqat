@@ -352,7 +352,7 @@ class ScreenshotTest {
         compose.onNodeWithText("Malik").assertExists()
         save("settings_greeting", draw(compose.activity.window.decorView))
         compose.onNodeWithText("Asisten pengingat").performClick()
-        compose.onNodeWithText("Dengan nama apa saya memanggilmu?").assertDoesNotExist()
+        compose.onNodeWithText("Saya panggil kamu siapa?").assertDoesNotExist()
         assertEquals(false, SettingsStore.get(context).flow.value.greeting)
         compose.onNodeWithText("Notifikasi waktu sholat").performClick()
         compose.onNodeWithText("Asisten pengingat").assertDoesNotExist()

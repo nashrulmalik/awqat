@@ -2,7 +2,7 @@
 <!-- Only English and Indonesian; see Greeting.kt. [ name] and [, name] vanish while there is no name. -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="greeting">Reminder assistant</string>
-    <string name="greeting_desc">A friendly assistant that invites you to pray.</string>
+    <string name="greeting_desc">Greets you and invites you to pray, in words that keep changing.</string>
     <string name="nickname">What should I call you?</string>
     <string name="nickname_empty">No name yet</string>
     <string-array name="greet_fajr">
