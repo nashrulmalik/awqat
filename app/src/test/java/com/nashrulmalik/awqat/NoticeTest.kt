@@ -15,6 +15,7 @@ import com.nashrulmalik.awqat.data.SettingsStore
 import com.nashrulmalik.awqat.data.SilentMode
 import com.nashrulmalik.awqat.data.preferences
 import com.nashrulmalik.awqat.notice.Greeting
+import com.nashrulmalik.awqat.notice.PinNotice
 import com.nashrulmalik.awqat.notice.PrayerNotice
 import com.nashrulmalik.awqat.silence.SilenceController
 import com.nashrulmalik.awqat.ui.Formats
@@ -98,6 +99,56 @@ class NoticeTest {
         assertEquals(NotificationManager.IMPORTANCE_HIGH, importanceAfter(NotificationManager.IMPORTANCE_DEFAULT))
         assertEquals(NotificationManager.IMPORTANCE_LOW, importanceAfter(NotificationManager.IMPORTANCE_LOW))
         assertEquals(NotificationManager.IMPORTANCE_NONE, importanceAfter(NotificationManager.IMPORTANCE_NONE))
+    }
+
+    @Test
+    fun tellsOnceThatThePinsChangedWithTheClocks() {
+        val pins = PinNotice(context)
+        val zone = ZoneId.of("Australia/Melbourne")
+        fun at(day: Int, hour: Int) = LocalDate.of(2027, 4, day).atTime(hour, 0).atZone(zone).toInstant()
+        fun body() = shadowOf(manager).getNotification(PinNotice.ID)?.extras?.getString(Notification.EXTRA_TEXT)
+        fun pin(change: (Settings) -> Settings = { it }) = set {
+            change(
+                it.copy(
+                    place = Places.all.first { p -> p.name == "Melbourne" },
+                    pins = mapOf(Prayer.ASR to 15 * 60 + 45, Prayer.DHUHR to 13 * 60 + 35),
+                    summerPins = mapOf(Prayer.ASR to 17 * 60 + 30),
+                ),
+            )
+        }
+        pin()
+        // The clocks go back in the night to Sunday 4 April, and forward on 3 October.
+        assertEquals(at(4, 8), pins.next(at(1, 12)))
+        assertEquals(at(4, 8), pins.next(at(4, 5)))
+        assertEquals(LocalDate.of(2027, 10, 3).atTime(8, 0).atZone(zone).toInstant(), pins.next(at(4, 8)))
+        pins.sync(at(3, 12))
+        pins.sync(at(4, 7))
+        assertNull(body())
+        refresh(context, at(4, 9))
+        val time = Formats(context).time(15 * 60 + 45)
+        assertEquals("From today: Asr $time", body()) // Dhuhr has one pin for the whole year
+
+        manager.cancel(PinNotice.ID)
+        pins.sync(at(4, 12))
+        pins.sync(at(5, 9))
+        assertNull(body())
+
+        // Not when it is off, just edited, or the same all year.
+        fun quiet(change: (Settings) -> Settings) {
+            context.preferences("alarms").edit().clear().commit()
+            pin(change)
+            assertNull(pins.next(at(1, 12)))
+            pins.sync(at(4, 9))
+            assertNull(body())
+        }
+        quiet { it.copy(notice = false) }
+        quiet { it.copy(summerPins = emptyMap()) }
+        quiet { it.copy(place = Places.all.first { p -> p.name == "Yogyakarta" }) }
+        context.preferences("alarms").edit().clear().commit()
+        pin()
+        pins.skipPast(at(4, 9))
+        pins.sync(at(4, 10))
+        assertNull(body())
     }
 
     @Test

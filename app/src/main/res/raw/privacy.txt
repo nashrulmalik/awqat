@@ -7,7 +7,7 @@ What is stored
 Your place, settings, the name you enter and your alarms, with their labels, are stored on your phone. If backup is turned on in Android, they are included in your backup, for example in your Google account, and in transfers to a new phone.
 
 Permissions
-Do Not Disturb access, exact alarms, notifications, vibration and start at boot are used only to tell you when a prayer begins, silence the phone at prayer times, restore the sound, ring the alarms you set, and keep the widget up to date. The compass is used only to show the qibla.
+Do Not Disturb access, exact alarms, notifications, vibration and start at boot are used only to tell you when a prayer begins or a pinned time changes, silence the phone at prayer times, restore the sound, ring the alarms you set, and keep the widget up to date. The compass is used only to show the qibla.
 
 Sharing
 Awqat does not sell your data or share it for advertising.
@@ -21,4 +21,4 @@ Awqat is suitable for all ages and does not knowingly collect data from children
 Changes and contact
 Changes to this policy appear on this page and in the app. For questions, use the developer contact address on Awqat's Google Play page.
 
-Last updated: 27 December 2026
+Last updated: 28 December 2026

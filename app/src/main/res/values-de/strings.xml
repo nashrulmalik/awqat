@@ -30,6 +30,8 @@
     <string name="season_standard">Normalzeit</string>
     <string name="pin_title_seasons">Eine Uhrzeit je Zeitraum</string>
     <string name="pin_save_both">Beide Uhrzeiten fixieren</string>
+    <string name="pin_changed">Fixierte Uhrzeiten haben sich geändert</string>
+    <string name="pin_changed_desc">Ab heute: %s</string>
     <string name="pin_remove">Fixierung aufheben</string>
     <string name="pin_note">An Tagen, an denen die Uhrzeit nicht passt, gilt der tatsächliche Beginn.</string>
     <string name="pin_friday">Freitage werden nicht fixiert, damit das Dschumu\'a pünktlich bleibt.</string>

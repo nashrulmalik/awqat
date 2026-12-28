@@ -30,6 +30,8 @@
     <string name="season_standard">Зимнее время</string>
     <string name="pin_title_seasons">Своё время на каждый сезон</string>
     <string name="pin_save_both">Закрепить оба времени</string>
+    <string name="pin_changed">Закреплённое время изменилось</string>
+    <string name="pin_changed_desc">С сегодняшнего дня: %s</string>
     <string name="pin_remove">Открепить</string>
     <string name="pin_note">В дни, когда закреплённое время не подходит, используется фактическое начало.</string>
     <string name="pin_friday">Пятница не закрепляется, чтобы джума-намаз оставался вовремя.</string>

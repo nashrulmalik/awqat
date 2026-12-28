@@ -30,6 +30,8 @@
     <string name="season_standard">मानक समय</string>
     <string name="pin_title_seasons">हर अवधि का एक समय</string>
     <string name="pin_save_both">दोनों समय पिन करें</string>
+    <string name="pin_changed">पिन किए गए समय बदल गए</string>
+    <string name="pin_changed_desc">आज से: %s</string>
     <string name="pin_remove">पिन हटाएँ</string>
     <string name="pin_note">जिन दिनों पिन किया समय ठीक नहीं बैठता, असली शुरुआती समय इस्तेमाल होता है।</string>
     <string name="pin_friday">शुक्रवार पिन नहीं होता, ताकि जुमा समय पर रहे।</string>

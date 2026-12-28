@@ -30,6 +30,8 @@
     <string name="season_standard">Waktu biasa</string>
     <string name="pin_title_seasons">Satu masa setiap musim</string>
     <string name="pin_save_both">Pin kedua-dua masa</string>
+    <string name="pin_changed">Masa pin telah bertukar</string>
+    <string name="pin_changed_desc">Mulai hari ini: %s</string>
     <string name="pin_remove">Buang pin</string>
     <string name="pin_note">Pada hari masa yang dipin tidak sesuai, permulaan waktu sebenar digunakan.</string>
     <string name="pin_friday">Hari Jumaat tidak dipin, supaya solat Jumaat kekal tepat pada waktunya.</string>

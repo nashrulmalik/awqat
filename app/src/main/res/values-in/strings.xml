@@ -30,6 +30,8 @@
     <string name="season_standard">Jam biasa</string>
     <string name="pin_title_seasons">Satu jam tiap musim</string>
     <string name="pin_save_both">Sematkan kedua jam</string>
+    <string name="pin_changed">Jam pin berganti</string>
+    <string name="pin_changed_desc">Mulai hari ini: %s</string>
     <string name="pin_remove">Lepas sematan</string>
     <string name="pin_note">Pada hari yang tidak cocok, awal waktu sebenarnya yang dipakai.</string>
     <string name="pin_friday">Hari Jumat tidak disematkan, agar sholat Jumat tetap tepat waktu.</string>

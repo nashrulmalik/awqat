@@ -30,6 +30,8 @@
     <string name="season_standard">Aago àtìbẹ̀rẹ̀</string>
     <string name="pin_title_seasons">Àkókò kan fún ìgbà kọ̀ọ̀kan</string>
     <string name="pin_save_both">So àkókò méjèèjì mọ́lẹ̀</string>
+    <string name="pin_changed">Àwọn àkókò tí a so mọ́lẹ̀ ti yí padà</string>
+    <string name="pin_changed_desc">Láti òní lọ: %s</string>
     <string name="pin_remove">Yọ àkókò tí a so kúrò</string>
     <string name="pin_note">Ní ọjọ́ tí àkókò tí a so kò bá mu, àkókò ìbẹ̀rẹ̀ gan-an ni a ó lò.</string>
     <string name="pin_friday">A kì í so ọjọ́ Jímọ̀, kí ìrun Jímọ̀ lè wà ní àkókò rẹ̀.</string>

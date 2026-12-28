@@ -30,6 +30,8 @@
     <string name="season_standard">Kış saati</string>
     <string name="pin_title_seasons">Her dönem için bir saat</string>
     <string name="pin_save_both">İki saati de sabitle</string>
+    <string name="pin_changed">Sabitlenen saatler değişti</string>
+    <string name="pin_changed_desc">Bugünden itibaren: %s</string>
     <string name="pin_remove">Sabitlemeyi kaldır</string>
     <string name="pin_note">Sabit saatin uymadığı günlerde gerçek vakit kullanılır.</string>
     <string name="pin_friday">Cuma günleri sabitlenmez, böylece cuma namazı vaktinde kalır.</string>

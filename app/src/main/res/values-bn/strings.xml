@@ -30,6 +30,8 @@
     <string name="season_standard">প্রমাণ সময়</string>
     <string name="pin_title_seasons">প্রতি পর্বে এক সময়</string>
     <string name="pin_save_both">দুটি সময়ই পিন করুন</string>
+    <string name="pin_changed">পিন করা সময় বদলেছে</string>
+    <string name="pin_changed_desc">আজ থেকে: %s</string>
     <string name="pin_remove">পিন সরান</string>
     <string name="pin_note">যেদিন পিন করা সময় মেলে না, সেদিন প্রকৃত শুরুর সময় ব্যবহার হয়।</string>
     <string name="pin_friday">শুক্রবার পিন করা হয় না, যাতে জুমা সময়মতো থাকে।</string>

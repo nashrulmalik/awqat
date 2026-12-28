@@ -46,7 +46,7 @@ class Formats(context: Context) {
     fun shortTime(minutes: Int): String = shortTime(LocalTime.ofSecondOfDay(minutes.mod(1440) * 60L))
 
     fun day(d: LocalDate): String = text(dayFormat, d)
-    fun days(dates: List<LocalDate>): String = ListFormatter.getInstance(locale).format(dates.map(::day))
+    fun days(dates: List<LocalDate>): String = list(dates.map(::day))
     fun weekday(d: LocalDate): String = text(weekdayFormat, d)
     fun month(d: LocalDate): String = text(monthFormat, d)
     fun narrowMonth(d: LocalDate): String = text(narrowMonthFormat, d)
@@ -61,8 +61,10 @@ class Formats(context: Context) {
         val first = WeekFields.of(locale).firstDayOfWeek
         val names = (0L..6L).map { first.plus(it) }.filter { it in days }
             .map { it.getDisplayName(TextStyle.SHORT_STANDALONE, locale) }
-        return ListFormatter.getInstance(locale).format(names)
+        return list(names)
     }
+
+    fun list(items: List<String>): String = ListFormatter.getInstance(locale).format(items)
 
     /** Umm al-Qura calendar; can differ by a day from local moon sighting, hence [shift]. */
     fun hijri(d: LocalDate, shift: Int): String = text(hijriFormat, HijrahDate.from(d.plusDays(shift.toLong())))

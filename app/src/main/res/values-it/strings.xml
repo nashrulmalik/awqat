@@ -30,6 +30,8 @@
     <string name="season_standard">Ora solare</string>
     <string name="pin_title_seasons">Un orario per stagione</string>
     <string name="pin_save_both">Fissa entrambi gli orari</string>
+    <string name="pin_changed">Gli orari fissati sono cambiati</string>
+    <string name="pin_changed_desc">Da oggi: %s</string>
     <string name="pin_remove">Rimuovi orario fisso</string>
     <string name="pin_note">Nei giorni in cui l\'orario fisso non va bene, si usa l\'inizio reale.</string>
     <string name="pin_friday">Il venerdì non viene fissato, così il Jumu\'ah resta in orario.</string>

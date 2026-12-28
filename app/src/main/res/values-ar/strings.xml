@@ -30,6 +30,8 @@
     <string name="season_standard">التوقيت العادي</string>
     <string name="pin_title_seasons">وقت واحد لكل توقيت</string>
     <string name="pin_save_both">تثبيت الوقتين</string>
+    <string name="pin_changed">تغيرت الأوقات المثبتة</string>
+    <string name="pin_changed_desc">بدءًا من اليوم: %s</string>
     <string name="pin_remove">إزالة التثبيت</string>
     <string name="pin_note">في الأيام التي لا يناسبها الوقت المثبت، يُستخدم وقت الدخول الفعلي.</string>
     <string name="pin_friday">لا يُثبت يوم الجمعة لتبقى صلاة الجمعة في وقتها.</string>

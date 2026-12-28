@@ -30,6 +30,8 @@
     <string name="season_standard">Saa za kawaida</string>
     <string name="pin_title_seasons">Saa moja kwa kila msimu</string>
     <string name="pin_save_both">Bandika saa zote mbili</string>
+    <string name="pin_changed">Saa zilizobandikwa zimebadilika</string>
+    <string name="pin_changed_desc">Kuanzia leo: %s</string>
     <string name="pin_remove">Ondoa saa iliyobandikwa</string>
     <string name="pin_note">Siku ambazo saa iliyobandikwa haifai, mwanzo halisi hutumika.</string>
     <string name="pin_friday">Ijumaa haibandikwi, ili sala ya Ijumaa ibaki kwa wakati wake.</string>

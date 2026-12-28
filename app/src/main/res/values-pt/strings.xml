@@ -30,6 +30,8 @@
     <string name="season_standard">Horário padrão</string>
     <string name="pin_title_seasons">Um horário por estação</string>
     <string name="pin_save_both">Fixar os dois horários</string>
+    <string name="pin_changed">Os horários fixados mudaram</string>
+    <string name="pin_changed_desc">A partir de hoje: %s</string>
     <string name="pin_remove">Remover horário fixo</string>
     <string name="pin_note">Nos dias em que o horário fixo não serve, usa-se o início real.</string>
     <string name="pin_friday">As sextas não são fixadas, para o Jumu\'ah ficar no horário.</string>

@@ -30,6 +30,8 @@
     <string name="season_standard">Heure d\'hiver</string>
     <string name="pin_title_seasons">Une heure par saison</string>
     <string name="pin_save_both">Fixer les deux heures</string>
+    <string name="pin_changed">Les heures fixées ont changé</string>
+    <string name="pin_changed_desc">À partir d\'aujourd\'hui : %s</string>
     <string name="pin_remove">Retirer l\'heure fixe</string>
     <string name="pin_note">Les jours où l\'heure fixe ne convient pas, le début réel est utilisé.</string>
     <string name="pin_friday">Le vendredi n\'est pas fixé, pour que la Joumou\'a reste à l\'heure.</string>

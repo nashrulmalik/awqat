@@ -15,6 +15,7 @@ import com.nashrulmalik.awqat.alarm.AlarmService
 import com.nashrulmalik.awqat.data.SettingsStore
 import com.nashrulmalik.awqat.data.ThemeChoice
 import com.nashrulmalik.awqat.data.storageReady
+import com.nashrulmalik.awqat.notice.PinNotice
 import com.nashrulmalik.awqat.notice.PrayerNotice
 import com.nashrulmalik.awqat.silence.SilenceController
 import com.nashrulmalik.awqat.silence.SilenceService
@@ -88,11 +89,13 @@ fun refresh(context: Context, now: Instant = Instant.now(), foreground: Boolean 
     val settings = SettingsStore.get(app).flow.value
     val notice = PrayerNotice(app)
     notice.sync(now)
+    val pins = PinNotice(app)
+    pins.sync(now)
     val silence = SilenceController(app)
     if (foreground || !silence.needsService(now) || !SilenceService.start(app)) silence.sync(now)
 
     AlarmController(app).schedule(now)
-    schedule(app, EventReceiver.ACTION_NOTICE, notice.next(now), wake = true)
+    schedule(app, EventReceiver.ACTION_NOTICE, listOfNotNull(notice.next(now), pins.next(now)).minOrNull(), wake = true)
     schedule(app, EventReceiver.ACTION_SILENCE, silence.nextChange(now), wake = true)
     val next = if (PrayerWidget.isPlaced(app)) PrayerWidget.nextChange(settings, now) else null
     schedule(app, EventReceiver.ACTION_WIDGET, next, wake = false)

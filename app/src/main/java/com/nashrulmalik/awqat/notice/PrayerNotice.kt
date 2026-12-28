@@ -54,7 +54,7 @@ class PrayerNotice(private val context: Context) {
     fun skipPast(now: Instant) = prefs.edit { putLong(HANDLED, now.toEpochMilli()) }
 
     /** High importance lets it appear briefly at the top of the screen. */
-    private fun createChannel(): String {
+    internal fun createChannel(): String {
         val text = ContextCompat.getContextForLanguage(context)
         // Android does not let an app raise a channel, so version 2.9.2 replaced it. Keep what the user changed.
         val old = manager.getNotificationChannel(OLD_CHANNEL)

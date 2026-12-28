@@ -31,6 +31,8 @@
     <string name="season_standard">Standard time</string>
     <string name="pin_title_seasons">One time per season</string>
     <string name="pin_save_both">Pin both times</string>
+    <string name="pin_changed">Pinned times have changed</string>
+    <string name="pin_changed_desc">From today: %s</string>
     <string name="pin_remove">Remove pin</string>
     <string name="pin_note">On days when the pinned time does not fit, the actual start is used.</string>
     <string name="pin_friday">Fridays are not pinned, so Jumu\'ah stays on time.</string>

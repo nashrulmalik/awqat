@@ -7,7 +7,7 @@ Yang disimpan
 Tempat, setelan, nama panggilan, dan alarm Anda beserta labelnya disimpan di ponsel. Jika pencadangan Android aktif, semuanya ikut tersimpan di cadangan Anda, misalnya di akun Google, dan ikut berpindah saat Anda ganti ponsel.
 
 Izin
-Akses Jangan Ganggu, alarm presisi, notifikasi, getar, dan mulai saat ponsel dinyalakan hanya dipakai untuk memberi tahu saat masuk waktu sholat, menyenyapkan ponsel saat waktu sholat, mengembalikan suaranya, membunyikan alarm yang Anda pasang, dan memperbarui widget. Kompas hanya dipakai untuk menunjukkan arah kiblat.
+Akses Jangan Ganggu, alarm presisi, notifikasi, getar, dan mulai saat ponsel dinyalakan hanya dipakai untuk memberi tahu saat masuk waktu sholat atau saat jam pin berganti, menyenyapkan ponsel saat waktu sholat, mengembalikan suaranya, membunyikan alarm yang Anda pasang, dan memperbarui widget. Kompas hanya dipakai untuk menunjukkan arah kiblat.
 
 Berbagi data
 Awqat tidak menjual data Anda dan tidak membagikannya untuk iklan.
@@ -21,4 +21,4 @@ Awqat cocok untuk semua umur dan tidak dengan sengaja mengumpulkan data anak-ana
 Perubahan dan kontak
 Perubahan kebijakan ini ditampilkan di halaman ini dan di aplikasi. Untuk pertanyaan, gunakan alamat kontak pengembang di halaman Google Play Awqat.
 
-Terakhir diperbarui: 27 Desember 2026
+Terakhir diperbarui: 28 Desember 2026

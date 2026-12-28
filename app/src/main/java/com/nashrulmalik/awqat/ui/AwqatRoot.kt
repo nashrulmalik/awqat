@@ -40,6 +40,7 @@ import com.nashrulmalik.awqat.core.Prayer
 import com.nashrulmalik.awqat.core.PrayerAlarm
 import com.nashrulmalik.awqat.data.Settings
 import com.nashrulmalik.awqat.data.SettingsStore
+import com.nashrulmalik.awqat.notice.PinNotice
 import com.nashrulmalik.awqat.notice.PrayerNotice
 import com.nashrulmalik.awqat.refresh
 import kotlinx.coroutines.delay
@@ -109,6 +110,7 @@ private fun SettingsStore.updateAndRefresh(context: Context, change: (Settings) 
     update(change)
     AlarmController(context).skipPast(Instant.now())
     PrayerNotice(context).skipPast(Instant.now())
+    PinNotice(context).skipPast(Instant.now())
     refresh(context, foreground = true)
 }
 
