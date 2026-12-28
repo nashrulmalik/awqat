@@ -46,6 +46,7 @@ class Formats(context: Context) {
     fun shortTime(minutes: Int): String = shortTime(LocalTime.ofSecondOfDay(minutes.mod(1440) * 60L))
 
     fun day(d: LocalDate): String = text(dayFormat, d)
+    fun days(dates: List<LocalDate>): String = ListFormatter.getInstance(locale).format(dates.map(::day))
     fun weekday(d: LocalDate): String = text(weekdayFormat, d)
     fun month(d: LocalDate): String = text(monthFormat, d)
     fun narrowMonth(d: LocalDate): String = text(narrowMonthFormat, d)

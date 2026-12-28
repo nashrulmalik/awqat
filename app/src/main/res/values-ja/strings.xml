@@ -30,6 +30,7 @@
     <string name="pin_note">固定時刻が合わない日は、実際の開始時刻を使います。</string>
     <string name="pin_friday">金曜日は固定されず、ジュムアは定刻のままです。</string>
     <string name="chart_hint">グラフに触れると日付ごとの時刻を確認できます</string>
+    <string name="clock_change">時刻が変わる日: %s（サマータイム）</string>
     <string name="chart_desc">%1$sのグラフ。最も早い時刻 %2$s、最も遅い時刻 %3$s。</string>
     <string name="monthly">毎月初日</string>
     <string name="location">位置情報</string>

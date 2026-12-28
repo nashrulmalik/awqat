@@ -30,6 +30,7 @@
     <string name="pin_note">Ní ọjọ́ tí àkókò tí a so kò bá mu, àkókò ìbẹ̀rẹ̀ gan-an ni a ó lò.</string>
     <string name="pin_friday">A kì í so ọjọ́ Jímọ̀, kí ìrun Jímọ̀ lè wà ní àkókò rẹ̀.</string>
     <string name="chart_hint">Fọwọ́ kan àtẹ náà láti wo ọjọ́ èyíkéyìí</string>
+    <string name="clock_change">Aago máa ń yí padà: %s (daylight saving)</string>
     <string name="chart_desc">Àtẹ %1$s. Tó yá jù %2$s, tó pẹ́ jù %3$s.</string>
     <string name="monthly">Ìbẹ̀rẹ̀ oṣù kọ̀ọ̀kan</string>
     <string name="location">Ibi</string>

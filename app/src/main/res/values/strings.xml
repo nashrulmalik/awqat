@@ -31,6 +31,7 @@
     <string name="pin_note">On days when the pinned time does not fit, the actual start is used.</string>
     <string name="pin_friday">Fridays are not pinned, so Jumu\'ah stays on time.</string>
     <string name="chart_hint">Touch the chart to read any date</string>
+    <string name="clock_change">Clocks change on %s (daylight saving time)</string>
     <string name="chart_desc">Chart of %1$s. Earliest %2$s, latest %3$s.</string>
     <string name="monthly">Start of each month</string>
     <string name="location">Location</string>

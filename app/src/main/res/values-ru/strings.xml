@@ -30,6 +30,7 @@
     <string name="pin_note">В дни, когда закреплённое время не подходит, используется фактическое начало.</string>
     <string name="pin_friday">Пятница не закрепляется, чтобы джума-намаз оставался вовремя.</string>
     <string name="chart_hint">Коснитесь графика, чтобы увидеть любую дату</string>
+    <string name="clock_change">Перевод часов: %s (летнее время)</string>
     <string name="chart_desc">График: %1$s. Раньше всего %2$s, позже всего %3$s.</string>
     <string name="monthly">Начало каждого месяца</string>
     <string name="location">Местоположение</string>

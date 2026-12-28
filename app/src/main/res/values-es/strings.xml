@@ -30,6 +30,7 @@
     <string name="pin_note">Los días en que la hora fija no sirve, se usa el inicio real.</string>
     <string name="pin_friday">Los viernes no se fijan, para que el Yumu\'a sea a su hora.</string>
     <string name="chart_hint">Toca el gráfico para ver cualquier fecha</string>
+    <string name="clock_change">Cambio de hora: %s (horario de verano)</string>
     <string name="chart_desc">Gráfico de %1$s. Más temprano %2$s, más tarde %3$s.</string>
     <string name="monthly">Inicio de cada mes</string>
     <string name="location">Ubicación</string>

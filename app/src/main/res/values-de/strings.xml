@@ -30,6 +30,7 @@
     <string name="pin_note">An Tagen, an denen die Uhrzeit nicht passt, gilt der tatsächliche Beginn.</string>
     <string name="pin_friday">Freitage werden nicht fixiert, damit das Dschumu\'a pünktlich bleibt.</string>
     <string name="chart_hint">Diagramm berühren, um ein Datum abzulesen</string>
+    <string name="clock_change">Zeitumstellung: %s (Sommerzeit)</string>
     <string name="chart_desc">Diagramm für %1$s. Frühestens %2$s, spätestens %3$s.</string>
     <string name="monthly">Beginn jedes Monats</string>
     <string name="location">Standort</string>

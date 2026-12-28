@@ -30,6 +30,7 @@
     <string name="pin_note">Nei giorni in cui l\'orario fisso non va bene, si usa l\'inizio reale.</string>
     <string name="pin_friday">Il venerdì non viene fissato, così il Jumu\'ah resta in orario.</string>
     <string name="chart_hint">Tocca il grafico per leggere qualsiasi data</string>
+    <string name="clock_change">Cambio dell\'ora: %s (ora legale)</string>
     <string name="chart_desc">Grafico di %1$s. Più presto %2$s, più tardi %3$s.</string>
     <string name="monthly">Inizio di ogni mese</string>
     <string name="location">Posizione</string>

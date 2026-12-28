@@ -102,8 +102,8 @@ class ScreenshotTest {
     private fun draw(view: View) = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
         .also { view.draw(Canvas(it)) }
 
-    private fun shoot(name: String, tab: Tab, prayer: Prayer? = Prayer.DHUHR) {
-        settings()
+    private fun shoot(name: String, tab: Tab, prayer: Prayer? = Prayer.DHUHR, city: String = "Yogyakarta") {
+        settings { it.copy(place = Places.all.first { p -> p.name == city }) }
         compose.setContent { AwqatTheme { AwqatRoot(tab, prayer) } }
         compose.waitUntil(20_000) { compose.waitForIdle(); true }
         Thread.sleep(500) // the year is computed on a background thread
@@ -123,9 +123,18 @@ class ScreenshotTest {
         compose.onNodeWithText("Bahasa Indonesia").assertExists()
     }
 
-    @Test fun yearDhuhr() = shoot("year_dhuhr", Tab.YEAR)
     @Test fun yearFajr() = shoot("year_fajr", Tab.YEAR, Prayer.FAJR)
     @Test fun yearAll() = shoot("year_all", Tab.YEAR, null)
+
+    @Test fun yearExplainsDaylightSaving() {
+        shoot("year_melbourne", Tab.YEAR, Prayer.ASR, "Melbourne")
+        compose.onNodeWithText("Jam berubah", substring = true).assertExists()
+    }
+
+    @Test fun yearSaysNothingWithoutDaylightSaving() {
+        shoot("year_dhuhr", Tab.YEAR)
+        compose.onNodeWithText("Jam berubah", substring = true).assertDoesNotExist()
+    }
     @Test fun settingsScreen() = shoot("settings", Tab.SETTINGS)
 
     @Test @Config(qualifiers = "ar-ldrtl-w392dp-h1500dp-night-xhdpi")

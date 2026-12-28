@@ -30,6 +30,7 @@
     <string name="pin_note">고정 시각이 맞지 않는 날에는 실제 시작 시각을 사용합니다.</string>
     <string name="pin_friday">금요일은 고정하지 않으므로 주무아는 제시간에 진행됩니다.</string>
     <string name="chart_hint">차트를 터치하면 날짜별 시간을 볼 수 있습니다</string>
+    <string name="clock_change">시계가 바뀌는 날: %s (서머타임)</string>
     <string name="chart_desc">%1$s 차트. 가장 이른 시간 %2$s, 가장 늦은 시간 %3$s.</string>
     <string name="monthly">매월 초</string>
     <string name="location">위치</string>

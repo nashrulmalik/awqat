@@ -30,6 +30,7 @@
     <string name="pin_note">Sabit saatin uymadığı günlerde gerçek vakit kullanılır.</string>
     <string name="pin_friday">Cuma günleri sabitlenmez, böylece cuma namazı vaktinde kalır.</string>
     <string name="chart_hint">Herhangi bir tarihi görmek için grafiğe dokunun</string>
+    <string name="clock_change">Saat değişimi: %s (yaz saati)</string>
     <string name="chart_desc">%1$s grafiği. En erken %2$s, en geç %3$s.</string>
     <string name="monthly">Her ayın başı</string>
     <string name="location">Konum</string>

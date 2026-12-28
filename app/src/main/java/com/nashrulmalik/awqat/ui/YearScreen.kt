@@ -183,6 +183,15 @@ private fun ChartCard(data: YearSeries, focus: Prayer?, pin: Int?, today: Int, f
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
             )
+            if (data.clockChanges.isNotEmpty()) {
+                Text(
+                    stringResource(R.string.clock_change, formats.days(data.clockChanges)),
+                    Modifier.fillMaxWidth().padding(top = 4.dp),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                )
+            }
             if (focus != null) {
                 val starts = data.starts(focus)
                 val first = starts.indices.minBy { starts[it] }

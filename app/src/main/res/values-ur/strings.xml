@@ -30,6 +30,7 @@
     <string name="pin_note">جن دنوں پن کیا ہوا وقت موزوں نہ ہو، اصل ابتدائی وقت استعمال ہوتا ہے۔</string>
     <string name="pin_friday">جمعہ کا دن پن نہیں ہوتا، تاکہ نمازِ جمعہ وقت پر رہے۔</string>
     <string name="chart_hint">کسی بھی تاریخ کا وقت دیکھنے کے لیے چارٹ کو چھوئیں</string>
+    <string name="clock_change">گھڑی کے وقت میں تبدیلی: %s (ڈے لائٹ سیونگ)</string>
     <string name="chart_desc">%1$s کا چارٹ۔ سب سے پہلے %2$s، سب سے دیر سے %3$s۔</string>
     <string name="monthly">ہر مہینے کا آغاز</string>
     <string name="location">مقام</string>

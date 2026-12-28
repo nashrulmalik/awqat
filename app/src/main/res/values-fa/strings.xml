@@ -30,6 +30,7 @@
     <string name="pin_note">در روزهایی که ساعت سنجاق‌شده مناسب نیست، زمان واقعی به کار می‌رود.</string>
     <string name="pin_friday">جمعه‌ها سنجاق نمی‌شوند تا نماز جمعه سر وقت بماند.</string>
     <string name="chart_hint">برای دیدن هر تاریخ، نمودار را لمس کنید</string>
+    <string name="clock_change">تغییر ساعت: %s (ساعت تابستانی)</string>
     <string name="chart_desc">نمودار %1$s. زودترین %2$s، دیرترین %3$s.</string>
     <string name="monthly">آغاز هر ماه</string>
     <string name="location">مکان</string>

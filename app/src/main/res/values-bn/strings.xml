@@ -30,6 +30,7 @@
     <string name="pin_note">যেদিন পিন করা সময় মেলে না, সেদিন প্রকৃত শুরুর সময় ব্যবহার হয়।</string>
     <string name="pin_friday">শুক্রবার পিন করা হয় না, যাতে জুমা সময়মতো থাকে।</string>
     <string name="chart_hint">যেকোনো তারিখ দেখতে চার্ট স্পর্শ করুন</string>
+    <string name="clock_change">ঘড়ির সময় বদলায়: %s (ডেলাইট সেভিং)</string>
     <string name="chart_desc">%1$s-এর চার্ট। সবচেয়ে আগে %2$s, সবচেয়ে দেরিতে %3$s।</string>
     <string name="monthly">প্রতি মাসের শুরু</string>
     <string name="location">অবস্থান</string>

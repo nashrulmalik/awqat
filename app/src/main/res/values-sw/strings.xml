@@ -30,6 +30,7 @@
     <string name="pin_note">Siku ambazo saa iliyobandikwa haifai, mwanzo halisi hutumika.</string>
     <string name="pin_friday">Ijumaa haibandikwi, ili sala ya Ijumaa ibaki kwa wakati wake.</string>
     <string name="chart_hint">Gusa chati kuona tarehe yoyote</string>
+    <string name="clock_change">Saa hubadilika: %s (saa za majira ya joto)</string>
     <string name="chart_desc">Chati ya %1$s. Mapema zaidi %2$s, kuchelewa zaidi %3$s.</string>
     <string name="monthly">Mwanzo wa kila mwezi</string>
     <string name="location">Mahali</string>

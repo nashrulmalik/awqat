@@ -124,5 +124,18 @@ class PrayerCalculatorTest {
         assertEquals(45 * 60L, w[1].end.epochSecond - w[1].start.epochSecond)
     }
 
+    @Test
+    fun clockChangesAreWhereTheTimesJump() {
+        fun changes(zone: String) = YearSeries(2026, CalcParams(-37.8136, 144.9631, ZoneId.of(zone), Method.MWL)).clockChanges
+        assertEquals(listOf(LocalDate.of(2026, 4, 5), LocalDate.of(2026, 10, 4)), changes("Australia/Melbourne"))
+        assertEquals(listOf(LocalDate.of(2026, 3, 29), LocalDate.of(2026, 10, 25)), changes("Europe/London"))
+        assertEquals(emptyList<LocalDate>(), changes("Asia/Jakarta"))
+
+        val melbourne = YearSeries(2026, CalcParams(-37.8136, 144.9631, ZoneId.of("Australia/Melbourne"), Method.MWL))
+        val dhuhr = melbourne.starts(Prayer.DHUHR)
+        val jumps = (1 until melbourne.size).filter { abs(dhuhr[it] - dhuhr[it - 1]) > 30 }.map(melbourne::date)
+        assertEquals(melbourne.clockChanges, jumps)
+    }
+
     private fun noon(d: LocalDate): Instant = d.atTime(12, 0).atZone(jakarta).toInstant()
 }

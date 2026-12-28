@@ -30,6 +30,7 @@
     <string name="pin_note">Les jours où l\'heure fixe ne convient pas, le début réel est utilisé.</string>
     <string name="pin_friday">Le vendredi n\'est pas fixé, pour que la Joumou\'a reste à l\'heure.</string>
     <string name="chart_hint">Touchez le graphique pour lire une date</string>
+    <string name="clock_change">Changement d\'heure : %s (heure d\'été)</string>
     <string name="chart_desc">Graphique de %1$s. Au plus tôt %2$s, au plus tard %3$s.</string>
     <string name="monthly">Début de chaque mois</string>
     <string name="location">Position</string>

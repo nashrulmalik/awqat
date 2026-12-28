@@ -30,6 +30,7 @@
     <string name="pin_note">固定時間不適用的日子，將使用實際入時時間。</string>
     <string name="pin_friday">星期五不固定，以便主麻準時進行。</string>
     <string name="chart_hint">觸碰圖表可查看任何日期</string>
+    <string name="clock_change">時鐘調整日期：%s（夏令時間）</string>
     <string name="chart_desc">%1$s圖表。最早 %2$s，最晚 %3$s。</string>
     <string name="monthly">每月月初</string>
     <string name="location">位置</string>

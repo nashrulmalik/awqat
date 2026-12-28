@@ -30,6 +30,7 @@
     <string name="pin_note">Nos dias em que o horário fixo não serve, usa-se o início real.</string>
     <string name="pin_friday">As sextas não são fixadas, para o Jumu\'ah ficar no horário.</string>
     <string name="chart_hint">Toque no gráfico para ver qualquer data</string>
+    <string name="clock_change">Mudança de hora: %s (horário de verão)</string>
     <string name="chart_desc">Gráfico de %1$s. Mais cedo %2$s, mais tarde %3$s.</string>
     <string name="monthly">Início de cada mês</string>
     <string name="location">Localização</string>

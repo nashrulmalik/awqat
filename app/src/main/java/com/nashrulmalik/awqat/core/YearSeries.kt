@@ -22,6 +22,14 @@ class YearSeries(val year: Int, params: CalcParams) {
         }
     }
 
+    /** The days on which daylight saving starts or ends, where the times jump by an hour. */
+    val clockChanges: List<LocalDate> = generateSequence(
+        params.zone.rules.nextTransition(LocalDate.of(year, 1, 1).atStartOfDay(params.zone).toInstant()),
+    ) { params.zone.rules.nextTransition(it.instant) }
+        .takeWhile { it.dateTimeBefore.year == year }
+        .filter { params.zone.rules.isDaylightSavings(it.instant) != params.zone.rules.isDaylightSavings(it.instant.minusSeconds(1)) }
+        .map { it.dateTimeBefore.toLocalDate() }.toList()
+
     fun date(index: Int): LocalDate = days[index].date
     fun starts(p: Prayer): IntArray = starts.getValue(p)
     fun ends(p: Prayer): IntArray = ends.getValue(p)

@@ -30,6 +30,7 @@
     <string name="pin_note">في الأيام التي لا يناسبها الوقت المثبت، يُستخدم وقت الدخول الفعلي.</string>
     <string name="pin_friday">لا يُثبت يوم الجمعة لتبقى صلاة الجمعة في وقتها.</string>
     <string name="chart_hint">المس الرسم لقراءة أي تاريخ</string>
+    <string name="clock_change">تتغير الساعة في %s (التوقيت الصيفي)</string>
     <string name="chart_desc">رسم بياني: %1$s. الأبكر %2$s، الأكثر تأخرًا %3$s.</string>
     <string name="monthly">بداية كل شهر</string>
     <string name="location">الموقع</string>

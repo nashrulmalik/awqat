@@ -30,6 +30,7 @@
     <string name="pin_note">Pada hari masa yang dipin tidak sesuai, permulaan waktu sebenar digunakan.</string>
     <string name="pin_friday">Hari Jumaat tidak dipin, supaya solat Jumaat kekal tepat pada waktunya.</string>
     <string name="chart_hint">Sentuh carta untuk melihat mana-mana tarikh</string>
+    <string name="clock_change">Jam berubah pada %s (waktu jimat siang)</string>
     <string name="chart_desc">Carta %1$s. Paling awal %2$s, paling lewat %3$s.</string>
     <string name="monthly">Awal setiap bulan</string>
     <string name="location">Lokasi</string>

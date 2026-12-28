@@ -30,6 +30,7 @@
     <string name="pin_note">Pada hari yang tidak cocok, awal waktu sebenarnya yang dipakai.</string>
     <string name="pin_friday">Hari Jumat tidak disematkan, agar sholat Jumat tetap tepat waktu.</string>
     <string name="chart_hint">Sentuh grafik untuk membaca tanggal mana pun</string>
+    <string name="clock_change">Jam berubah pada %s (daylight saving)</string>
     <string name="chart_desc">Grafik %1$s. Paling awal %2$s, paling akhir %3$s.</string>
     <string name="monthly">Awal setiap bulan</string>
     <string name="location">Lokasi</string>
