@@ -26,6 +26,10 @@
     <string name="pin_wait">開始後の最長待ち時間：%s</string>
     <string name="pin_suggested">おすすめ：%s</string>
     <string name="pin_save">この時刻を固定</string>
+    <string name="season_summer">サマータイム</string>
+    <string name="season_standard">標準時</string>
+    <string name="pin_title_seasons">期間ごとに1つの時刻</string>
+    <string name="pin_save_both">両方の時刻を固定</string>
     <string name="pin_remove">固定を解除</string>
     <string name="pin_note">固定時刻が合わない日は、実際の開始時刻を使います。</string>
     <string name="pin_friday">金曜日は固定されず、ジュムアは定刻のままです。</string>

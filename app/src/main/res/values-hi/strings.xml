@@ -26,6 +26,10 @@
     <string name="pin_wait">समय शुरू होने के बाद सबसे लंबा इंतज़ार: %s</string>
     <string name="pin_suggested">सुझाव: %s</string>
     <string name="pin_save">यह समय पिन करें</string>
+    <string name="season_summer">डेलाइट सेविंग</string>
+    <string name="season_standard">मानक समय</string>
+    <string name="pin_title_seasons">हर अवधि का एक समय</string>
+    <string name="pin_save_both">दोनों समय पिन करें</string>
     <string name="pin_remove">पिन हटाएँ</string>
     <string name="pin_note">जिन दिनों पिन किया समय ठीक नहीं बैठता, असली शुरुआती समय इस्तेमाल होता है।</string>
     <string name="pin_friday">शुक्रवार पिन नहीं होता, ताकि जुमा समय पर रहे।</string>

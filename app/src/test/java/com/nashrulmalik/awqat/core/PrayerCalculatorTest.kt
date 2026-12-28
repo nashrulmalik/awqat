@@ -137,5 +137,37 @@ class PrayerCalculatorTest {
         assertEquals(melbourne.clockChanges, jumps)
     }
 
+    @Test
+    fun aPinForEachSeasonFitsAsrWhereTheClocksChange() {
+        val places = mapOf(
+            "Australia/Melbourne" to (-37.8136 to 144.9631), "Australia/Sydney" to (-33.8688 to 151.2093),
+            "Europe/London" to (51.5074 to -0.1278), "America/New_York" to (40.7128 to -74.006),
+        )
+        for ((zone, at) in places) {
+            val series = YearSeries(2026, CalcParams(at.first, at.second, ZoneId.of(zone), Method.MWL))
+            assertTrue(zone, !series.analyse(Prayer.ASR, series.suggest(Prayer.ASR)).fitsAllYear)
+            val pins = series.pins(series.suggest(Prayer.ASR, false), series.suggest(Prayer.ASR, true))
+            assertTrue(zone, series.analyse(Prayer.ASR, pins).fitsAllYear)
+        }
+    }
+
+    @Test
+    fun theScheduleFollowsThePinOfTheSeason() {
+        val melbourne = CalcParams(-37.8136, 144.9631, ZoneId.of("Australia/Melbourne"), Method.MWL)
+        fun start(s: Schedule, date: LocalDate) = s.effectiveStart(Prayer.ASR, s.day(date)).atZone(melbourne.zone).toLocalTime().toString()
+        val both = Schedule(melbourne, mapOf(Prayer.ASR to 15 * 60 + 45), mapOf(Prayer.ASR to 17 * 60 + 25))
+        assertEquals("17:25", start(both, LocalDate.of(2026, 4, 4)))
+        assertEquals("15:45", start(both, LocalDate.of(2026, 4, 5))) // the clocks went back in the night
+        assertEquals("15:45", start(both, LocalDate.of(2026, 10, 3)))
+        assertEquals("17:25", start(both, LocalDate.of(2026, 10, 4)))
+        // A pin from before there were two is for the whole year.
+        val one = Schedule(melbourne, mapOf(Prayer.ASR to 17 * 60 + 5))
+        assertEquals(17 * 60 + 5, one.pin(Prayer.ASR, LocalDate.of(2026, 7, 1)))
+        assertEquals(17 * 60 + 5, one.pin(Prayer.ASR, LocalDate.of(2026, 12, 1)))
+        // Without daylight saving time the second pin is never used.
+        val jakarta = Schedule(yogyakarta, mapOf(Prayer.DHUHR to 720), mapOf(Prayer.DHUHR to 800))
+        assertEquals(720, jakarta.pin(Prayer.DHUHR, LocalDate.of(2027, 7, 1)))
+    }
+
     private fun noon(d: LocalDate): Instant = d.atTime(12, 0).atZone(jakarta).toInstant()
 }

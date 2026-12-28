@@ -26,6 +26,10 @@
     <string name="pin_wait">أطول انتظار بعد دخول الوقت: %s</string>
     <string name="pin_suggested">المقترح: %s</string>
     <string name="pin_save">تثبيت هذا الوقت</string>
+    <string name="season_summer">التوقيت الصيفي</string>
+    <string name="season_standard">التوقيت العادي</string>
+    <string name="pin_title_seasons">وقت واحد لكل توقيت</string>
+    <string name="pin_save_both">تثبيت الوقتين</string>
     <string name="pin_remove">إزالة التثبيت</string>
     <string name="pin_note">في الأيام التي لا يناسبها الوقت المثبت، يُستخدم وقت الدخول الفعلي.</string>
     <string name="pin_friday">لا يُثبت يوم الجمعة لتبقى صلاة الجمعة في وقتها.</string>

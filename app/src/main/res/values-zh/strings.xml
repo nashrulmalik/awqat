@@ -26,6 +26,10 @@
     <string name="pin_wait">入时后最长等待：%s</string>
     <string name="pin_suggested">建议：%s</string>
     <string name="pin_save">固定此时间</string>
+    <string name="season_summer">夏令时</string>
+    <string name="season_standard">标准时间</string>
+    <string name="pin_title_seasons">每个时段一个时间</string>
+    <string name="pin_save_both">固定两个时间</string>
     <string name="pin_remove">取消固定</string>
     <string name="pin_note">固定时间不适用的日子，将使用实际入时时间。</string>
     <string name="pin_friday">星期五不固定，以便主麻准时进行。</string>

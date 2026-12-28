@@ -24,7 +24,10 @@ data class CalcParams(
     val method: Method,
     val hanafi: Boolean = false,
     val offsets: Map<Prayer, Int> = emptyMap(),
-)
+) {
+    /** Whether daylight saving time is on for the prayers of [date]. */
+    fun isSummerTime(date: LocalDate) = zone.rules.isDaylightSavings(date.atTime(12, 0).atZone(zone).toInstant())
+}
 
 /** Start instants for one local date, always whole minutes. */
 data class PrayerDay(val date: LocalDate, val zone: ZoneId, val times: Map<Prayer, Instant>) {

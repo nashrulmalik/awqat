@@ -9,8 +9,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -39,6 +41,7 @@ import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -96,12 +99,26 @@ fun YearScreen(
             return@Column
         }
         val saved = focus?.let { settings.pins[it] }
-        var draft by rememberSaveable(focus, saved, params) {
-            mutableIntStateOf(focus?.let { saved ?: data.suggest(it) } ?: 0)
+        val savedSummer = focus?.let { settings.summerPins[it] } ?: saved
+        // Where the clocks change, each season has a pin of its own.
+        val seasons = data.clockChanges.isNotEmpty()
+        var standard by rememberSaveable(focus, saved, savedSummer, params) {
+            mutableIntStateOf(focus?.let { saved ?: data.suggest(it, if (seasons) false else null) } ?: 0)
         }
-        ChartCard(data, focus, draft.takeIf { focus != null }, today.dayOfYear - 1, formats)
+        var summer by rememberSaveable(focus, saved, savedSummer, params) {
+            mutableIntStateOf(focus?.let { if (seasons) savedSummer ?: data.suggest(it, true) else standard } ?: 0)
+        }
+        val pins = remember(data, standard, summer, seasons) { data.pins(standard, if (seasons) summer else standard) }
+        ChartCard(data, focus, pins.takeIf { focus != null }, today.dayOfYear - 1, formats)
         if (focus != null) {
-            PinCard(data, focus, saved, draft, { draft = it }, formats, update)
+            var inSummer by rememberSaveable(params) { mutableStateOf(params.isSummerTime(today)) }
+            val season = if (seasons) inSummer else null
+            PinCard(
+                data, focus, pins, season, { inSummer = it }, standard, summer,
+                isSaved = saved == standard && (!seasons || savedSummer == summer),
+                hasSaved = saved != null,
+                setDraft = { if (season == true) summer = it else standard = it }, formats, update,
+            )
         }
         MonthTable(data, formats)
     }
@@ -129,7 +146,7 @@ private fun PrayerPicker(focus: Prayer?, setFocus: (Prayer?) -> Unit) {
 }
 
 @Composable
-private fun ChartCard(data: YearSeries, focus: Prayer?, pin: Int?, today: Int, formats: Formats) {
+private fun ChartCard(data: YearSeries, focus: Prayer?, pins: IntArray?, today: Int, formats: Formats) {
     var selected by rememberSaveable { mutableIntStateOf(today) }
     val index = selected.coerceAtMost(data.size - 1)
     Surface(
@@ -173,7 +190,7 @@ private fun ChartCard(data: YearSeries, focus: Prayer?, pin: Int?, today: Int, f
                 )
             }
             YearChart(
-                data, focus, pin, index, { selected = it }, formats, description,
+                data, focus, pins, index, { selected = it }, formats, description,
                 Modifier.fillMaxWidth().height(if (focus == null) 360.dp else 260.dp),
             )
             Text(
@@ -218,19 +235,55 @@ private fun Stat(label: Int, value: String, note: String, modifier: Modifier) {
     }
 }
 
+/** Which of the two pins is being set, each with its time. */
+@Composable
+private fun SeasonPicker(summerTime: Boolean, pick: (Boolean) -> Unit, summer: String, standard: String) {
+    Row(
+        Modifier.fillMaxWidth().padding(top = 16.dp).height(IntrinsicSize.Min),
+        horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+    ) {
+        for (season in listOf(true, false)) {
+            ToggleButton(
+                checked = summerTime == season,
+                onCheckedChange = { pick(season) },
+                modifier = Modifier.weight(1f).fillMaxHeight(),
+                shapes = if (season) {
+                    ButtonGroupDefaults.connectedLeadingButtonShapes()
+                } else {
+                    ButtonGroupDefaults.connectedTrailingButtonShapes()
+                },
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(
+                        stringResource(if (season) R.string.season_summer else R.string.season_standard),
+                        textAlign = TextAlign.Center,
+                    )
+                    Text(if (season) summer else standard, style = MaterialTheme.typography.titleMediumEmphasized)
+                }
+            }
+        }
+    }
+}
+
 @Composable
 private fun PinCard(
     data: YearSeries,
     prayer: Prayer,
-    saved: Int?,
-    draft: Int,
+    pins: IntArray,
+    summerTime: Boolean?,
+    setSummerTime: (Boolean) -> Unit,
+    standard: Int,
+    summer: Int,
+    isSaved: Boolean,
+    hasSaved: Boolean,
     setDraft: (Int) -> Unit,
     formats: Formats,
     update: ((Settings) -> Settings) -> Unit,
 ) {
-    val suggested = remember(data, prayer) { data.suggest(prayer) }
-    val result = remember(data, prayer, draft) { data.analyse(prayer, draft) }
-    val starts = data.starts(prayer)
+    val draft = if (summerTime == true) summer else standard
+    val suggested = remember(data, prayer, summerTime) { data.suggest(prayer, summerTime) }
+    val result = remember(data, prayer, pins) { data.analyse(prayer, pins) }
+    val starts = remember(data, prayer, summerTime) { data.starts(prayer, summerTime) }
     val low = minOf((starts.min() - 30).floorDiv(5) * 5, draft)
     val high = maxOf((starts.max() + 90).floorDiv(5) * 5, draft)
 
@@ -243,13 +296,18 @@ private fun PinCard(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(painterResource(R.drawable.ic_pin), null, Modifier.size(24.dp))
                 Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.pin_title), style = MaterialTheme.typography.titleLargeEmphasized)
+                Text(
+                    stringResource(if (summerTime == null) R.string.pin_title else R.string.pin_title_seasons),
+                    style = MaterialTheme.typography.titleLargeEmphasized)
             }
             Text(
                 stringResource(R.string.pin_desc, stringResource(prayer.nameRes())),
                 Modifier.padding(top = 4.dp),
                 style = MaterialTheme.typography.bodyMedium,
             )
+            if (summerTime != null) {
+                SeasonPicker(summerTime, setSummerTime, formats.time(summer), formats.time(standard))
+            }
             Text(
                 formats.time(draft),
                 Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -313,11 +371,26 @@ private fun PinCard(
             if (prayer == Prayer.DHUHR) Text(stringResource(R.string.pin_friday), style = body)
 
             FlowRow(Modifier.padding(top = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button({ update { it.copy(pins = it.pins + (prayer to draft)) } }, enabled = draft != saved) {
-                    Text(stringResource(if (draft == saved) R.string.pinned_at else R.string.pin_save, formats.time(draft)))
+                val save = {
+                    update {
+                        it.copy(
+                            pins = it.pins + (prayer to standard),
+                            summerPins = if (summerTime == null) it.summerPins else it.summerPins + (prayer to summer),
+                        )
+                    }
                 }
-                if (saved != null) {
-                    OutlinedButton({ update { it.copy(pins = it.pins - prayer) } }) {
+                Button(save, enabled = !isSaved) {
+                    val times = if (summerTime == null) formats.time(standard) else formats.time(summer) + " / " + formats.time(standard)
+                    Text(
+                        when {
+                            isSaved -> stringResource(R.string.pinned_at, times)
+                            summerTime == null -> stringResource(R.string.pin_save)
+                            else -> stringResource(R.string.pin_save_both)
+                        },
+                    )
+                }
+                if (hasSaved) {
+                    OutlinedButton({ update { it.copy(pins = it.pins - prayer, summerPins = it.summerPins - prayer) } }) {
                         Text(stringResource(R.string.pin_remove))
                     }
                 }

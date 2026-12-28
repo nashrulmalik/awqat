@@ -26,6 +26,10 @@
     <string name="pin_wait">Ìdúró tó gùn jù lẹ́yìn tí àkókò wọlé: %s</string>
     <string name="pin_suggested">Àbá: %s</string>
     <string name="pin_save">So àkókò yìí mọ́lẹ̀</string>
+    <string name="season_summer">Daylight saving</string>
+    <string name="season_standard">Aago àtìbẹ̀rẹ̀</string>
+    <string name="pin_title_seasons">Àkókò kan fún ìgbà kọ̀ọ̀kan</string>
+    <string name="pin_save_both">So àkókò méjèèjì mọ́lẹ̀</string>
     <string name="pin_remove">Yọ àkókò tí a so kúrò</string>
     <string name="pin_note">Ní ọjọ́ tí àkókò tí a so kò bá mu, àkókò ìbẹ̀rẹ̀ gan-an ni a ó lò.</string>
     <string name="pin_friday">A kì í so ọjọ́ Jímọ̀, kí ìrun Jímọ̀ lè wà ní àkókò rẹ̀.</string>

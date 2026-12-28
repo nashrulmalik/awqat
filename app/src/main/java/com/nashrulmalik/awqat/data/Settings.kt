@@ -34,6 +34,8 @@ data class Settings(
     val offsets: Map<Prayer, Int> = emptyMap(),
     /** Pinned clock times, in minutes after midnight. */
     val pins: Map<Prayer, Int> = emptyMap(),
+    /** Pins that replace [pins] during daylight saving time. */
+    val summerPins: Map<Prayer, Int> = emptyMap(),
     val autoSilent: Boolean = false,
     val silentMode: SilentMode = SilentMode.VIBRATE,
     val silentPrayers: Set<Prayer> = Prayer.obligatory.toSet(),
@@ -65,7 +67,7 @@ data class Settings(
 
     val autoMethod get() = Method.forCountry(place.country)
     val params get() = CalcParams(place.latitude, place.longitude, place.zone, method ?: autoMethod, hanafi, offsets)
-    val schedule get() = Schedule(params, pins)
+    val schedule get() = Schedule(params, pins, summerPins)
     val noticePrayers get() = if (notice) noticeChoice else emptySet()
 }
 
@@ -115,6 +117,7 @@ class SettingsStore private constructor(context: Context) {
                 hanafi = p.getBoolean("hanafi", false),
                 offsets = p.minutes("offset", Prayer.entries),
                 pins = p.minutes("pin", Prayer.obligatory),
+                summerPins = p.minutes("summerPin", Prayer.obligatory),
                 autoSilent = p.getBoolean("autoSilent", false),
                 silentMode = p.enum<SilentMode>("silentMode") ?: defaults.silentMode,
                 silentPrayers = Prayer.obligatory.filter { p.getBoolean("silent_$it", true) }.toSet(),
@@ -145,6 +148,7 @@ class SettingsStore private constructor(context: Context) {
             for (prayer in Prayer.entries) {
                 putMinutes("offset_$prayer", s.offsets[prayer])
                 putMinutes("pin_$prayer", s.pins[prayer])
+                putMinutes("summerPin_$prayer", s.summerPins[prayer])
                 putBoolean("silent_$prayer", prayer in s.silentPrayers)
                 putBoolean("notice_$prayer", prayer in s.noticeChoice)
             }

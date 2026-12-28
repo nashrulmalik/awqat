@@ -41,15 +41,15 @@ fun lineColor(p: Prayer): Color = Color((if (isSystemInDarkTheme()) darkLines el
 /**
  * A year of start times: day of year across, clock time down, as in a calendar.
  *
- * With [focus] set the clock axis zooms in on that prayer, its window is shaded and [pin] is drawn across
- * the year, in the error colour on days it falls outside the window. Time runs left to right in every
+ * With [focus] set the clock axis zooms in on that prayer, its window is shaded and [pins], one for each day,
+ * are drawn across the year, in the error colour on days it falls outside the window. Time runs left to right in every
  * language.
  */
 @Composable
 fun YearChart(
     series: YearSeries,
     focus: Prayer?,
-    pin: Int?,
+    pins: IntArray?,
     selected: Int,
     onSelect: (Int) -> Unit,
     formats: Formats,
@@ -67,11 +67,13 @@ fun YearChart(
         0..maxOf(1440, series.starts(Prayer.ISHA).max())
     } else {
         val starts = series.starts(focus)
-        val low = minOf(starts.min(), pin ?: Int.MAX_VALUE) - 10
-        val high = maxOf(starts.max(), pin ?: Int.MIN_VALUE) + 15
+        val low = minOf(starts.min(), pins?.min() ?: Int.MAX_VALUE) - 10
+        val high = maxOf(starts.max(), pins?.max() ?: Int.MIN_VALUE) + 15
         Math.floorDiv(low, 15) * 15..-Math.floorDiv(-high, 15) * 15
     }
     val step = listOf(15, 30, 60, 120, 240).first { (range.last - range.first) / it <= 6 }
+
+    val pinned = pins?.distinct().orEmpty().takeIf { focus != null }.orEmpty()
 
     Canvas(
         modifier
@@ -103,7 +105,7 @@ fun YearChart(
             drawLine(scheme.outlineVariant.copy(alpha = 0.6f), Offset(left, ty), Offset(size.width, ty), 1.dp.toPx())
             val text = measurer.measure(formats.shortTime(tick), label)
             // The pin's own label takes precedence over an axis label it would cover.
-            if (focus == null || pin == null || abs(y(pin.toFloat()) - ty) > text.size.height * 1.2f) {
+            if (pinned.all { abs(y(it.toFloat()) - ty) > text.size.height * 1.2f }) {
                 drawText(text, topLeft = Offset(left - 8.dp.toPx() - text.size.width, ty - text.size.height / 2))
             }
             tick += step
@@ -126,14 +128,14 @@ fun YearChart(
                 val width = if (focus == null) 2.dp else 4.dp
                 drawPath(line(series.starts(p), ::x, ::y), color, style = Stroke(width.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
             }
-            if (focus != null && pin != null) drawPin(series, focus, pin, scheme.tertiary, scheme.error, ::x, ::y)
+            if (focus != null && pins != null) drawPins(series, focus, pins, scheme.tertiary, scheme.error, ::x, ::y)
             for (p in if (focus == null) Prayer.entries else listOf(focus)) {
                 val at = Offset(sx, y(series.starts(p)[selected].toFloat()))
                 drawCircle(scheme.surfaceContainerLow, 7.dp.toPx(), at)
                 drawCircle(if (focus == null) lines.getValue(p) else scheme.primary, 5.dp.toPx(), at)
             }
         }
-        if (focus != null && pin != null) {
+        for (pin in pinned) {
             drawPill(measurer.measure(formats.shortTime(pin), pinLabel), left, y(pin.toFloat()), scheme.tertiary)
         }
     }
@@ -164,16 +166,16 @@ private fun band(starts: IntArray, ends: IntArray, x: (Float) -> Float, y: (Floa
     close()
 }
 
-private fun DrawScope.drawPin(
-    series: YearSeries, p: Prayer, pin: Int, ok: Color, bad: Color, x: (Float) -> Float, y: (Float) -> Float,
+private fun DrawScope.drawPins(
+    series: YearSeries, p: Prayer, pins: IntArray, ok: Color, bad: Color, x: (Float) -> Float, y: (Float) -> Float,
 ) {
     val starts = series.starts(p)
     val ends = series.ends(p)
-    fun fits(i: Int) = pin >= starts[i] && pin < ends[i]
+    fun fits(i: Int) = pins[i] >= starts[i] && pins[i] < ends[i]
     var from = 0
     for (i in 1..series.size) {
-        if (i == series.size || fits(i) != fits(from)) {
-            val py = y(pin.toFloat())
+        if (i == series.size || pins[i] != pins[from] || fits(i) != fits(from)) {
+            val py = y(pins[from].toFloat())
             drawLine(if (fits(from)) ok else bad, Offset(x(from.toFloat()), py), Offset(x(i.toFloat()), py), 3.dp.toPx())
             from = i
         }

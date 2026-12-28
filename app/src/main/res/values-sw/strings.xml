@@ -26,6 +26,10 @@
     <string name="pin_wait">Kusubiri kurefu zaidi baada ya wakati kuanza: %s</string>
     <string name="pin_suggested">Pendekezo: %s</string>
     <string name="pin_save">Bandika saa hii</string>
+    <string name="season_summer">Saa za majira ya joto</string>
+    <string name="season_standard">Saa za kawaida</string>
+    <string name="pin_title_seasons">Saa moja kwa kila msimu</string>
+    <string name="pin_save_both">Bandika saa zote mbili</string>
     <string name="pin_remove">Ondoa saa iliyobandikwa</string>
     <string name="pin_note">Siku ambazo saa iliyobandikwa haifai, mwanzo halisi hutumika.</string>
     <string name="pin_friday">Ijumaa haibandikwi, ili sala ya Ijumaa ibaki kwa wakati wake.</string>

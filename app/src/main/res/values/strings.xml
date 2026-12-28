@@ -27,6 +27,10 @@
     <string name="pin_wait">Longest wait after the time starts: %s</string>
     <string name="pin_suggested">Suggested: %s</string>
     <string name="pin_save">Pin this time</string>
+    <string name="season_summer">Daylight saving</string>
+    <string name="season_standard">Standard time</string>
+    <string name="pin_title_seasons">One time per season</string>
+    <string name="pin_save_both">Pin both times</string>
     <string name="pin_remove">Remove pin</string>
     <string name="pin_note">On days when the pinned time does not fit, the actual start is used.</string>
     <string name="pin_friday">Fridays are not pinned, so Jumu\'ah stays on time.</string>

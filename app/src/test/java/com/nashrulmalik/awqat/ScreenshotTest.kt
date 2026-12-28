@@ -131,6 +131,30 @@ class ScreenshotTest {
         compose.onNodeWithText("Jam berubah", substring = true).assertExists()
     }
 
+    @Test @Config(qualifiers = "de-w360dp-h1700dp-xhdpi")
+    fun yearSeasonsGerman() = shoot("year_seasons_de", Tab.YEAR, Prayer.ASR, "London")
+
+    @Test @Config(qualifiers = "ar-ldrtl-w392dp-h1700dp-night-xhdpi")
+    fun yearSeasonsArabic() = shoot("year_seasons_ar", Tab.YEAR, Prayer.ASR, "London")
+
+    @Test @Config(qualifiers = "in-w392dp-h1700dp-xhdpi")
+    fun eachSeasonIsPinnedAndUnpinned() {
+        fun saved() = SettingsStore.get(context).flow.value.run { pins[Prayer.ASR] to summerPins[Prayer.ASR] }
+        shoot("year_seasons", Tab.YEAR, Prayer.ASR, "Melbourne")
+        compose.onNodeWithText("Masuk waktu sholat setiap hari sepanjang tahun").assertExists()
+        compose.onNodeWithText("Jam biasa").performClick()
+        compose.onNodeWithContentDescription("Tambah").performClick()
+        compose.onNodeWithText("Sematkan kedua jam").performClick()
+        val (standard, summer) = saved()
+        assertTrue(summer!! - standard!! > 60)
+        compose.onNodeWithText("Disematkan pukul", substring = true).assertExists()
+        SettingsStore.get(context).update { it.copy(place = Places.all.first { p -> p.name == "Yogyakarta" }) }
+        compose.waitUntil(20_000) { compose.onAllNodes(hasText("Satu jam, sepanjang tahun")).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Jam biasa").assertDoesNotExist()
+        compose.onNodeWithText("Lepas sematan").performClick()
+        assertEquals(null to null, saved())
+    }
+
     @Test fun yearSaysNothingWithoutDaylightSaving() {
         shoot("year_dhuhr", Tab.YEAR)
         compose.onNodeWithText("Jam berubah", substring = true).assertDoesNotExist()

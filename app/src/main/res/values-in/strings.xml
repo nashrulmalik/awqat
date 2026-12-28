@@ -26,6 +26,10 @@
     <string name="pin_wait">Jeda terlama setelah masuk waktu: %s</string>
     <string name="pin_suggested">Saran: %s</string>
     <string name="pin_save">Sematkan jam ini</string>
+    <string name="season_summer">Daylight saving</string>
+    <string name="season_standard">Jam biasa</string>
+    <string name="pin_title_seasons">Satu jam tiap musim</string>
+    <string name="pin_save_both">Sematkan kedua jam</string>
     <string name="pin_remove">Lepas sematan</string>
     <string name="pin_note">Pada hari yang tidak cocok, awal waktu sebenarnya yang dipakai.</string>
     <string name="pin_friday">Hari Jumat tidak disematkan, agar sholat Jumat tetap tepat waktu.</string>

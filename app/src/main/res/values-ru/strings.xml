@@ -26,6 +26,10 @@
     <string name="pin_wait">Самое долгое ожидание после наступления: %s</string>
     <string name="pin_suggested">Рекомендуем: %s</string>
     <string name="pin_save">Закрепить это время</string>
+    <string name="season_summer">Летнее время</string>
+    <string name="season_standard">Зимнее время</string>
+    <string name="pin_title_seasons">Своё время на каждый сезон</string>
+    <string name="pin_save_both">Закрепить оба времени</string>
     <string name="pin_remove">Открепить</string>
     <string name="pin_note">В дни, когда закреплённое время не подходит, используется фактическое начало.</string>
     <string name="pin_friday">Пятница не закрепляется, чтобы джума-намаз оставался вовремя.</string>

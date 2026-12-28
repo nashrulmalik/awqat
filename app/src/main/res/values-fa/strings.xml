@@ -26,6 +26,10 @@
     <string name="pin_wait">طولانی‌ترین انتظار پس از رسیدن وقت: %s</string>
     <string name="pin_suggested">پیشنهاد: %s</string>
     <string name="pin_save">سنجاق کردن این ساعت</string>
+    <string name="season_summer">ساعت تابستانی</string>
+    <string name="season_standard">ساعت عادی</string>
+    <string name="pin_title_seasons">یک ساعت برای هر دوره</string>
+    <string name="pin_save_both">سنجاق کردن هر دو ساعت</string>
     <string name="pin_remove">برداشتن سنجاق</string>
     <string name="pin_note">در روزهایی که ساعت سنجاق‌شده مناسب نیست، زمان واقعی به کار می‌رود.</string>
     <string name="pin_friday">جمعه‌ها سنجاق نمی‌شوند تا نماز جمعه سر وقت بماند.</string>

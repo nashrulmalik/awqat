@@ -26,6 +26,10 @@
     <string name="pin_wait">Tempoh menunggu paling lama selepas masuk waktu: %s</string>
     <string name="pin_suggested">Cadangan: %s</string>
     <string name="pin_save">Pin masa ini</string>
+    <string name="season_summer">Waktu jimat siang</string>
+    <string name="season_standard">Waktu biasa</string>
+    <string name="pin_title_seasons">Satu masa setiap musim</string>
+    <string name="pin_save_both">Pin kedua-dua masa</string>
     <string name="pin_remove">Buang pin</string>
     <string name="pin_note">Pada hari masa yang dipin tidak sesuai, permulaan waktu sebenar digunakan.</string>
     <string name="pin_friday">Hari Jumaat tidak dipin, supaya solat Jumaat kekal tepat pada waktunya.</string>

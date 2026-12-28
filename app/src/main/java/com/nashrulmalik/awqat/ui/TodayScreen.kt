@@ -191,7 +191,7 @@ fun TodayScreen(
                 val isNext = prayer == next.prayer && next.day.date == date
                 val jumuah = schedule.isJumuah(prayer, date)
                 val name = stringResource(if (jumuah) R.string.jumuah else prayer.nameRes())
-                val pin = settings.pins[prayer]
+                val pin = schedule.pin(prayer, date)
                 SegmentedListItem(
                     selected = isNext,
                     onClick = { openYear(prayer.takeIf { it != Prayer.SUNRISE }) },

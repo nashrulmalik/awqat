@@ -26,6 +26,10 @@
     <string name="pin_wait">Maior espera após o início: %s</string>
     <string name="pin_suggested">Sugestão: %s</string>
     <string name="pin_save">Fixar este horário</string>
+    <string name="season_summer">Horário de verão</string>
+    <string name="season_standard">Horário padrão</string>
+    <string name="pin_title_seasons">Um horário por estação</string>
+    <string name="pin_save_both">Fixar os dois horários</string>
     <string name="pin_remove">Remover horário fixo</string>
     <string name="pin_note">Nos dias em que o horário fixo não serve, usa-se o início real.</string>
     <string name="pin_friday">As sextas não são fixadas, para o Jumu\'ah ficar no horário.</string>

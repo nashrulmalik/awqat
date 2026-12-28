@@ -26,6 +26,10 @@
     <string name="pin_wait">시작 후 최대 대기: %s</string>
     <string name="pin_suggested">추천: %s</string>
     <string name="pin_save">이 시간 고정</string>
+    <string name="season_summer">서머타임</string>
+    <string name="season_standard">표준시</string>
+    <string name="pin_title_seasons">기간마다 한 시간</string>
+    <string name="pin_save_both">두 시간 모두 고정</string>
     <string name="pin_remove">고정 해제</string>
     <string name="pin_note">고정 시각이 맞지 않는 날에는 실제 시작 시각을 사용합니다.</string>
     <string name="pin_friday">금요일은 고정하지 않으므로 주무아는 제시간에 진행됩니다.</string>

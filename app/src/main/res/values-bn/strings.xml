@@ -26,6 +26,10 @@
     <string name="pin_wait">সময় শুরুর পর সর্বোচ্চ অপেক্ষা: %s</string>
     <string name="pin_suggested">প্রস্তাবিত: %s</string>
     <string name="pin_save">এই সময় পিন করুন</string>
+    <string name="season_summer">ডেলাইট সেভিং</string>
+    <string name="season_standard">প্রমাণ সময়</string>
+    <string name="pin_title_seasons">প্রতি পর্বে এক সময়</string>
+    <string name="pin_save_both">দুটি সময়ই পিন করুন</string>
     <string name="pin_remove">পিন সরান</string>
     <string name="pin_note">যেদিন পিন করা সময় মেলে না, সেদিন প্রকৃত শুরুর সময় ব্যবহার হয়।</string>
     <string name="pin_friday">শুক্রবার পিন করা হয় না, যাতে জুমা সময়মতো থাকে।</string>

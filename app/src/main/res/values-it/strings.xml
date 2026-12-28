@@ -26,6 +26,10 @@
     <string name="pin_wait">Attesa massima dopo l\'inizio: %s</string>
     <string name="pin_suggested">Consigliato: %s</string>
     <string name="pin_save">Fissa questo orario</string>
+    <string name="season_summer">Ora legale</string>
+    <string name="season_standard">Ora solare</string>
+    <string name="pin_title_seasons">Un orario per stagione</string>
+    <string name="pin_save_both">Fissa entrambi gli orari</string>
     <string name="pin_remove">Rimuovi orario fisso</string>
     <string name="pin_note">Nei giorni in cui l\'orario fisso non va bene, si usa l\'inizio reale.</string>
     <string name="pin_friday">Il venerdì non viene fissato, così il Jumu\'ah resta in orario.</string>

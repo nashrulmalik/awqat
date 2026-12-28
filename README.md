@@ -26,6 +26,7 @@ No ads, accounts or servers.
   In South-East Asia it adds imsak during Ramadan.
 - **Year**: a chart of how prayer times shift through the year. Pin one clock time, such as Dhuhr at 12:00, and see
   whether it falls within the prayer's window every day.
+  Where the clocks change, daylight saving time and standard time each get a pin of their own.
 - **Notifications** when a prayer begins, for the prayers you choose. In English and Indonesian it greets you
   by name, with wording that changes.
 - **Alarms** that follow a prayer, sunrise, imsak, the middle or the last third of the night, such as 30 minutes before

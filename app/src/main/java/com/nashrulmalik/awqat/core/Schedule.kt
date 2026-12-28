@@ -12,6 +12,7 @@ data class Upcoming(val prayer: Prayer, val at: Instant, val day: PrayerDay)
 class Schedule(
     private val params: CalcParams,
     private val pins: Map<Prayer, Int> = emptyMap(),
+    private val summerPins: Map<Prayer, Int> = emptyMap(),
 ) {
     fun day(date: LocalDate): PrayerDay = PrayerCalculator.compute(date, params)
 
@@ -30,13 +31,16 @@ class Schedule(
 
     fun isJumuah(p: Prayer, date: LocalDate) = p == Prayer.DHUHR && date.dayOfWeek == DayOfWeek.FRIDAY
 
+    /** The pinned clock time on [date]. During daylight saving time a prayer can have a pin of its own. */
+    fun pin(p: Prayer, date: LocalDate): Int? = summerPins[p]?.takeIf { params.isSummerTime(date) } ?: pins[p]
+
     /**
      * When the user prays: the pinned clock time if it lies inside that day's prayer window,
      * otherwise the prayer's own start. Jumu'ah follows the mosque, so it is never pinned.
      */
     fun effectiveStart(p: Prayer, day: PrayerDay): Instant {
         val start = day.instant(p)
-        val pin = pins[p] ?: return start
+        val pin = pin(p, day.date) ?: return start
         if (isJumuah(p, day.date)) return start
         val end = when (p) {
             Prayer.ISHA -> day(day.date.plusDays(1)).instant(Prayer.FAJR)

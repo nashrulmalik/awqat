@@ -26,6 +26,10 @@
     <string name="pin_wait">وقت شروع ہونے کے بعد سب سے طویل انتظار: %s</string>
     <string name="pin_suggested">تجویز: %s</string>
     <string name="pin_save">یہ وقت پن کریں</string>
+    <string name="season_summer">ڈے لائٹ سیونگ</string>
+    <string name="season_standard">معیاری وقت</string>
+    <string name="pin_title_seasons">ہر دورانیے کا ایک وقت</string>
+    <string name="pin_save_both">دونوں وقت پن کریں</string>
     <string name="pin_remove">پن ہٹائیں</string>
     <string name="pin_note">جن دنوں پن کیا ہوا وقت موزوں نہ ہو، اصل ابتدائی وقت استعمال ہوتا ہے۔</string>
     <string name="pin_friday">جمعہ کا دن پن نہیں ہوتا، تاکہ نمازِ جمعہ وقت پر رہے۔</string>

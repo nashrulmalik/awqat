@@ -26,6 +26,10 @@
     <string name="pin_wait">Espera máxima tras el inicio: %s</string>
     <string name="pin_suggested">Sugerencia: %s</string>
     <string name="pin_save">Fijar esta hora</string>
+    <string name="season_summer">Horario de verano</string>
+    <string name="season_standard">Horario estándar</string>
+    <string name="pin_title_seasons">Una hora por temporada</string>
+    <string name="pin_save_both">Fijar ambas horas</string>
     <string name="pin_remove">Quitar hora fija</string>
     <string name="pin_note">Los días en que la hora fija no sirve, se usa el inicio real.</string>
     <string name="pin_friday">Los viernes no se fijan, para que el Yumu\'a sea a su hora.</string>
