@@ -162,6 +162,7 @@ fun TodayScreen(
 
         SilenceStatus(now, zone, formats, update)
         if (settings.noticePrayers.isNotEmpty()) NoticePermissionCard()
+        if (settings.autoSilent && settings.silentPrayers.isNotEmpty()) FullSilenceCard(settings)
         if (settings.legend && (settings.notice || settings.autoSilent)) {
             ToggleLegend(settings.notice, settings.autoSilent) { update { it.copy(legend = false) } }
         }

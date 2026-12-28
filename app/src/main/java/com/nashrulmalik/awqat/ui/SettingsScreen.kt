@@ -353,6 +353,14 @@ private fun Stepper(value: String, canDecrease: Boolean, canIncrease: Boolean, o
 /** One card for each permission still missing; they disappear once granted. */
 @Composable
 private fun PermissionCards(settings: Settings) {
+    FullSilenceCard(settings)
+    ExactAlarmCard(R.string.perm_alarm)
+    if (!settings.notice) NotificationCard(R.string.perm_notif) // else asked for above
+}
+
+/** Without this permission the phone only vibrates, although the user chose silence. */
+@Composable
+fun FullSilenceCard(settings: Settings) {
     val context = LocalContext.current
     val checks = permissionChecks()
     val dnd = remember(checks) { SilenceController(context).canSilenceFully }
@@ -361,8 +369,6 @@ private fun PermissionCards(settings: Settings) {
             context.open(Intent(ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS))
         }
     }
-    ExactAlarmCard(R.string.perm_alarm)
-    if (!settings.notice) NotificationCard(R.string.perm_notif) // else asked for above
 }
 
 /** The same for the notification that a prayer has begun, but one at a time to leave room on the first page. */

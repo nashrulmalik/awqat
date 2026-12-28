@@ -368,6 +368,7 @@ class AlarmTest {
         val seconds = Duration.between(schedule.effectiveStart(upcoming.prayer, upcoming.day), now).seconds
         val since = Math.floorDiv(seconds, 60L).toInt()
         set(PrayerAlarm(7, AlarmTime.valueOf(upcoming.prayer.name), since))
+        store.update { it.copy(notice = false) } // a prayer may have begun minutes ago
         EventReceiver().onReceive(context, Intent(EventReceiver.ACTION_ALARM))
         val started = shadowOf(context).nextStartedService
         assertEquals(AlarmService::class.java.name, started.component!!.className)

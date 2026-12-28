@@ -46,6 +46,7 @@ import com.nashrulmalik.awqat.data.Place
 import com.nashrulmalik.awqat.data.Places
 import com.nashrulmalik.awqat.data.Settings
 import com.nashrulmalik.awqat.data.SettingsStore
+import com.nashrulmalik.awqat.data.SilentMode
 import com.nashrulmalik.awqat.data.nameIn
 import com.nashrulmalik.awqat.ui.AwqatRoot
 import com.nashrulmalik.awqat.ui.AwqatTheme
@@ -57,6 +58,7 @@ import com.nashrulmalik.awqat.ui.languagesByName
 import com.nashrulmalik.awqat.ui.TodayScreen
 import com.nashrulmalik.awqat.widget.PrayerWidget
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -574,6 +576,35 @@ class ScreenshotTest {
         assertEquals(0, left(sunrise.minusSeconds(1)))
         assertEquals(sunrise, PrayerWidget.nextChange(s, sunrise.minusSeconds(20)))
         assertEquals(1000, left(sunrise))
+    }
+
+    @Test @Config(qualifiers = "in-w392dp-h1000dp-xhdpi")
+    fun todayAsksForThePermissionThatFullSilenceNeeds() {
+        val manager = shadowOf(context.getSystemService(android.app.NotificationManager::class.java))
+        val card = "Izinkan akses Jangan Ganggu"
+        manager.setNotificationPolicyAccessGranted(false)
+        settings()
+        compose.setContent { AwqatTheme { AwqatRoot(Tab.TODAY, null) } }
+        fun shown(change: (Settings) -> Settings): Boolean {
+            settings(change)
+            compose.waitForIdle()
+            return compose.onAllNodes(hasText(card, substring = true)).fetchSemanticsNodes().isNotEmpty()
+        }
+        assertFalse(shown { it.copy(silentMode = SilentMode.VIBRATE) })
+        assertFalse(shown { it.copy(silentMode = SilentMode.SILENT, autoSilent = false) })
+        assertFalse(shown { it.copy(silentMode = SilentMode.SILENT, silentPrayers = emptySet()) })
+        assertTrue(shown { it.copy(silentMode = SilentMode.SILENT) })
+        save("today_perm_dnd", draw(compose.activity.window.decorView))
+        // Below the card for exact alarms, which the test may not set either.
+        compose.onAllNodes(hasText("Izinkan")).run { get(fetchSemanticsNodes().size - 1) }.performClick()
+        val opened = shadowOf(context).nextStartedActivity ?: shadowOf(compose.activity).nextStartedActivity
+        assertEquals(android.provider.Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS, opened.action)
+
+        // Granted there; the card is gone on return.
+        manager.setNotificationPolicyAccessGranted(true)
+        compose.activityRule.scenario.moveToState(androidx.lifecycle.Lifecycle.State.STARTED)
+        compose.activityRule.scenario.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED)
+        assertFalse(shown { it.copy(silentMode = SilentMode.SILENT) })
     }
 
     @Test @Config(qualifiers = "in-w392dp-h800dp-xhdpi")
