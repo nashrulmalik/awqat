@@ -35,13 +35,13 @@ keyPassword=...
 
 ## 3. Buat aplikasi di Play Console
 
-- Nama: isi `listing/id/title.txt`. Bahasa default: Indonesia. Jenis: Aplikasi, Gratis.
+- Nama: isi `listing/en-US/title.txt`. Bahasa default: English (United States), karena halaman ini yang tampil bagi pengguna yang bahasanya tidak punya terjemahan toko. Jenis: Aplikasi, Gratis.
 - Pakai **Play App Signing** (kunci dibuat Google).
 - Nama paket `com.nashrulmalik.awqat` tidak bisa diganti setelah unggahan pertama.
 
 ## 4. Halaman toko
 
-- Teks: `listing/id`, `listing/en-US`, `listing/ms` (judul, deskripsi singkat, deskripsi lengkap).
+- Teks: `listing/en-US` sebagai halaman utama, lalu `listing/id` dan `listing/ms` sebagai terjemahan (judul, deskripsi singkat, deskripsi lengkap).
 - Ikon: `graphics/icon-512.png`. Gambar fitur: `graphics/feature-1024x500.png`.
 - Screenshot ponsel: `graphics/screenshots/<bahasa>`, 6 gambar per bahasa.
 - Kategori: Gaya Hidup. **[cek]**
