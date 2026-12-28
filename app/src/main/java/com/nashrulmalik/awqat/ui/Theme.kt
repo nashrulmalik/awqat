@@ -66,27 +66,48 @@ private val googleSans = FontFamily(
 /** Languages whose script is not in the font files, and Urdu, which the system writes in Nastaliq. */
 private val systemFontOnly = setOf("bn", "hi", "ja", "ko", "ur", "zh")
 
-/** The clock (the display styles) and the large titles are in Google Sans, all other text in the font of the phone. */
+/** Google Sans, with a bolder clock (the display styles). */
 internal fun typographyFor(language: String): Typography {
     val base = Typography()
     val family = if (language in systemFontOnly) FontFamily.SansSerif else googleSans
-    fun TextStyle.title() = copy(fontFamily = family)
+    fun TextStyle.google() = copy(fontFamily = family)
     fun TextStyle.clock() = copy(fontFamily = family, fontWeight = FontWeight.SemiBold)
     return base.copy(
         displayLarge = base.displayLarge.clock(),
         displayMedium = base.displayMedium.clock(),
         displaySmall = base.displaySmall.clock(),
-        headlineLarge = base.headlineLarge.title(),
-        headlineMedium = base.headlineMedium.title(),
-        headlineSmall = base.headlineSmall.title(),
+        headlineLarge = base.headlineLarge.google(),
+        headlineMedium = base.headlineMedium.google(),
+        headlineSmall = base.headlineSmall.google(),
         displayLargeEmphasized = base.displayLargeEmphasized.clock(),
         displayMediumEmphasized = base.displayMediumEmphasized.clock(),
         displaySmallEmphasized = base.displaySmallEmphasized.clock(),
-        headlineLargeEmphasized = base.headlineLargeEmphasized.title(),
-        headlineMediumEmphasized = base.headlineMediumEmphasized.title(),
-        headlineSmallEmphasized = base.headlineSmallEmphasized.title(),
+        headlineLargeEmphasized = base.headlineLargeEmphasized.google(),
+        headlineMediumEmphasized = base.headlineMediumEmphasized.google(),
+        headlineSmallEmphasized = base.headlineSmallEmphasized.google(),
+        titleLarge = base.titleLarge.google(),
+        titleMedium = base.titleMedium.google(),
+        titleSmall = base.titleSmall.google(),
+        bodyLarge = base.bodyLarge.google(),
+        bodyMedium = base.bodyMedium.google(),
+        bodySmall = base.bodySmall.google(),
+        labelLarge = base.labelLarge.google(),
+        labelMedium = base.labelMedium.google(),
+        labelSmall = base.labelSmall.google(),
+        titleLargeEmphasized = base.titleLargeEmphasized.google(),
+        titleMediumEmphasized = base.titleMediumEmphasized.google(),
+        titleSmallEmphasized = base.titleSmallEmphasized.google(),
+        bodyLargeEmphasized = base.bodyLargeEmphasized.google(),
+        bodyMediumEmphasized = base.bodyMediumEmphasized.google(),
+        bodySmallEmphasized = base.bodySmallEmphasized.google(),
+        labelLargeEmphasized = base.labelLargeEmphasized.google(),
+        labelMediumEmphasized = base.labelMediumEmphasized.google(),
+        labelSmallEmphasized = base.labelSmallEmphasized.google(),
     )
 }
+
+/** Digits of one width, so that times below each other line up. */
+internal val TextStyle.evenDigits get() = copy(fontFeatureSettings = "tnum")
 
 /** Segmented rows that stand out from the plain page background. */
 @Composable

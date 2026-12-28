@@ -22,8 +22,8 @@ class FontTest {
         Font.createFont(Font.TRUETYPE_FONT, File("src/main/res/font/google_sans_$it.ttf"))
     }
 
-    /** Otherwise a single letter of a title would be in another font. */
-    @Test fun everyTitleIsInTheFont() {
+    /** Otherwise a single letter of a word would be in another font. */
+    @Test fun everyTextIsInTheFont() {
         for (language in listOf("ar", "de", "en", "es", "fa", "fr", "id", "it", "ms", "pt", "ru", "sw", "tr", "yo")) {
             val locale = Locale.forLanguageTag(language)
             assertNotEquals(language, typographyFor("ja").displayMedium, typographyFor(language).displayMedium)
@@ -31,7 +31,6 @@ class FontTest {
                 createConfigurationContext(android.content.res.Configuration(resources.configuration).apply { setLocale(locale) })
             }
             val texts = Places.all.map { it.nameIn(locale) } + R.string::class.java.fields.map { context.getString(it.getInt(null)) }
-                .filter { it.length < 40 }
             for (font in fonts) {
                 val missing = texts.flatMap { it.toList() }.filter { !it.isWhitespace() && !it.isSurrogate() && !font.canDisplay(it) }
                 assertEquals(language, emptySet<Char>(), missing.toSet())

@@ -178,7 +178,7 @@ fun TodayScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
                                 formats.time(day.imsak().atZone(zone).toLocalTime()),
-                                style = MaterialTheme.typography.titleLargeEmphasized,
+                                style = MaterialTheme.typography.titleLargeEmphasized.evenDigits,
                             )
                             // As wide as the icons of the other rows, to keep the times in one column.
                             val icons = listOf(settings.notice, settings.autoSilent).count { it }
@@ -206,7 +206,7 @@ fun TodayScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
                                 formats.time(day.instant(prayer).atZone(zone).toLocalTime()),
-                                style = MaterialTheme.typography.titleLargeEmphasized,
+                                style = MaterialTheme.typography.titleLargeEmphasized.evenDigits,
                             )
                             Spacer(Modifier.width(4.dp))
                             if (settings.notice) {
