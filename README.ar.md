@@ -89,6 +89,7 @@
 ## تراخيص الجهات الأخرى
 
 الأيقونات من [Material Symbols](https://github.com/google/material-design-icons) (Apache 2.0).
+العناوين الكبيرة بخط [Google Sans](https://github.com/googlefonts/googlesans) (SIL Open Font License 1.1).
 
 ## النشر على Google Play
 

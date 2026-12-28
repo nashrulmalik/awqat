@@ -76,6 +76,7 @@ Texts are in `app/src/main/res/values-*`. To add a language, also add it to `res
 ## Third-party licences
 
 Icons from [Material Symbols](https://github.com/google/material-design-icons) (Apache 2.0).
+Large titles in [Google Sans](https://github.com/googlefonts/googlesans) (SIL Open Font License 1.1).
 
 ## Google Play
 

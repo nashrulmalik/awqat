@@ -9,13 +9,21 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MotionScheme
+import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import com.nashrulmalik.awqat.R
 
 // Used below Android 12, where there are no wallpaper colours.
 private val light = lightColorScheme(
@@ -49,6 +57,35 @@ private val dark = darkColorScheme(
     outline = Color(0xFF89938F), outlineVariant = Color(0xFF3F4945),
 )
 
+private val googleSans = FontFamily(
+    Font(R.font.google_sans_regular, FontWeight.Normal),
+    Font(R.font.google_sans_medium, FontWeight.Medium),
+)
+
+/** Languages whose script is not in the font files, and Urdu, which the system writes in Nastaliq. */
+private val systemFontOnly = setOf("bn", "hi", "ja", "ko", "ur", "zh")
+
+/** The clock and the large titles are in Google Sans, all other text in the font of the phone. */
+internal fun typographyFor(language: String): Typography {
+    val base = Typography()
+    if (language in systemFontOnly) return base
+    fun TextStyle.google() = copy(fontFamily = googleSans)
+    return base.copy(
+        displayLarge = base.displayLarge.google(),
+        displayMedium = base.displayMedium.google(),
+        displaySmall = base.displaySmall.google(),
+        headlineLarge = base.headlineLarge.google(),
+        headlineMedium = base.headlineMedium.google(),
+        headlineSmall = base.headlineSmall.google(),
+        displayLargeEmphasized = base.displayLargeEmphasized.google(),
+        displayMediumEmphasized = base.displayMediumEmphasized.google(),
+        displaySmallEmphasized = base.displaySmallEmphasized.google(),
+        headlineLargeEmphasized = base.headlineLargeEmphasized.google(),
+        headlineMediumEmphasized = base.headlineMediumEmphasized.google(),
+        headlineSmallEmphasized = base.headlineSmallEmphasized.google(),
+    )
+}
+
 /** Segmented rows that stand out from the plain page background. */
 @Composable
 fun rowColors() = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
@@ -63,5 +100,7 @@ fun AwqatTheme(content: @Composable () -> Unit) {
         isDark -> dark
         else -> light
     }
-    MaterialExpressiveTheme(colorScheme = colors, motionScheme = MotionScheme.expressive(), content = content)
+    val language = LocalConfiguration.current.locales[0].language
+    val typography = remember(language) { typographyFor(language) }
+    MaterialExpressiveTheme(colors, MotionScheme.expressive(), typography = typography, content = content)
 }

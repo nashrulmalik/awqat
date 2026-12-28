@@ -73,6 +73,7 @@ Teks ada di `app/src/main/res/values-*`. Untuk menambah bahasa, tambahkan juga k
 ## Lisensi pihak ketiga
 
 Ikon dari [Material Symbols](https://github.com/google/material-design-icons) (Apache 2.0).
+Judul besar memakai [Google Sans](https://github.com/googlefonts/googlesans) (SIL Open Font License 1.1).
 
 ## Google Play
 
