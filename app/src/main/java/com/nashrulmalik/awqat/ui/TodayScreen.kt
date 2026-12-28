@@ -43,6 +43,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.nashrulmalik.awqat.R
 import com.nashrulmalik.awqat.core.Prayer
@@ -113,7 +114,10 @@ fun TodayScreen(
             Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 18.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text(stringResource(nextName), style = MaterialTheme.typography.headlineMediumEmphasized)
+                        Text(
+                            stringResource(nextName), fontWeight = FontWeight.Medium,
+                            style = MaterialTheme.typography.headlineMediumEmphasized,
+                        )
                         Text(
                             formats.time(next.at.atZone(zone).toLocalTime()),
                             style = MaterialTheme.typography.displayMediumEmphasized,

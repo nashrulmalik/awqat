@@ -60,29 +60,31 @@ private val dark = darkColorScheme(
 private val googleSans = FontFamily(
     Font(R.font.google_sans_regular, FontWeight.Normal),
     Font(R.font.google_sans_medium, FontWeight.Medium),
+    Font(R.font.google_sans_semibold, FontWeight.SemiBold),
 )
 
 /** Languages whose script is not in the font files, and Urdu, which the system writes in Nastaliq. */
 private val systemFontOnly = setOf("bn", "hi", "ja", "ko", "ur", "zh")
 
-/** The clock and the large titles are in Google Sans, all other text in the font of the phone. */
+/** The clock (the display styles) and the large titles are in Google Sans, all other text in the font of the phone. */
 internal fun typographyFor(language: String): Typography {
     val base = Typography()
-    if (language in systemFontOnly) return base
-    fun TextStyle.google() = copy(fontFamily = googleSans)
+    val family = if (language in systemFontOnly) FontFamily.SansSerif else googleSans
+    fun TextStyle.title() = copy(fontFamily = family)
+    fun TextStyle.clock() = copy(fontFamily = family, fontWeight = FontWeight.SemiBold)
     return base.copy(
-        displayLarge = base.displayLarge.google(),
-        displayMedium = base.displayMedium.google(),
-        displaySmall = base.displaySmall.google(),
-        headlineLarge = base.headlineLarge.google(),
-        headlineMedium = base.headlineMedium.google(),
-        headlineSmall = base.headlineSmall.google(),
-        displayLargeEmphasized = base.displayLargeEmphasized.google(),
-        displayMediumEmphasized = base.displayMediumEmphasized.google(),
-        displaySmallEmphasized = base.displaySmallEmphasized.google(),
-        headlineLargeEmphasized = base.headlineLargeEmphasized.google(),
-        headlineMediumEmphasized = base.headlineMediumEmphasized.google(),
-        headlineSmallEmphasized = base.headlineSmallEmphasized.google(),
+        displayLarge = base.displayLarge.clock(),
+        displayMedium = base.displayMedium.clock(),
+        displaySmall = base.displaySmall.clock(),
+        headlineLarge = base.headlineLarge.title(),
+        headlineMedium = base.headlineMedium.title(),
+        headlineSmall = base.headlineSmall.title(),
+        displayLargeEmphasized = base.displayLargeEmphasized.clock(),
+        displayMediumEmphasized = base.displayMediumEmphasized.clock(),
+        displaySmallEmphasized = base.displaySmallEmphasized.clock(),
+        headlineLargeEmphasized = base.headlineLargeEmphasized.title(),
+        headlineMediumEmphasized = base.headlineMediumEmphasized.title(),
+        headlineSmallEmphasized = base.headlineSmallEmphasized.title(),
     )
 }
 

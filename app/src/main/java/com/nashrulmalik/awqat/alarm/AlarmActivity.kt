@@ -39,6 +39,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -103,7 +104,7 @@ fun RingingScreen(alarm: PrayerAlarm, now: Instant, snooze: () -> Unit, stop: ()
             Spacer(Modifier.height(8.dp))
             Text(
                 AlarmController.title(context, formats, alarm),
-                style = MaterialTheme.typography.headlineSmallEmphasized, textAlign = TextAlign.Center,
+                fontWeight = FontWeight.Medium, style = MaterialTheme.typography.headlineSmallEmphasized, textAlign = TextAlign.Center,
             )
             if (alarm.label.isNotEmpty()) {
                 Text(

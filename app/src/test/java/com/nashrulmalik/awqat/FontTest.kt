@@ -18,7 +18,7 @@ import java.util.Locale
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
 class FontTest {
-    private val fonts = listOf("regular", "medium").map {
+    private val fonts = listOf("regular", "medium", "semibold").map {
         Font.createFont(Font.TRUETYPE_FONT, File("src/main/res/font/google_sans_$it.ttf"))
     }
 

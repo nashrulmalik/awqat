@@ -62,6 +62,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
@@ -158,7 +159,7 @@ fun AlarmScreen(
                 ) {
                     Text(
                         at?.let { formats.time(it.atZone(zone).toLocalTime()) }.orEmpty(),
-                        style = MaterialTheme.typography.headlineMediumEmphasized,
+                        fontWeight = FontWeight.Medium, style = MaterialTheme.typography.headlineMediumEmphasized,
                         color = if (alarm.enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline,
                     )
                 }
