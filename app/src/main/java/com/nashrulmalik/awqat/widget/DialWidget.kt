@@ -1,23 +1,17 @@
 package com.nashrulmalik.awqat.widget
 
-import android.appwidget.AppWidgetManager
-import android.appwidget.AppWidgetProvider
 import android.content.Context
 import android.graphics.Typeface
-import android.os.Bundle
 import android.util.SizeF
 import android.util.TypedValue
 import android.widget.RemoteViews
 import com.nashrulmalik.awqat.R
-import com.nashrulmalik.awqat.refresh
+import com.nashrulmalik.awqat.data.WidgetOptions
 import java.time.Instant
 
 /** The 4x2 widget: a large ring that runs out until the next time, beside a short list of the five times. */
-class DialWidget : AppWidgetProvider() {
-    override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) = refresh(context)
-
-    override fun onAppWidgetOptionsChanged(context: Context, manager: AppWidgetManager, id: Int, options: Bundle) =
-        update(context, Instant.now())
+class DialWidget : AwqatWidget() {
+    override fun update(context: Context, now: Instant) = Companion.update(context, now)
 
     companion object {
         /** What styles.xml says, in dp. */
@@ -36,13 +30,16 @@ class DialWidget : AppWidgetProvider() {
         fun update(context: Context, now: Instant) {
             if (!isPlaced(context)) return
             val light = wallpaperIsLight(context)
-            updateWidgets(context, DialWidget::class.java, listOf(SMALLEST)) { build(context, now, it, light) }
+            updateWidgets(context, DialWidget::class.java, listOf(SMALLEST)) { size, options -> build(context, now, size, light, options) }
         }
 
         /** [size] is in dp. */
-        fun build(context: Context, now: Instant, size: SizeF, lightWallpaper: Boolean = wallpaperIsLight(context)): RemoteViews {
-            val content = WidgetContent(context, now)
-            val look = WidgetLook(content.settings.widgetStyle, lightWallpaper)
+        fun build(
+            context: Context, now: Instant, size: SizeF, lightWallpaper: Boolean = wallpaperIsLight(context),
+            options: WidgetOptions = defaultOptions(context),
+        ): RemoteViews {
+            val content = WidgetContent(context, now, options)
+            val look = WidgetLook(options.style, lightWallpaper)
             val views = RemoteViews(context.packageName, look.layout(R.layout.dial, R.layout.dial_clear))
             val density = context.resources.displayMetrics.density
             look.setBackground(

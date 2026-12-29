@@ -10,6 +10,8 @@ import android.util.SizeF
 import android.util.TypedValue
 import android.widget.RemoteViews
 import androidx.core.os.BundleCompat
+import com.nashrulmalik.awqat.data.WidgetOptions
+import com.nashrulmalik.awqat.data.WidgetOptionsStore
 import com.nashrulmalik.awqat.data.isUnlocked
 
 /** From this size on, in dp, a widget is more than one row and its text grows with it. */
@@ -25,17 +27,22 @@ internal fun widgetIds(context: Context, widget: Class<out AppWidgetProvider>): 
     return AppWidgetManager.getInstance(context)?.getAppWidgetIds(ComponentName(context, widget)) ?: IntArray(0)
 }
 
-/** Draws each placed [widget] with [build] for its own sizes, or for [unknown] until the launcher tells them. */
+/** Draws each placed [widget] with [build] for its own options and sizes, or for [unknown] until the launcher tells them. */
 internal fun updateWidgets(
     context: Context,
     widget: Class<out AppWidgetProvider>,
     unknown: List<SizeF>,
-    build: (SizeF) -> RemoteViews,
+    build: (SizeF, WidgetOptions) -> RemoteViews,
 ) {
     val ids = widgetIds(context, widget)
     if (ids.isEmpty()) return
     val manager = AppWidgetManager.getInstance(context)
-    for (id in ids) manager.updateAppWidget(id, sized(manager.getAppWidgetOptions(id), unknown, build))
+    val edited = WidgetOptionsStore(context)
+    val usual = defaultOptions(context)
+    for (id in ids) {
+        val options = edited[id] ?: usual
+        manager.updateAppWidget(id, sized(manager.getAppWidgetOptions(id), unknown) { build(it, options) })
+    }
 }
 
 /** One layout for each size in which the launcher shows the widget, such as portrait and landscape. */

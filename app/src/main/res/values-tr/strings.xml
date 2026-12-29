@@ -145,4 +145,8 @@
     <string name="sun_desc">Güneşin bugünkü yolu ve beş namaz vakti</string>
     <string name="dial">Büyük geri sayım</string>
     <string name="dial_desc">Beş namaz vaktinin yanında büyük bir geri sayım halkası</string>
+    <string name="widget_edit">Widget\'ı düzenle</string>
+    <string name="widget_edit_desc">Değişiklikler yalnızca bu widget için geçerlidir.</string>
+    <string name="widget_place">Konum ve tarih</string>
+    <string name="widget_reset">Uygulama ayarlarını kullan</string>
 </resources>

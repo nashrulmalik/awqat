@@ -145,4 +145,8 @@
     <string name="sun_desc">আজ সূর্যের গতিপথ, সঙ্গে পাঁচ ওয়াক্ত নামাজের সময়</string>
     <string name="dial">বড় কাউন্টডাউন</string>
     <string name="dial_desc">পাঁচ ওয়াক্তের পাশে বড় গোল কাউন্টডাউন</string>
+    <string name="widget_edit">উইজেট সম্পাদনা করুন</string>
+    <string name="widget_edit_desc">পরিবর্তন শুধু এই উইজেটে প্রযোজ্য।</string>
+    <string name="widget_place">অবস্থান ও তারিখ</string>
+    <string name="widget_reset">অ্যাপের সেটিংস ব্যবহার করুন</string>
 </resources>

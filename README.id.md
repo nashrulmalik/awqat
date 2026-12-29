@@ -33,6 +33,7 @@ Tanpa iklan, akun, atau server.
 - **Widget hitung mundur**: kapsul berisi satu waktu sholat berikutnya, lokasi, dan tanggal, di samping lingkaran yang menyusut sampai waktunya tiba.
 - **Widget jalur matahari** (4×3): matahari bergerak di lengkungan dari Subuh sampai Isya, di atas lima waktu sholat.
 - **Widget hitung mundur besar** (4×2): lingkaran hitung mundur besar di samping daftar ringkas lima waktu.
+- **Edit tiap widget**: tahan widgetnya, lalu ketuk ikon pensil, untuk memilih latar, waktu tambahan, serta tampil tidaknya lokasi dan tanggal.
 - **Senyap otomatis** saat masuk waktu, atau pada jam yang disematkan, lalu suara dikembalikan.
 - **21 bahasa**, termasuk tata letak kanan ke kiri.
 

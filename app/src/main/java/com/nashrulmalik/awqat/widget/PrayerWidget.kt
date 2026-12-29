@@ -1,9 +1,6 @@
 package com.nashrulmalik.awqat.widget
 
-import android.appwidget.AppWidgetManager
-import android.appwidget.AppWidgetProvider
 import android.content.Context
-import android.os.Bundle
 import android.os.SystemClock
 import android.util.SizeF
 import android.util.TypedValue
@@ -11,7 +8,8 @@ import android.widget.RemoteViews
 import com.nashrulmalik.awqat.R
 import com.nashrulmalik.awqat.core.Prayer
 import com.nashrulmalik.awqat.data.Settings
-import com.nashrulmalik.awqat.refresh
+import com.nashrulmalik.awqat.data.WidgetOptions
+import com.nashrulmalik.awqat.data.WidgetOptionsStore
 import java.time.Duration
 import java.time.Instant
 
@@ -21,12 +19,8 @@ import java.time.Instant
  * Fajr if it does not show sunrise.
  * Where the launcher's row is higher, as on a tablet, the text is larger. Where the launcher's row is too low for the bar, the countdown moves next to the prayer's name.
  */
-class PrayerWidget : AppWidgetProvider() {
-    // Also schedules the alarm that moves the highlight.
-    override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) = refresh(context)
-
-    override fun onAppWidgetOptionsChanged(context: Context, manager: AppWidgetManager, id: Int, options: Bundle) =
-        update(context, Instant.now())
+class PrayerWidget : AwqatWidget() {
+    override fun update(context: Context, now: Instant) = Companion.update(context, now)
 
     companion object {
         /** Lowest height, in dp, at which the bar fits below a still readable box. */
@@ -35,19 +29,27 @@ class PrayerWidget : AppWidgetProvider() {
         /** The bar moves in this many steps, but at most once a minute. */
         private const val BAR_STEPS = 120
 
-        /** What styles.xml says: how much wider the next cell is, the box's padding and theirs, and both rows around it. */
+        /** What styles.xml says: how much wider the next cell is, the box's padding and theirs, and the rows around it. */
         private const val NEXT_EXTRA = 0.25f
         private const val PADDING = 4
         private const val CELL_PADDING = 3
-        private const val ROWS = 37
+        private const val HEADER = 19
+        private const val FOOTER = 18
 
         fun isPlaced(context: Context) = widgetIds(context, PrayerWidget::class.java).isNotEmpty()
 
-        /** When the widget next needs redrawing: the bar shrinks, the highlight moves, or the date changes. */
-        fun nextChange(settings: Settings, now: Instant): Instant {
+        /** When the first of the widgets needs redrawing; null if none is placed. */
+        fun nextChange(context: Context, settings: Settings, now: Instant): Instant? {
+            val edited = WidgetOptionsStore(context)
+            return widgetIds(context, PrayerWidget::class.java)
+                .map { edited[it]?.dhuha ?: settings.widgetDhuha }.distinct().minOfOrNull { nextChange(settings, now, it) }
+        }
+
+        /** When a widget next needs redrawing: the bar shrinks, the highlight moves, or the date changes. */
+        fun nextChange(settings: Settings, now: Instant, dhuha: Boolean = settings.widgetDhuha): Instant {
             val schedule = settings.schedule
             val midnight = schedule.today(now).plusDays(1).atStartOfDay(settings.place.zone).toInstant()
-            val (from, next) = schedule.countdown(now, settings.widgetDhuha)
+            val (from, next) = schedule.countdown(now, dhuha)
             val step = (Duration.between(from, next).seconds / BAR_STEPS).coerceAtLeast(60)
             val tick = from.plusSeconds((Duration.between(from, now).seconds / step + 1) * step)
             return minOf(tick, next, midnight)
@@ -56,16 +58,19 @@ class PrayerWidget : AppWidgetProvider() {
         fun update(context: Context, now: Instant) = updateWidgets(
             // Before the launcher tells any size: it picks the largest one that fits.
             context, PrayerWidget::class.java, listOf(SizeF(100f, 40f), SizeF(100f, BAR_HEIGHT.toFloat())),
-        ) { size -> build(context, now, bar = size.height >= BAR_HEIGHT, size) }
+        ) { size, options -> build(context, now, hasBar(size, options), size, options = options) }
+
+        /** Without the place and date there is room for the bar in a lower widget. */
+        fun hasBar(size: SizeF, options: WidgetOptions) = size.height >= if (options.place) BAR_HEIGHT else BAR_HEIGHT - HEADER
 
         /** In dp, the same for all prayers. */
         private class TextSizes(val name: Float, val time: Float)
 
         /** Limited by the width or by the height of the box. */
-        private fun textSizes(cells: List<WidgetCell>, size: SizeF, scale: Float): TextSizes {
+        private fun textSizes(cells: List<WidgetCell>, size: SizeF, scale: Float, rows: Int): TextSizes {
             val names = cells.map { it.name }
             val times = cells.map { it.time }
-            val height = size.height - ROWS * scale - 2 * PADDING
+            val height = size.height - rows * scale - 2 * PADDING
             val cell = ((size.width - 2 * PADDING) / (cells.size + NEXT_EXTRA) - 2 * CELL_PADDING) * 0.96f
             val time = minOf(fit(times, MEDIUM, cell), height * 0.45f)
             return TextSizes(minOf(fit(names, REGULAR, cell), time * 0.65f), time)
@@ -74,26 +79,28 @@ class PrayerWidget : AppWidgetProvider() {
         /** [size] is in dp; without it, or up to one row high, the text has its normal size. */
         fun build(
             context: Context, now: Instant, bar: Boolean, size: SizeF? = null, lightWallpaper: Boolean = wallpaperIsLight(context),
+            options: WidgetOptions = defaultOptions(context),
         ): RemoteViews {
             val scale = size?.takeIf { bar }?.let(::widgetScale)
-            val content = WidgetContent(context, now)
+            val content = WidgetContent(context, now, options)
             val text = content.text
-            val settings = content.settings
             val (from, until, _, day) = content.countdown
             val cells = content.cells
             // Only sunrise can be missing from the box.
             val target = cells.firstOrNull { it.at == until }
             val highlighted = content.highlighted
-            val large = if (size == null || scale == null) null else textSizes(cells, size, scale)
+            val large = if (size == null || scale == null) null else textSizes(cells, size, scale, if (options.place) HEADER + FOOTER else FOOTER)
             val row = RemoteViews(context.packageName, R.layout.widget)
-            val headerLayout = if (lightWallpaper) R.layout.widget_header_dark else R.layout.widget_header
-            val header = RemoteViews(context.packageName, headerLayout)
-            header.setTextViewText(R.id.place, content.place)
-            header.setTextViewText(R.id.date, content.date)
-            if (scale != null) header.enlarge(scale, R.id.header_row, 19, listOf(R.id.place, R.id.date), listOf(R.id.place_icon, R.id.date_icon))
             row.removeAllViews(R.id.header)
-            row.addView(R.id.header, header)
-            val look = WidgetLook(settings.widgetStyle, lightWallpaper)
+            if (options.place) {
+                val headerLayout = if (lightWallpaper) R.layout.widget_header_dark else R.layout.widget_header
+                val header = RemoteViews(context.packageName, headerLayout)
+                header.setTextViewText(R.id.place, content.place)
+                header.setTextViewText(R.id.date, content.date)
+                if (scale != null) header.enlarge(scale, R.id.header_row, HEADER, listOf(R.id.place, R.id.date), listOf(R.id.place_icon, R.id.date_icon))
+                row.addView(R.id.header, header)
+            }
+            val look = WidgetLook(options.style, lightWallpaper)
             look.setBackground(
                 row, R.drawable.widget_background, R.drawable.widget_background_semi,
                 R.drawable.widget_outline_light, R.drawable.widget_outline_dark,
@@ -114,7 +121,7 @@ class PrayerWidget : AppWidgetProvider() {
                 footer.setChronometerCountDown(R.id.countdown, true)
                 footer.setChronometer(R.id.countdown, end, null, true)
                 if (scale != null) {
-                    footer.enlarge(scale, R.id.footer_row, 18, listOf(R.id.target, R.id.countdown))
+                    footer.enlarge(scale, R.id.footer_row, FOOTER, listOf(R.id.target, R.id.countdown))
                     footer.setInt(R.id.target, "setMaxWidth", (size.width * 0.45f * context.resources.displayMetrics.density).toInt())
                 }
                 row.addView(R.id.footer, footer)

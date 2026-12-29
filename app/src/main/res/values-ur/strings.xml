@@ -145,4 +145,8 @@
     <string name="sun_desc">آج سورج کا سفر، پانچ نمازوں کے اوقات کے ساتھ</string>
     <string name="dial">بڑی الٹی گنتی</string>
     <string name="dial_desc">پانچ نمازوں کے اوقات کے ساتھ بڑی گول الٹی گنتی</string>
+    <string name="widget_edit">ویجیٹ میں ترمیم کریں</string>
+    <string name="widget_edit_desc">تبدیلیاں صرف اس ویجیٹ پر لاگو ہوں گی۔</string>
+    <string name="widget_place">مقام اور تاریخ</string>
+    <string name="widget_reset">ایپ کی ترتیبات استعمال کریں</string>
 </resources>

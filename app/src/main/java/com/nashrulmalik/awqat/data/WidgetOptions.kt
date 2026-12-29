@@ -1,0 +1,40 @@
+package com.nashrulmalik.awqat.data
+
+import android.content.Context
+import androidx.core.content.edit
+
+/** How one widget looks: like the settings say, until the user edits that widget. */
+data class WidgetOptions(
+    val style: WidgetStyle,
+    val sunrise: Boolean,
+    val dhuha: Boolean,
+    /** Whether it tells the place and date, if it has room for them at all. */
+    val place: Boolean = true,
+) {
+    constructor(settings: Settings) : this(settings.widgetStyle, settings.widgetSunrise, settings.widgetDhuha)
+}
+
+/** The options of the edited widgets, by the number that Android gave them on this phone. */
+class WidgetOptionsStore(context: Context) {
+    private val prefs = context.preferences("widgets")
+
+    /** Null for a widget that follows the settings. */
+    operator fun get(id: Int): WidgetOptions? {
+        val style = prefs.getString("style_$id", null) ?: return null
+        return WidgetOptions(
+            WidgetStyle.entries.firstOrNull { it.name == style } ?: return null,
+            prefs.getBoolean("sunrise_$id", false), prefs.getBoolean("dhuha_$id", false), prefs.getBoolean("place_$id", true),
+        )
+    }
+
+    operator fun set(id: Int, options: WidgetOptions?) = prefs.edit {
+        if (options == null) {
+            for (key in listOf("style", "sunrise", "dhuha", "place")) remove("${key}_$id")
+        } else {
+            putString("style_$id", options.style.name)
+            putBoolean("sunrise_$id", options.sunrise)
+            putBoolean("dhuha_$id", options.dhuha)
+            putBoolean("place_$id", options.place)
+        }
+    }
+}

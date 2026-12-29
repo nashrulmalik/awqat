@@ -145,4 +145,8 @@
     <string name="sun_desc">مسار الشمس اليوم مع أوقات الصلوات الخمس</string>
     <string name="dial">عد تنازلي كبير</string>
     <string name="dial_desc">حلقة كبيرة للعد التنازلي بجانب أوقات الصلوات الخمس</string>
+    <string name="widget_edit">تعديل الأداة</string>
+    <string name="widget_edit_desc">تسري التغييرات على هذه الأداة فقط.</string>
+    <string name="widget_place">الموقع والتاريخ</string>
+    <string name="widget_reset">اتباع إعدادات التطبيق</string>
 </resources>

@@ -79,6 +79,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.app.NotificationManagerCompat
@@ -101,10 +102,8 @@ import com.nashrulmalik.awqat.data.sortedFor
 import com.nashrulmalik.awqat.notice.Greeting
 import com.nashrulmalik.awqat.silence.SilenceController
 import com.nashrulmalik.awqat.silence.nameRes
-import com.nashrulmalik.awqat.widget.DialWidget
-import com.nashrulmalik.awqat.widget.PrayerWidget
-import com.nashrulmalik.awqat.widget.RingWidget
-import com.nashrulmalik.awqat.widget.SunWidget
+import com.nashrulmalik.awqat.widget.WidgetEditActivity
+import com.nashrulmalik.awqat.widget.WidgetKind
 import java.text.Normalizer
 import java.time.Instant
 import java.util.Locale
@@ -219,6 +218,8 @@ fun SettingsScreen(settings: Settings, now: Instant, update: ((Settings) -> Sett
         ) { Text(stringResource(R.string.hijri_date)) }
 
         Header(R.string.widget_times)
+        val checks = permissionChecks()
+        val placed = remember(checks) { WidgetKind.placed(context) }
         val widgets = remember { AppWidgetManager.getInstance(context) }
         val canAdd = widgets?.isRequestPinAppWidgetSupported == true
         SegmentedListItem(
@@ -237,17 +238,22 @@ fun SettingsScreen(settings: Settings, now: Instant, update: ((Settings) -> Sett
         ) { Text(stringResource(R.string.dhuha)) }
 
         Spacer(Modifier.height(16.dp))
-        val widgetRows = if (canAdd) 1 + ADDABLE.size else 1
+        val widgetRows = 1 + placed.size + if (canAdd) WidgetKind.entries.size else 0
         SegmentedListItem(
             shapes = ListItemDefaults.segmentedShapes(0, widgetRows), colors = rowColors(),
             supportingContent = {
                 WidgetStylePicker(settings.widgetStyle) { style -> update { it.copy(widgetStyle = style) } }
             },
         ) { Text(stringResource(R.string.widget_style)) }
+        for ((index, widget) in placed.withIndex()) {
+            Row1(stringResource(R.string.widget_edit), stringResource(widget.first.description), index + 1, widgetRows) {
+                context.startActivity(WidgetEditActivity.intent(context, widget.second))
+            }
+        }
         if (canAdd) {
-            for ((index, widget) in ADDABLE.withIndex()) {
-                Row1(stringResource(R.string.add_widget), stringResource(widget.first), index + 1, widgetRows) {
-                    widgets.requestPinAppWidget(ComponentName(context, widget.second), null, null)
+            for ((index, kind) in WidgetKind.entries.withIndex()) {
+                Row1(stringResource(R.string.add_widget), stringResource(kind.description), 1 + placed.size + index, widgetRows) {
+                    widgets.requestPinAppWidget(ComponentName(context, kind.provider), null, null)
                 }
             }
         }
@@ -374,16 +380,9 @@ private fun ModePicker(mode: SilentMode, onChange: (SilentMode) -> Unit) {
     }
 }
 
-private val ADDABLE = listOf(
-    R.string.widget_desc to PrayerWidget::class.java,
-    R.string.ring_desc to RingWidget::class.java,
-    R.string.sun_desc to SunWidget::class.java,
-    R.string.dial_desc to DialWidget::class.java,
-)
-
 /** Each style as a small widget on a wallpaper. */
 @Composable
-private fun WidgetStylePicker(chosen: WidgetStyle, onChange: (WidgetStyle) -> Unit) {
+internal fun WidgetStylePicker(chosen: WidgetStyle, onChange: (WidgetStyle) -> Unit) {
     Row(Modifier.padding(top = 8.dp).selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         for (style in WidgetStyle.entries) {
             val selected = style == chosen
@@ -423,14 +422,14 @@ private fun WidgetStylePicker(chosen: WidgetStyle, onChange: (WidgetStyle) -> Un
                 Text(
                     stringResource(style.nameRes()), Modifier.padding(top = 4.dp), textAlign = TextAlign.Center,
                     color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                    style = MaterialTheme.typography.labelMedium,
+                    style = MaterialTheme.typography.labelMedium.copy(hyphens = Hyphens.Auto),
                 )
             }
         }
     }
 }
 
-private val PREVIEW_WALLPAPER = Brush.linearGradient(listOf(Color(0xFF3F7FB8), Color(0xFF2A9D8F), Color(0xFF14506B)))
+internal val PREVIEW_WALLPAPER = Brush.linearGradient(listOf(Color(0xFF3F7FB8), Color(0xFF2A9D8F), Color(0xFF14506B)))
 
 private fun WidgetStyle.nameRes() = when (this) {
     WidgetStyle.SOLID -> R.string.style_solid

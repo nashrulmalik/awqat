@@ -1,7 +1,5 @@
 package com.nashrulmalik.awqat.widget
 
-import android.appwidget.AppWidgetManager
-import android.appwidget.AppWidgetProvider
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -10,25 +8,22 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffXfermode
-import android.os.Bundle
 import android.util.SizeF
 import android.util.TypedValue
+import android.view.View
 import android.widget.RemoteViews
 import androidx.core.graphics.createBitmap
 import com.nashrulmalik.awqat.R
+import com.nashrulmalik.awqat.data.WidgetOptions
 import com.nashrulmalik.awqat.core.Prayer
-import com.nashrulmalik.awqat.refresh
 import java.time.Instant
 import kotlin.math.PI
 import kotlin.math.hypot
 import kotlin.math.sin
 
 /** The 4x3 widget: the next time, the sun on its way from Fajr to Isha, and the five times below it. */
-class SunWidget : AppWidgetProvider() {
-    override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) = refresh(context)
-
-    override fun onAppWidgetOptionsChanged(context: Context, manager: AppWidgetManager, id: Int, options: Bundle) =
-        update(context, Instant.now())
+class SunWidget : AwqatWidget() {
+    override fun update(context: Context, now: Instant) = Companion.update(context, now)
 
     companion object {
         /** What styles.xml and sun.xml say, in dp, and the parts of the height. */
@@ -58,13 +53,16 @@ class SunWidget : AppWidgetProvider() {
         fun update(context: Context, now: Instant) {
             if (!isPlaced(context)) return
             val light = wallpaperIsLight(context)
-            updateWidgets(context, SunWidget::class.java, listOf(SMALLEST)) { build(context, now, it, light) }
+            updateWidgets(context, SunWidget::class.java, listOf(SMALLEST)) { size, options -> build(context, now, size, light, options) }
         }
 
         /** [size] is in dp. */
-        fun build(context: Context, now: Instant, size: SizeF, lightWallpaper: Boolean = wallpaperIsLight(context)): RemoteViews {
-            val content = WidgetContent(context, now)
-            val look = WidgetLook(content.settings.widgetStyle, lightWallpaper)
+        fun build(
+            context: Context, now: Instant, size: SizeF, lightWallpaper: Boolean = wallpaperIsLight(context),
+            options: WidgetOptions = defaultOptions(context),
+        ): RemoteViews {
+            val content = WidgetContent(context, now, options)
+            val look = WidgetLook(options.style, lightWallpaper)
             val views = RemoteViews(context.packageName, look.layout(R.layout.sun, R.layout.sun_clear))
             val density = context.resources.displayMetrics.density
             look.setBackground(
@@ -88,9 +86,13 @@ class SunWidget : AppWidgetProvider() {
             views.setTextViewText(R.id.name, content.name)
             views.setTextViewText(R.id.time, content.time)
             val wide = width(content.name, REGULAR) + width(content.time, MEDIUM)
-            val main = minOf((room - NAME_GAP) * 0.98f / wide, header * 0.46f, (header - PLACE_ROW) * 0.85f)
+            val main = minOf((room - NAME_GAP) * 0.98f / wide, header * if (options.place) 0.46f else 0.6f, (header - if (options.place) PLACE_ROW else 0) * 0.85f)
             for (id in listOf(R.id.name, R.id.time)) views.setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_DIP, main)
-            views.placeAndDate(content.place, content.date, room, header * 1.8f, density)
+            if (options.place) {
+                views.placeAndDate(content.place, content.date, room, header * 1.8f, density)
+            } else {
+                views.setViewVisibility(R.id.place_row, View.GONE)
+            }
 
             val chart = chart(content, now, width, height * CHART, minOf(density, MAX_WIDTH / width))
             views.setImageViewBitmap(R.id.sun_passed, chart.passed)

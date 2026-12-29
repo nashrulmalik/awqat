@@ -56,6 +56,15 @@
             android:launchMode="singleInstance"
             android:taskAffinity="" />
 
+        <!-- Launchers open it to edit a widget; it does nothing for the number of a widget that is not ours. -->
+        <activity
+            android:name=".widget.WidgetEditActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
         <!-- systemExempted covers apps with the exact alarm permission that keep an alarm ringing. -->
         <service
             android:name=".alarm.AlarmService"

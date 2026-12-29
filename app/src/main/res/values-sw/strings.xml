@@ -145,4 +145,8 @@
     <string name="sun_desc">Safari ya jua leo, pamoja na nyakati tano za sala</string>
     <string name="dial">Hesabu kubwa</string>
     <string name="dial_desc">Duara kubwa linalohesabu kando ya nyakati tano za sala</string>
+    <string name="widget_edit">Hariri wijeti</string>
+    <string name="widget_edit_desc">Mabadiliko yanahusu wijeti hii pekee.</string>
+    <string name="widget_place">Mahali na tarehe</string>
+    <string name="widget_reset">Tumia mipangilio ya programu</string>
 </resources>

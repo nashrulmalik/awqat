@@ -146,4 +146,8 @@
     <string name="sun_desc">The sun on its way today, with the five prayer times</string>
     <string name="dial">Large countdown</string>
     <string name="dial_desc">A large countdown ring beside the five prayer times</string>
+    <string name="widget_edit">Edit widget</string>
+    <string name="widget_edit_desc">Changes apply only to this widget.</string>
+    <string name="widget_place">Place and date</string>
+    <string name="widget_reset">Use the app\'s settings</string>
 </resources>

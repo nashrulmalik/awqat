@@ -145,4 +145,8 @@
     <string name="sun_desc">今日の太陽の動きと5回の礼拝時刻</string>
     <string name="dial">大きなカウントダウン</string>
     <string name="dial_desc">大きな円形カウントダウンと5回の礼拝時刻</string>
+    <string name="widget_edit">ウィジェットを編集</string>
+    <string name="widget_edit_desc">変更はこのウィジェットにのみ適用されます。</string>
+    <string name="widget_place">場所と日付</string>
+    <string name="widget_reset">アプリの設定に合わせる</string>
 </resources>

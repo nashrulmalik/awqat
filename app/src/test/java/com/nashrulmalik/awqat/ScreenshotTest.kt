@@ -1,6 +1,7 @@
 package com.nashrulmalik.awqat
 
 import android.Manifest
+import android.app.Activity
 import android.app.Application
 import android.app.WallpaperColors
 import android.appwidget.AppWidgetManager
@@ -22,6 +23,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
@@ -42,7 +44,9 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
+import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
+import androidx.test.core.app.ActivityScenario
 import com.nashrulmalik.awqat.alarm.RingingScreen
 import com.nashrulmalik.awqat.core.AlarmTime
 import com.nashrulmalik.awqat.core.Prayer
@@ -53,6 +57,8 @@ import com.nashrulmalik.awqat.data.Places
 import com.nashrulmalik.awqat.data.Settings
 import com.nashrulmalik.awqat.data.SettingsStore
 import com.nashrulmalik.awqat.data.SilentMode
+import com.nashrulmalik.awqat.data.WidgetOptions
+import com.nashrulmalik.awqat.data.WidgetOptionsStore
 import com.nashrulmalik.awqat.data.WidgetStyle
 import com.nashrulmalik.awqat.data.nameIn
 import com.nashrulmalik.awqat.ui.AwqatRoot
@@ -67,6 +73,8 @@ import com.nashrulmalik.awqat.widget.DialWidget
 import com.nashrulmalik.awqat.widget.PrayerWidget
 import com.nashrulmalik.awqat.widget.RingWidget
 import com.nashrulmalik.awqat.widget.SunWidget
+import com.nashrulmalik.awqat.widget.WidgetEditActivity
+import com.nashrulmalik.awqat.widget.WidgetKind
 import java.io.File
 import java.time.DayOfWeek
 import java.time.Duration
@@ -1055,6 +1063,114 @@ class ScreenshotTest {
         assertEquals(listOf("3", "3"), texts(R.id.left).map { it.filter(Char::isDigit) })
         refresh(context, dhuhr)
         assertEquals(listOf("Ashar", "Ashar"), texts(R.id.name))
+    }
+
+    /** Each kind in its editor, where a change reaches that widget only. */
+    private fun edit(name: String, all: Boolean = false) {
+        settings()
+        val shadow = shadowOf(AppWidgetManager.getInstance(context))
+        val store = WidgetOptionsStore(context)
+        val text = ContextCompat.getContextForLanguage(context)
+        for (kind in WidgetKind.entries) {
+            val (id, other) = List(2) { shadow.createWidget(kind.provider, R.layout.widget) }
+            ActivityScenario.launchActivityForResult<WidgetEditActivity>(WidgetEditActivity.intent(context, id)).use { scenario ->
+                fun save(state: String) {
+                    compose.waitForIdle()
+                    scenario.onActivity { save("${name}_${kind.name.lowercase()}_$state", draw(it.window.decorView)) }
+                }
+                fun tap(label: Int) = compose.onNodeWithText(text.getString(label)).performScrollTo().performClick()
+                save("usual")
+                if (all) return@use
+                compose.onNodeWithText(text.getString(R.string.widget_reset)).assertIsNotEnabled()
+                tap(R.string.style_semi)
+                tap(R.string.dhuha)
+                if (kind.canShowSunrise) tap(R.string.sunrise)
+                if (kind.canShowPlace) tap(R.string.widget_place) else compose.onNodeWithText(text.getString(R.string.widget_place)).assertDoesNotExist()
+                save("own")
+                assertEquals(WidgetOptions(WidgetStyle.SEMI, kind.canShowSunrise, true, !kind.canShowPlace), store[id])
+                assertNull(store[other])
+                val times = { widget: Int -> shadow.getViewFor(widget).texts().map { it.text.toString() } }
+                if (kind.canShowSunrise) assertTrue("Dhuha" in times(id) && "Dhuha" !in times(other))
+                if (kind.canShowPlace) {
+                    fun place(widget: Int) = shadow.getViewFor(widget).findViewById<View>(R.id.place)
+                    assertTrue(place(other).isShownIn() && place(id)?.isShownIn() != true)
+                }
+                tap(R.string.widget_reset)
+                compose.waitForIdle()
+                assertNull(store[id])
+                tap(R.string.style_clear)
+                compose.onNodeWithText(text.getString(R.string.close)).performClick()
+                assertEquals(Activity.RESULT_OK, scenario.result.resultCode)
+                assertEquals(id, scenario.result.resultData.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0))
+            }
+            if (all) continue
+            assertEquals(WidgetStyle.CLEAR, store[id]?.style)
+            kind.provider.getDeclaredConstructor().newInstance().onDeleted(context, intArrayOf(id))
+            assertNull(store[id])
+        }
+    }
+
+    private fun View.isShownIn(): Boolean = isVisible && ((parent as? View)?.isShownIn() ?: true)
+
+    @Test @Config(qualifiers = "in-w392dp-h850dp-xhdpi") fun widgetIsEdited() = edit("edit")
+    @Test @Config(qualifiers = "ar-ldrtl-w392dp-h850dp-night-xhdpi") fun widgetIsEditedInArabic() = edit("edit_ar", all = true)
+    @Test @Config(qualifiers = "de-w360dp-h740dp-xhdpi", sdk = [29]) fun widgetIsEditedInGerman() = edit("edit_de", all = true)
+
+    @Test
+    fun editingAWidgetThatIsNotOursDoesNothing() {
+        ActivityScenario.launchActivityForResult<WidgetEditActivity>(WidgetEditActivity.intent(context, 4711)).use {
+            assertEquals(Activity.RESULT_CANCELED, it.result.resultCode)
+        }
+    }
+
+    /** All kinds without place and date, also where that makes room for the bar. */
+    @Test
+    fun widgetsWithoutPlaceAndDate() {
+        settings()
+        val now = LocalDate.of(2027, 1, 7).atTime(10, 0).atZone(SettingsStore.get(context).flow.value.place.zone).toInstant()
+        val options = WidgetOptions(WidgetStyle.SOLID, sunrise = false, dhuha = false, place = false)
+        for ((name, kind, size) in listOf(
+            Triple("times", WidgetKind.TIMES, SizeF(340f, 90f)), Triple("times_low", WidgetKind.TIMES, SizeF(340f, 55f)),
+            Triple("times_tall", WidgetKind.TIMES, SizeF(340f, 200f)), Triple("ring", WidgetKind.RING, SizeF(340f, 90f)),
+            Triple("ring_low", WidgetKind.RING, SizeF(250f, 50f)), Triple("sun", WidgetKind.SUN, SizeF(340f, 290f)),
+        )) {
+            val view = kind.preview(context, now, size, options).apply(context, FrameLayout(context))
+            view.measure(View.MeasureSpec.makeMeasureSpec((size.width * 2).toInt(), View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec((size.height * 2).toInt(), View.MeasureSpec.EXACTLY))
+            view.layout(0, 0, view.measuredWidth, view.measuredHeight)
+            save("noplace_$name", draw(view))
+            val texts = view.texts().filter { it.isShownIn() && it.text.isNotEmpty() }
+            assertTrue(name, texts.none { it.id == R.id.place || it.id == R.id.date })
+            for (t in texts) assertTrue("$name ${t.text}", t.layout.height <= t.height && t.layout.getEllipsisCount(0) == 0)
+            if (kind == WidgetKind.TIMES) assertTrue(name, view.findViewById<ProgressBar>(R.id.remaining) != null)
+        }
+    }
+
+    /** A widget with Dhuha must be redrawn when that begins, though the settings leave it out. */
+    @Test
+    fun editedWidgetIsRedrawnInTime() {
+        settings()
+        val s = SettingsStore.get(context).flow.value
+        val day = s.schedule.day(LocalDate.of(2027, 1, 7))
+        val now = day.dhuha!!.minusSeconds(20)
+        val shadow = shadowOf(AppWidgetManager.getInstance(context))
+        assertNull(PrayerWidget.nextChange(context, s, now))
+        val id = shadow.createWidget(PrayerWidget::class.java, R.layout.widget)
+        WidgetOptionsStore(context)[id] = WidgetOptions(WidgetStyle.SOLID, sunrise = false, dhuha = true)
+        assertEquals(day.dhuha, PrayerWidget.nextChange(context, s, now))
+        WidgetOptionsStore(context)[id] = null
+        assertEquals(PrayerWidget.nextChange(s, now), PrayerWidget.nextChange(context, s, now))
+    }
+
+    @Test
+    fun placedWidgetsAreListedInTheSettings() {
+        settings()
+        val id = shadowOf(AppWidgetManager.getInstance(context)).createWidget(SunWidget::class.java, R.layout.sun)
+        compose.setContent { AwqatTheme { AwqatRoot(Tab.SETTINGS) } }
+        compose.onNodeWithText("Edit widget").performScrollTo().performClick()
+        save("settings_edit", draw(compose.activity.window.decorView))
+        val started = shadowOf(compose.activity).nextStartedActivity
+        assertEquals(WidgetEditActivity::class.java.name, started.component?.className)
+        assertEquals(id, started.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0))
     }
 
     /** One that an older version let the user make taller. */

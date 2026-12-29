@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Android 11 and lower. The silence and snooze states describe this phone now, so they must not move. -->
+<!-- Android 11 and lower. The silence and snooze states and the numbers of the widgets describe this phone now, so they must not move. -->
 <full-backup-content>
     <exclude
         domain="sharedpref"
@@ -13,4 +13,10 @@
     <exclude
         domain="device_sharedpref"
         path="alarms.xml" />
+    <exclude
+        domain="sharedpref"
+        path="widgets.xml" />
+    <exclude
+        domain="device_sharedpref"
+        path="widgets.xml" />
 </full-backup-content>

@@ -145,4 +145,8 @@
     <string name="sun_desc">Ìrìn oòrùn lónìí, pẹ̀lú àkókò ìrun márùn-ún</string>
     <string name="dial">Kíka àkókò ńlá</string>
     <string name="dial_desc">Òrùka ńlá tó ń ka àkókò lẹ́gbẹ̀ẹ́ àkókò ìrun márùn-ún</string>
+    <string name="widget_edit">Ṣàtúnṣe wíjẹ́ẹ̀tì</string>
+    <string name="widget_edit_desc">Àwọn àyípadà kan wíjẹ́ẹ̀tì yìí nìkan.</string>
+    <string name="widget_place">Ibi àti déètì</string>
+    <string name="widget_reset">Lo ètò áàpù</string>
 </resources>

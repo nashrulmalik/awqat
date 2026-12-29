@@ -21,6 +21,7 @@ import com.nashrulmalik.awqat.R
 import com.nashrulmalik.awqat.core.Countdown
 import com.nashrulmalik.awqat.core.Prayer
 import com.nashrulmalik.awqat.data.SettingsStore
+import com.nashrulmalik.awqat.data.WidgetOptions
 import com.nashrulmalik.awqat.data.nameIn
 import com.nashrulmalik.awqat.silence.nameRes
 import com.nashrulmalik.awqat.ui.Formats
@@ -30,15 +31,15 @@ import java.time.Instant
 internal class WidgetCell(val name: String, val time: String, val at: Instant)
 
 /** What the widgets tell, in the language of the app. */
-internal class WidgetContent(context: Context, now: Instant) {
+internal class WidgetContent(context: Context, now: Instant, options: WidgetOptions) {
     val text: Context = ContextCompat.getContextForLanguage(context)
     val rtl = text.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
     val formats = Formats(text)
-    val settings = SettingsStore.get(context).flow.value
+    private val settings = SettingsStore.get(context).flow.value
     private val schedule = settings.schedule
 
     /** After Isha its day is already tomorrow. */
-    val countdown = schedule.countdown(now, settings.widgetDhuha)
+    val countdown = schedule.countdown(now, options.dhuha)
     private val day = countdown.day
     val name = countdown.prayer?.let(::name) ?: text.getString(R.string.dhuha)
     val time = formats.time(countdown.until.atZone(day.zone).toLocalTime())
@@ -57,8 +58,8 @@ internal class WidgetContent(context: Context, now: Instant) {
     /** The five prayers, and sunrise and Dhuha if the user added them. */
     val cells = buildList {
         add(cell(Prayer.FAJR))
-        if (settings.widgetSunrise) add(cell(text.getString(R.string.sunrise_short), day.instant(Prayer.SUNRISE)))
-        if (settings.widgetDhuha) day.dhuha?.let { add(cell(text.getString(R.string.dhuha), it)) }
+        if (options.sunrise) add(cell(text.getString(R.string.sunrise_short), day.instant(Prayer.SUNRISE)))
+        if (options.dhuha) day.dhuha?.let { add(cell(text.getString(R.string.dhuha), it)) }
         for (prayer in Prayer.obligatory - Prayer.FAJR) add(cell(prayer))
     }
 
@@ -72,6 +73,9 @@ internal class WidgetContent(context: Context, now: Instant) {
 
     private fun cell(prayer: Prayer) = cell(name(prayer), day.instant(prayer))
 }
+
+/** For a widget that was not edited. */
+internal fun defaultOptions(context: Context) = WidgetOptions(SettingsStore.get(context).flow.value)
 
 /** The app's language can have another direction than the launcher's. */
 internal fun RemoteViews.setDirection(rtl: Boolean) =
