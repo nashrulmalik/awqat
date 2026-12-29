@@ -12,6 +12,7 @@ import com.nashrulmalik.awqat.data.WidgetOptions
 import com.nashrulmalik.awqat.data.WidgetOptionsStore
 import java.time.Duration
 import java.time.Instant
+import kotlin.math.ceil
 
 /**
  * The 4x1 widget: place and date, a box with the five times, and a bar that runs out until the next prayer.
@@ -37,13 +38,20 @@ class PrayerWidget : AwqatWidget() {
         private const val HEADER = 19
         private const val FOOTER = 18
 
-        /** In dp: the most that the widget fills, and from which width it may grow beyond that. */
-        private const val MAX_HEIGHT = 100f
+        /** In dp: up to this height the text has its normal size, and from this width on the widget grows with its rows. */
+        private const val NORMAL_HEIGHT = 100f
         private const val TABLET_WIDTH = 480f
 
-        /** The part of [size] that the widget fills. */
-        private fun filled(size: SizeF) =
-            SizeF(size.width, minOf(size.height, if (size.width < TABLET_WIDTH) MAX_HEIGHT else highest(size.width)))
+        /** The part of [size] that the widget fills: all of one row, and about one row's height of more. */
+        private fun filled(size: SizeF): SizeF {
+            val rows = ceil(size.height / ROW_HEIGHT)
+            val height = when {
+                size.width >= TABLET_WIDTH -> minOf(size.height, highest(size.width))
+                rows > 1 -> maxOf(size.height / rows, NORMAL_HEIGHT)
+                else -> size.height
+            }
+            return SizeF(size.width, height)
+        }
 
         fun isPlaced(context: Context) = widgetIds(context, PrayerWidget::class.java).isNotEmpty()
 
@@ -77,13 +85,13 @@ class PrayerWidget : AwqatWidget() {
         /** In dp, the same for all prayers. */
         private class TextSizes(val name: Float, val time: Float)
 
-        /** Limited by the width or by the height of the box. */
-        private fun textSizes(cells: List<WidgetCell>, size: SizeF, scale: Float, rows: Int): TextSizes {
+        /** Limited by the width or by the height of the box, of which the times take [part]. */
+        private fun textSizes(cells: List<WidgetCell>, size: SizeF, scale: Float, rows: Int, part: Float): TextSizes {
             val names = cells.map { it.name }
             val times = cells.map { it.time }
             val height = size.height - rows * scale - 2 * PADDING
             val cell = ((size.width - 2 * PADDING) / (cells.size + NEXT_EXTRA) - 2 * CELL_PADDING) * 0.96f
-            val time = minOf(fit(times, MEDIUM, cell), height * 0.45f)
+            val time = minOf(fit(times, MEDIUM, cell), height * part)
             return TextSizes(minOf(fit(names, REGULAR, cell), time * 0.65f), time)
         }
 
@@ -101,7 +109,12 @@ class PrayerWidget : AwqatWidget() {
             // Only sunrise can be missing from the box.
             val target = cells.firstOrNull { it.at == until }
             val highlighted = content.highlighted
-            val large = if (size == null || scale == null) null else textSizes(cells, size, scale, if (options.place) HEADER + FOOTER else FOOTER)
+            val rows = if (options.place) HEADER + FOOTER else FOOTER
+            val large = when {
+                size == null || !bar || size.height <= NORMAL_HEIGHT -> null
+                scale == null -> textSizes(cells, size, 1f, rows, 0.365f)
+                else -> textSizes(cells, size, scale, rows, 0.45f)
+            }
             val row = RemoteViews(context.packageName, R.layout.widget)
             val beside = if (space == null || size == null) 0f else (space.height - size.height) / 2
             val margin = (beside * context.resources.displayMetrics.density).toInt()

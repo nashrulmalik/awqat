@@ -15,7 +15,7 @@ import com.nashrulmalik.awqat.data.WidgetOptionsStore
 import com.nashrulmalik.awqat.data.isUnlocked
 
 /** From this size on, in dp, a widget is more than one row and its text grows with it. */
-private const val ROW_HEIGHT = 125f
+internal const val ROW_HEIGHT = 125f
 private const val ROW_WIDTH = 270f
 private const val MAX_SCALE = 2.2f
 

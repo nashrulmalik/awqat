@@ -1278,11 +1278,25 @@ class ScreenshotTest {
         fun texts(view: View) = view.texts().map { it.textSize }
         var row = 0 to emptyList<Float>()
         widget("widget_row", 360, 100) { row = box(it).height to texts(it) }
-        for (height in listOf(140, 200, 320)) widget("widget_tall_$height", 360, height) {
+        for (height in listOf(140, 200)) widget("widget_tall_$height", 360, height) {
             assertEquals(row, box(it).height to texts(it))
             val above = it.findViewById<View>(R.id.header).top
             assertTrue("$above", above > 0)
             assertEquals(above, it.height - it.findViewById<View>(R.id.footer).bottom)
+        }
+        // All of a high row is used, with larger text, and two such rows look nearly the same.
+        fun time(view: View) = box(view).getChildAt(0).findViewById<TextView>(R.id.time).textSize
+        var high = 0f
+        for (height in listOf(111, 125)) widget("widget_high_$height", 391, height) {
+            assertEquals(0, it.findViewById<View>(R.id.header).top)
+            assertEquals(it.height, it.findViewById<View>(R.id.footer).bottom)
+            assertTrue("${time(it)}", time(it) > 20.5f * context.resources.displayMetrics.density)
+            assertEquals(1, (0 until 5).map { i -> box(it).getChildAt(i).findViewById<TextView>(R.id.time).textSize }.distinct().size)
+            if (height == 111) high = time(it)
+        }
+        widget("widget_high_two", 391, 222) {
+            assertEquals(high, time(it), 0.1f)
+            assertTrue(it.findViewById<View>(R.id.header).top > 0)
         }
         val info = context.resources.getXml(R.xml.prayer_widget)
         while (info.name != "appwidget-provider") info.next()
