@@ -78,7 +78,7 @@
     <string name="qibla_right">استدر يمينًا</string>
     <string name="qibla_flat">أمسك الهاتف بشكل أفقي</string>
     <string name="qibla_calibrate">البوصلة غير دقيقة الآن. حرّك الهاتف على شكل الرقم 8 بعيدًا عن المعادن والمغناطيس.</string>
-    <string name="qibla_no_compass">لا توجد بوصلة في هذا الهاتف. استخدم الزاوية مقيسةً باتجاه عقارب الساعة من الشمال الحقيقي.</string>
+    <string name="qibla_no_compass">لا توجد بوصلة في هذا الجهاز. استخدم الزاوية مقيسةً باتجاه عقارب الساعة من الشمال الحقيقي.</string>
     <string name="qibla_near">أنت قريب جدًا من الكعبة. اتبع اللافتات أو أقرب مسجد.</string>
     <string name="privacy_policy">سياسة الخصوصية</string>
     <string name="countdown_to">حتى %s</string>

@@ -125,7 +125,7 @@ fun SettingsScreen(settings: Settings, now: Instant, update: ((Settings) -> Sett
     var dialog by rememberSaveable { mutableStateOf<Dialog?>(null) }
 
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).page().padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
     ) {
         Text(

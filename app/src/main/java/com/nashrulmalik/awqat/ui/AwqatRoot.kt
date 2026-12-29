@@ -6,10 +6,17 @@ import android.content.Context
 import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -17,6 +24,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ShortNavigationBar
 import androidx.compose.material3.ShortNavigationBarItem
 import androidx.compose.material3.Text
+import androidx.compose.material3.WideNavigationRail
+import androidx.compose.material3.WideNavigationRailItem
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -72,35 +81,42 @@ fun AwqatRoot(
     if (locating) LocationDialog({ locating = false }, update)
 
     BackHandler(enabled = tab != Tab.TODAY) { tab = Tab.TODAY }
-    Scaffold(
-        bottomBar = {
-            if (editing == null) ShortNavigationBar {
-                Tab.entries.forEach {
-                    ShortNavigationBarItem(
-                        selected = tab == it,
-                        onClick = { tab = it },
-                        icon = { Icon(painterResource(if (tab == it) it.selected else it.icon), null) },
-                        label = { NavLabel(stringResource(it.label)) },
-                    )
+    val rail = windowSize().isLarge && editing == null
+    Row {
+        if (rail) NavigationAtSide(tab) { tab = it }
+        // The rail has already stayed clear of the edge it lies at.
+        val edge = if (rail) WindowInsets.safeDrawing.only(WindowInsetsSides.Start) else WindowInsets()
+        Scaffold(
+            Modifier.weight(1f).consumeWindowInsets(edge),
+            bottomBar = {
+                if (editing == null && !rail) ShortNavigationBar {
+                    Tab.entries.forEach {
+                        ShortNavigationBarItem(
+                            selected = tab == it,
+                            onClick = { tab = it },
+                            icon = { Icon(painterResource(if (tab == it) it.selected else it.icon), null) },
+                            label = { NavLabel(stringResource(it.label)) },
+                        )
+                    }
                 }
-            }
-        },
-    ) { padding ->
-        Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
-            editing?.let {
-                AlarmEditor(settings, now, it, update) { editing = null }
-                return@Box
-            }
-            when (tab) {
-                Tab.TODAY -> TodayScreen(
-                    settings, now, update,
-                    openLocation = { locating = true },
-                    openYear = { yearPrayer = it; tab = Tab.YEAR },
-                )
-                Tab.YEAR -> YearScreen(settings, now, yearPrayer, { yearPrayer = it }, update)
-                Tab.ALARM -> AlarmScreen(settings, now, update) { editing = it }
-                Tab.QIBLA -> QiblaScreen(settings) { locating = true }
-                Tab.SETTINGS -> SettingsScreen(settings, now, update)
+            },
+        ) { padding ->
+            Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
+                editing?.let {
+                    AlarmEditor(settings, now, it, update) { editing = null }
+                    return@Box
+                }
+                when (tab) {
+                    Tab.TODAY -> TodayScreen(
+                        settings, now, update,
+                        openLocation = { locating = true },
+                        openYear = { yearPrayer = it; tab = Tab.YEAR },
+                    )
+                    Tab.YEAR -> YearScreen(settings, now, yearPrayer, { yearPrayer = it }, update)
+                    Tab.ALARM -> AlarmScreen(settings, now, update) { editing = it }
+                    Tab.QIBLA -> QiblaScreen(settings) { locating = true }
+                    Tab.SETTINGS -> SettingsScreen(settings, now, update)
+                }
             }
         }
     }
@@ -130,6 +146,21 @@ fun rememberNow(clock: () -> Instant) = LocalLifecycleOwner.current.let { owner 
                 delay(60_000 - value.toEpochMilli() % 60_000)
             }
         }
+    }
+}
+
+@Composable
+private fun NavigationAtSide(tab: Tab, open: (Tab) -> Unit) = WideNavigationRail(
+    arrangement = Arrangement.Center, contentPadding = PaddingValues(),
+) {
+    Tab.entries.forEach {
+        WideNavigationRailItem(
+            selected = tab == it,
+            onClick = { open(it) },
+            icon = { Icon(painterResource(if (tab == it) it.selected else it.icon), null) },
+            label = { NavLabel(stringResource(it.label)) },
+            railExpanded = false,
+        )
     }
 }
 

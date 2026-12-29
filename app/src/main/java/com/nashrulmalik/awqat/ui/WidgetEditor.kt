@@ -54,7 +54,7 @@ import java.time.Instant
 fun WidgetEditor(
     kind: WidgetKind, size: SizeF, options: WidgetOptions, own: Boolean, now: Instant, close: () -> Unit, update: (WidgetOptions?) -> Unit,
 ) = Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-    Column(Modifier.safeDrawingPadding().padding(horizontal = 16.dp, vertical = 12.dp)) {
+    Column(Modifier.safeDrawingPadding().page().padding(horizontal = 16.dp, vertical = 12.dp)) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
             Text(
                 stringResource(R.string.widget_edit), Modifier.padding(horizontal = 4.dp).semantics { heading() },

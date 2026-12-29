@@ -21,7 +21,7 @@ keytool -genkeypair -v -keystore awqat-upload.jks -alias upload -keyalg RSA -key
 Tanda tangani AAB yang belum ditandatangani:
 
 ```bash
-jarsigner -keystore awqat-upload.jks -signedjar awqat-2.36.aab awqat-2.36-unsigned.aab upload
+jarsigner -keystore awqat-upload.jks -signedjar awqat-2.37.aab awqat-2.37-unsigned.aab upload
 ```
 
 Kalau membangun sendiri, buat `keystore.properties` di folder utama proyek (sudah diabaikan git), lalu jalankan `./gradlew :app:bundleRelease`:
@@ -44,6 +44,7 @@ keyPassword=...
 - Teks: `listing/en-US` sebagai halaman utama, lalu `listing/id` dan `listing/ms` sebagai terjemahan (judul, deskripsi singkat, deskripsi lengkap).
 - Ikon: `graphics/icon-512.png`. Gambar fitur: `graphics/feature-1024x500.png`.
 - Screenshot ponsel: `graphics/screenshots/<bahasa>`, 6 gambar per bahasa.
+- Screenshot tablet: `graphics/screenshots/<bahasa>/tablet-*.png`, 3 gambar per bahasa, untuk kolom tablet 7 inci dan 10 inci.
 - Kategori: Gaya Hidup. **[cek]**
 - Email kontak: tampil untuk umum, jadi pertimbangkan alamat khusus.
 

@@ -79,7 +79,7 @@
     <string name="qibla_right">Turn right</string>
     <string name="qibla_flat">Hold the phone flat</string>
     <string name="qibla_calibrate">The compass is not accurate now. Move the phone in a figure eight, away from metal and magnets.</string>
-    <string name="qibla_no_compass">This phone has no compass. Use the angle, measured clockwise from true north.</string>
+    <string name="qibla_no_compass">This device has no compass. Use the angle, measured clockwise from true north.</string>
     <string name="qibla_near">You are very close to the Kaaba. Follow the signs or the nearest mosque.</string>
     <string name="privacy_policy">Privacy policy</string>
     <string name="countdown_to">Until %s</string>

@@ -52,6 +52,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.nashrulmalik.awqat.R
 import com.nashrulmalik.awqat.core.Prayer
@@ -79,8 +80,12 @@ fun YearScreen(
         value = withContext(Dispatchers.Default) { YearSeries(today.year, params) }
     }
 
+    val window = windowSize()
+    var selected by rememberSaveable { mutableIntStateOf(today.dayOfYear - 1) }
+    var inSummer by rememberSaveable(params) { mutableStateOf(params.isSummerTime(today)) }
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(vertical = 12.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).page(if (window.hasPanes) 1240.dp else 840.dp)
+            .padding(vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Column(Modifier.padding(horizontal = 20.dp)) {
@@ -109,18 +114,22 @@ fun YearScreen(
             mutableIntStateOf(focus?.let { if (seasons) savedSummer ?: data.suggest(it, true) else standard } ?: 0)
         }
         val pins = remember(data, standard, summer, seasons) { data.pins(standard, if (seasons) summer else standard) }
-        ChartCard(data, focus, pins.takeIf { focus != null }, today.dayOfYear - 1, formats)
-        if (focus != null) {
-            var inSummer by rememberSaveable(params) { mutableStateOf(params.isSummerTime(today)) }
-            val season = if (seasons) inSummer else null
-            PinCard(
-                data, focus, pins, season, { inSummer = it }, standard, summer,
-                isSaved = saved == standard && (!seasons || savedSummer == summer),
-                hasSaved = saved != null,
-                setDraft = { if (season == true) summer = it else standard = it }, formats, update,
-            )
-        }
-        MonthTable(data, formats)
+        val panes = window.hasPanes && focus != null
+        Panes(panes, {
+            ChartCard(data, focus, pins.takeIf { focus != null }, selected, { selected = it }, formats)
+            if (panes) MonthTable(data, formats)
+        }, {
+            if (focus != null) {
+                val season = if (seasons) inSummer else null
+                PinCard(
+                    data, focus, pins, season, { inSummer = it }, standard, summer,
+                    isSaved = saved == standard && (!seasons || savedSummer == summer),
+                    hasSaved = saved != null,
+                    setDraft = { if (season == true) summer = it else standard = it }, formats, update,
+                )
+            }
+            if (!panes) MonthTable(data, formats)
+        }, gap = 0.dp)
     }
 }
 
@@ -146,8 +155,7 @@ private fun PrayerPicker(focus: Prayer?, setFocus: (Prayer?) -> Unit) {
 }
 
 @Composable
-private fun ChartCard(data: YearSeries, focus: Prayer?, pins: IntArray?, today: Int, formats: Formats) {
-    var selected by rememberSaveable { mutableIntStateOf(today) }
+private fun ChartCard(data: YearSeries, focus: Prayer?, pins: IntArray?, selected: Int, select: (Int) -> Unit, formats: Formats) {
     val index = selected.coerceAtMost(data.size - 1)
     Surface(
         Modifier.padding(horizontal = 16.dp),
@@ -190,8 +198,8 @@ private fun ChartCard(data: YearSeries, focus: Prayer?, pins: IntArray?, today: 
                 )
             }
             YearChart(
-                data, focus, pins, index, { selected = it }, formats, description,
-                Modifier.fillMaxWidth().height(if (focus == null) 360.dp else 260.dp),
+                data, focus, pins, index, select, formats, description,
+                Modifier.fillMaxWidth().height(chartHeight(all = focus == null)),
             )
             Text(
                 stringResource(R.string.chart_hint),
@@ -220,6 +228,17 @@ private fun ChartCard(data: YearSeries, focus: Prayer?, pins: IntArray?, today: 
                 }
             }
         }
+    }
+}
+
+/** On a large screen a part of its height. */
+@Composable
+private fun chartHeight(all: Boolean): Dp {
+    val window = windowSize()
+    return when {
+        !window.isLarge -> if (all) 360.dp else 260.dp
+        all -> (window.height * 0.55f).coerceIn(220.dp, 560.dp)
+        else -> (window.height * 0.4f).coerceIn(200.dp, 440.dp)
     }
 }
 

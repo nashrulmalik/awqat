@@ -71,8 +71,10 @@ fun TodayScreen(
     val day = remember(schedule, date) { schedule.day(date) }
     val next = remember(settings, now) { schedule.countdown(now, settings.showDhuha) }
 
+    val panes = windowSize().hasPanes
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).page(if (panes) 1040.dp else 640.dp)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Column(Modifier.padding(horizontal = 4.dp)) {
@@ -110,126 +112,128 @@ fun TodayScreen(
             schedule.isJumuah(next.prayer, next.day.date) -> R.string.jumuah
             else -> next.prayer.nameRes()
         }
-        Surface(
-            color = MaterialTheme.colorScheme.primaryContainer,
-            shape = MaterialTheme.shapes.extraLargeIncreased,
-        ) {
-            Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 18.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text(
-                            stringResource(nextName), fontWeight = FontWeight.Medium,
-                            style = MaterialTheme.typography.headlineMediumEmphasized,
-                        )
-                        Text(
-                            formats.time(next.until.atZone(zone).toLocalTime()),
-                            style = MaterialTheme.typography.displayMediumEmphasized,
-                            maxLines = 1,
-                        )
-                    }
-                    Box(
-                        Modifier.size(56.dp)
-                            .background(MaterialTheme.colorScheme.primary, MaterialShapes.Cookie9Sided.toShape()),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(
-                            painterResource(R.drawable.ic_mosque), null, Modifier.size(28.dp),
-                            MaterialTheme.colorScheme.onPrimary,
-                        )
-                    }
-                }
-                Spacer(Modifier.height(10.dp))
-                LinearWavyProgressIndicator(
-                    progress = { passed.toFloat() / total },
-                    modifier = Modifier.fillMaxWidth(),
-                    trackColor = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.16f),
-                )
-                Spacer(Modifier.height(8.dp))
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        // Sunrise is not a prayer that starts but the end of Fajr.
-                        if (next.prayer == Prayer.SUNRISE) {
-                            stringResource(R.string.countdown_to, stringResource(nextName))
-                        } else {
-                            stringResource(R.string.starts_in)
-                        },
-                        Modifier.alignByBaseline(), style = MaterialTheme.typography.titleMedium,
-                    )
-                    Text(
-                        formats.duration(left),
-                        Modifier.alignByBaseline(), style = MaterialTheme.typography.titleLargeEmphasized,
-                    )
-                }
-            }
-        }
-
-        SilenceStatus(now, zone, formats, update)
-        if (settings.noticePrayers.isNotEmpty()) NoticePermissionCard()
-        if (settings.autoSilent && settings.silentPrayers.isNotEmpty()) FullSilenceCard(settings)
-        if (settings.legend && (settings.notice || settings.autoSilent)) {
-            ToggleLegend(settings.notice, settings.autoSilent) { update { it.copy(legend = false) } }
-        }
-
-        Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
-            val imsak = settings.hasImsak && settings.isRamadan(date)
-            val dhuha = day.dhuha.takeIf { settings.showDhuha }
-            val rows = Prayer.entries.size + listOf(imsak, dhuha != null).count { it }
-            var row = 0
-            if (imsak) {
-                TimeRow(R.string.imsak, day.imsak(), row++, rows, false, settings, formats) { openYear(Prayer.FAJR) }
-            }
-            Prayer.entries.forEach { prayer ->
-                if (prayer == Prayer.DHUHR && dhuha != null) {
-                    val isNext = next.prayer == null && next.day.date == date
-                    TimeRow(R.string.dhuha, dhuha, row++, rows, isNext, settings, formats) { openYear(null) }
-                }
-                val isNext = prayer == next.prayer && next.day.date == date
-                val jumuah = schedule.isJumuah(prayer, date)
-                val name = stringResource(if (jumuah) R.string.jumuah else prayer.nameRes())
-                val pin = schedule.pin(prayer, date)
-                SegmentedListItem(
-                    selected = isNext,
-                    onClick = { openYear(prayer.takeIf { it != Prayer.SUNRISE }) },
-                    shapes = ListItemDefaults.segmentedShapes(row++, rows), colors = rowColors(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    supportingContent = if (pin != null && !jumuah) {
-                        { Text(stringResource(R.string.pinned_at, formats.time(pin))) }
-                    } else {
-                        null
-                    },
-                    trailingContent = {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
+        Panes(panes, {
+            Surface(
+                color = MaterialTheme.colorScheme.primaryContainer,
+                shape = MaterialTheme.shapes.extraLargeIncreased,
+            ) {
+                Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 18.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
                             Text(
-                                formats.time(day.instant(prayer).atZone(zone).toLocalTime()),
-                                style = MaterialTheme.typography.titleLargeEmphasized.evenDigits,
+                                stringResource(nextName), fontWeight = FontWeight.Medium,
+                                style = MaterialTheme.typography.headlineMediumEmphasized,
                             )
-                            Spacer(Modifier.width(4.dp))
-                            if (settings.notice) {
-                                PrayerToggle(
-                                    R.drawable.ic_bell, R.drawable.ic_bell_off,
-                                    stringResource(R.string.notice) + " · " + name,
-                                    prayer in settings.noticeChoice, visible = prayer != Prayer.SUNRISE,
-                                ) { on ->
-                                    update {
-                                        it.copy(noticeChoice = if (on) it.noticeChoice + prayer else it.noticeChoice - prayer)
-                                    }
-                                }
-                            }
-                            if (settings.autoSilent) {
-                                PrayerToggle(
-                                    R.drawable.ic_dnd, R.drawable.ic_dnd_off, stringResource(R.string.silence_during, name),
-                                    prayer in settings.silentPrayers, visible = prayer != Prayer.SUNRISE,
-                                ) { on ->
-                                    update {
-                                        it.copy(silentPrayers = if (on) it.silentPrayers + prayer else it.silentPrayers - prayer)
-                                    }
-                                }
-                            }
+                            Text(
+                                formats.time(next.until.atZone(zone).toLocalTime()),
+                                style = MaterialTheme.typography.displayMediumEmphasized,
+                                maxLines = 1,
+                            )
                         }
-                    },
-                ) { Text(name, style = MaterialTheme.typography.titleMedium) }
+                        Box(
+                            Modifier.size(56.dp)
+                                .background(MaterialTheme.colorScheme.primary, MaterialShapes.Cookie9Sided.toShape()),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                painterResource(R.drawable.ic_mosque), null, Modifier.size(28.dp),
+                                MaterialTheme.colorScheme.onPrimary,
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(10.dp))
+                    LinearWavyProgressIndicator(
+                        progress = { passed.toFloat() / total },
+                        modifier = Modifier.fillMaxWidth(),
+                        trackColor = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.16f),
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(
+                            // Sunrise is not a prayer that starts but the end of Fajr.
+                            if (next.prayer == Prayer.SUNRISE) {
+                                stringResource(R.string.countdown_to, stringResource(nextName))
+                            } else {
+                                stringResource(R.string.starts_in)
+                            },
+                            Modifier.alignByBaseline(), style = MaterialTheme.typography.titleMedium,
+                        )
+                        Text(
+                            formats.duration(left),
+                            Modifier.alignByBaseline(), style = MaterialTheme.typography.titleLargeEmphasized,
+                        )
+                    }
+                }
             }
-        }
+
+            SilenceStatus(now, zone, formats, update)
+            if (settings.noticePrayers.isNotEmpty()) NoticePermissionCard()
+            if (settings.autoSilent && settings.silentPrayers.isNotEmpty()) FullSilenceCard(settings)
+            if (settings.legend && (settings.notice || settings.autoSilent)) {
+                ToggleLegend(settings.notice, settings.autoSilent) { update { it.copy(legend = false) } }
+            }
+        }, {
+            Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
+                val imsak = settings.hasImsak && settings.isRamadan(date)
+                val dhuha = day.dhuha.takeIf { settings.showDhuha }
+                val rows = Prayer.entries.size + listOf(imsak, dhuha != null).count { it }
+                var row = 0
+                if (imsak) {
+                    TimeRow(R.string.imsak, day.imsak(), row++, rows, false, settings, formats) { openYear(Prayer.FAJR) }
+                }
+                Prayer.entries.forEach { prayer ->
+                    if (prayer == Prayer.DHUHR && dhuha != null) {
+                        val isNext = next.prayer == null && next.day.date == date
+                        TimeRow(R.string.dhuha, dhuha, row++, rows, isNext, settings, formats) { openYear(null) }
+                    }
+                    val isNext = prayer == next.prayer && next.day.date == date
+                    val jumuah = schedule.isJumuah(prayer, date)
+                    val name = stringResource(if (jumuah) R.string.jumuah else prayer.nameRes())
+                    val pin = schedule.pin(prayer, date)
+                    SegmentedListItem(
+                        selected = isNext,
+                        onClick = { openYear(prayer.takeIf { it != Prayer.SUNRISE }) },
+                        shapes = ListItemDefaults.segmentedShapes(row++, rows), colors = rowColors(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        supportingContent = if (pin != null && !jumuah) {
+                            { Text(stringResource(R.string.pinned_at, formats.time(pin))) }
+                        } else {
+                            null
+                        },
+                        trailingContent = {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(
+                                    formats.time(day.instant(prayer).atZone(zone).toLocalTime()),
+                                    style = MaterialTheme.typography.titleLargeEmphasized.evenDigits,
+                                )
+                                Spacer(Modifier.width(4.dp))
+                                if (settings.notice) {
+                                    PrayerToggle(
+                                        R.drawable.ic_bell, R.drawable.ic_bell_off,
+                                        stringResource(R.string.notice) + " · " + name,
+                                        prayer in settings.noticeChoice, visible = prayer != Prayer.SUNRISE,
+                                    ) { on ->
+                                        update {
+                                            it.copy(noticeChoice = if (on) it.noticeChoice + prayer else it.noticeChoice - prayer)
+                                        }
+                                    }
+                                }
+                                if (settings.autoSilent) {
+                                    PrayerToggle(
+                                        R.drawable.ic_dnd, R.drawable.ic_dnd_off, stringResource(R.string.silence_during, name),
+                                        prayer in settings.silentPrayers, visible = prayer != Prayer.SUNRISE,
+                                    ) { on ->
+                                        update {
+                                            it.copy(silentPrayers = if (on) it.silentPrayers + prayer else it.silentPrayers - prayer)
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                    ) { Text(name, style = MaterialTheme.typography.titleMedium) }
+                }
+            }
+        })
     }
 }
 

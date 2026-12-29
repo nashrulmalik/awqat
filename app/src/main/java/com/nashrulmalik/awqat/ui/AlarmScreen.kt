@@ -94,7 +94,7 @@ fun AlarmScreen(
     val zone = settings.place.zone
 
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).page().padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text(
@@ -195,7 +195,7 @@ fun AlarmEditor(
     var alarm by rememberSaveable { mutableStateOf(start) }
     BackHandler(onBack = close)
 
-    Column(Modifier.fillMaxSize().imePadding()) { // keeps the label in sight above the keyboard
+    Column(Modifier.fillMaxSize().imePadding().page()) { // keeps the label in sight above the keyboard
         Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(close) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.close)) }
             Text(

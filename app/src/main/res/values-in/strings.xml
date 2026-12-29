@@ -78,7 +78,7 @@
     <string name="qibla_right">Putar ke kanan</string>
     <string name="qibla_flat">Pegang ponsel mendatar</string>
     <string name="qibla_calibrate">Kompas sedang tidak akurat. Gerakkan ponsel membentuk angka delapan, jauh dari logam dan magnet.</string>
-    <string name="qibla_no_compass">Ponsel ini tidak punya kompas. Gunakan sudutnya, diukur searah jarum jam dari utara sejati.</string>
+    <string name="qibla_no_compass">Perangkat ini tidak punya kompas. Gunakan sudutnya, diukur searah jarum jam dari utara sejati.</string>
     <string name="qibla_near">Anda sangat dekat dengan Ka\'bah. Ikuti petunjuk arah atau masjid terdekat.</string>
     <string name="privacy_policy">Kebijakan privasi</string>
     <string name="countdown_to">Menuju %s</string>

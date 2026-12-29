@@ -94,8 +94,10 @@ fun QiblaContent(
     val bearing = remember(place) { Qibla.bearing(place.latitude, place.longitude) }
     val distance = remember(place) { Qibla.distanceKm(place.latitude, place.longitude) }
 
+    val window = windowSize()
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).page(if (window.hasPanes) 1040.dp else 640.dp)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Column(Modifier.padding(horizontal = 4.dp)) {
@@ -137,30 +139,38 @@ fun QiblaContent(
         if (!hasCompass) Notice(R.string.qibla_no_compass)
         if (poor) Notice(R.string.qibla_calibrate)
 
-        Dial(
-            bearing.toFloat(), hint == Hint.FACING,
-            Modifier.align(Alignment.CenterHorizontally).widthIn(max = 420.dp).fillMaxWidth().aspectRatio(1f),
-        ) { reading.value?.heading ?: 0f }
-
-        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-            hint?.let {
+        val most = when {
+            // Below the title there is not much height left.
+            window.hasPanes -> (window.height - 170.dp).coerceIn(280.dp, 560.dp)
+            window.isLarge -> 520.dp
+            else -> 420.dp
+        }
+        Panes(window.hasPanes, {
+            Dial(
+                bearing.toFloat(), hint == Hint.FACING,
+                Modifier.align(Alignment.CenterHorizontally).widthIn(max = most).fillMaxWidth().aspectRatio(1f),
+            ) { reading.value?.heading ?: 0f }
+        }, {
+            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                hint?.let {
+                    Text(
+                        stringResource(it.text),
+                        Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                        style = MaterialTheme.typography.headlineSmallEmphasized,
+                        color = if (it == Hint.FACING) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                        textAlign = TextAlign.Center,
+                    )
+                }
                 Text(
-                    stringResource(it.text),
-                    Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                    style = MaterialTheme.typography.headlineSmallEmphasized,
-                    color = if (it == Hint.FACING) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                    textAlign = TextAlign.Center,
+                    stringResource(R.string.qibla_angle, formats.number(bearing.roundToInt()) + "°"),
+                    Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleMedium,
+                )
+                Text(
+                    stringResource(R.string.qibla_distance, formats.kilometres(distance.roundToInt())),
+                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            Text(
-                stringResource(R.string.qibla_angle, formats.number(bearing.roundToInt()) + "°"),
-                Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleMedium,
-            )
-            Text(
-                stringResource(R.string.qibla_distance, formats.kilometres(distance.roundToInt())),
-                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
+        }, Alignment.CenterVertically)
     }
 }
 

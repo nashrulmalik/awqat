@@ -56,7 +56,7 @@ class FullScreenAllowed : ShadowNotificationManager() {
     fun canUseFullScreenIntent() = true
 }
 
-/** Checks the texts for Google Play, and renders its 1080x1920 screenshots to app/build/store. */
+/** Checks the texts for Google Play, and renders its screenshots, 1080x1920 and for tablets 1920x1080, to app/build/store. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [36], shadows = [FullScreenAllowed::class], qualifiers = "in-w432dp-h768dp-400dpi")
@@ -103,8 +103,7 @@ class StoreListingTest {
         .day(LocalDate.of(2027, 1, 7)).instant(Prayer.ASR).minusSeconds(45 * 60)
 
     private fun save(language: String, name: String, bitmap: Bitmap) {
-        assertEquals(1080, bitmap.width)
-        assertEquals(1920, bitmap.height)
+        assertEquals(if (name.startsWith("tablet")) 1920 to 1080 else 1080 to 1920, bitmap.width to bitmap.height)
         bitmap.setHasAlpha(false) // Play refuses transparency
         val file = File("build/store/$language/$name.png").apply { parentFile!!.mkdirs() }
         file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
@@ -189,7 +188,18 @@ class StoreListingTest {
     @Test @Config(qualifiers = MS) fun msAlarm() = screen("ms", "Kuala Lumpur", "6-alarm", Tab.ALARM)
     @Test @Config(qualifiers = MS) fun msSettings() = screen("ms", "Kuala Lumpur", "5-settings", Tab.SETTINGS)
 
+    @Test @Config(qualifiers = "in-$TABLET") fun idTabletToday() = screen("id", "Yogyakarta", "tablet-1-today", Tab.TODAY)
+    @Test @Config(qualifiers = "in-$TABLET") fun idTabletYear() = screen("id", "Yogyakarta", "tablet-2-year", Tab.YEAR)
+    @Test @Config(qualifiers = "in-$TABLET") fun idTabletQibla() = screen("id", "Yogyakarta", "tablet-3-qibla", Tab.QIBLA)
+    @Test @Config(qualifiers = "en-$TABLET") fun enTabletToday() = screen("en-US", "Singapore", "tablet-1-today", Tab.TODAY)
+    @Test @Config(qualifiers = "en-$TABLET") fun enTabletYear() = screen("en-US", "Singapore", "tablet-2-year", Tab.YEAR)
+    @Test @Config(qualifiers = "en-$TABLET") fun enTabletQibla() = screen("en-US", "Singapore", "tablet-3-qibla", Tab.QIBLA)
+    @Test @Config(qualifiers = "ms-$TABLET") fun msTabletToday() = screen("ms", "Kuala Lumpur", "tablet-1-today", Tab.TODAY)
+    @Test @Config(qualifiers = "ms-$TABLET") fun msTabletYear() = screen("ms", "Kuala Lumpur", "tablet-2-year", Tab.YEAR)
+    @Test @Config(qualifiers = "ms-$TABLET") fun msTabletQibla() = screen("ms", "Kuala Lumpur", "tablet-3-qibla", Tab.QIBLA)
+
     private companion object {
+        const val TABLET = "w1280dp-h720dp-land-hdpi"
         const val EN = "en-w432dp-h768dp-400dpi"
         const val AR = "ar-ldrtl-w432dp-h768dp-400dpi"
         const val MS = "ms-w432dp-h768dp-400dpi"
