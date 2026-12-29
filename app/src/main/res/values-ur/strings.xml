@@ -148,5 +148,6 @@
     <string name="widget_edit">ویجیٹ میں ترمیم کریں</string>
     <string name="widget_edit_desc">تبدیلیاں صرف اس ویجیٹ پر لاگو ہوں گی۔</string>
     <string name="widget_place">مقام اور تاریخ</string>
+    <string name="widget_countdown">الٹی گنتی</string>
     <string name="widget_reset">ایپ کی ترتیبات استعمال کریں</string>
 </resources>

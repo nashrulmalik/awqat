@@ -148,5 +148,6 @@
     <string name="widget_edit">تعديل الأداة</string>
     <string name="widget_edit_desc">تسري التغييرات على هذه الأداة فقط.</string>
     <string name="widget_place">الموقع والتاريخ</string>
+    <string name="widget_countdown">العد التنازلي</string>
     <string name="widget_reset">اتباع إعدادات التطبيق</string>
 </resources>

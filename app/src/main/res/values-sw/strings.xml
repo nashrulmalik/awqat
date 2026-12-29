@@ -148,5 +148,6 @@
     <string name="widget_edit">Hariri wijeti</string>
     <string name="widget_edit_desc">Mabadiliko yanahusu wijeti hii pekee.</string>
     <string name="widget_place">Mahali na tarehe</string>
+    <string name="widget_countdown">Muda uliobaki</string>
     <string name="widget_reset">Tumia mipangilio ya programu</string>
 </resources>

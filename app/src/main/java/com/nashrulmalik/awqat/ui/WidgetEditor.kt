@@ -75,6 +75,7 @@ fun WidgetEditor(
             Spacer(Modifier.height(16.dp))
             val switches = buildList {
                 if (kind.canShowPlace) add(Choice(R.string.widget_place, options.place) { options.copy(place = it) })
+                add(Choice(R.string.widget_countdown, options.countdown) { options.copy(countdown = it) })
                 if (kind.canShowSunrise) add(Choice(R.string.sunrise, options.sunrise) { options.copy(sunrise = it) })
                 add(Choice(R.string.dhuha, options.dhuha) { options.copy(dhuha = it) })
             }

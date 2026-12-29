@@ -89,7 +89,9 @@ class SunWidget : AwqatWidget() {
             val leftSize = minOf(header * 0.3f, (width * 0.4f - 2 * PILL_PADDING) / leftWidth, MOST_LEFT * scale)
             views.setTextViewText(R.id.left, left)
             views.setTextViewTextSize(R.id.left, TypedValue.COMPLEX_UNIT_DIP, leftSize)
-            val room = width - HEADER_START - HEADER_END - GAP - 2 * PILL_PADDING - leftWidth * leftSize - 1
+            if (!options.countdown) views.setViewVisibility(R.id.left, View.GONE)
+            val pill = if (options.countdown) GAP + 2 * PILL_PADDING + leftWidth * leftSize + 1 else 0f
+            val room = width - HEADER_START - HEADER_END - pill
             views.setTextViewText(R.id.name, content.name)
             views.setTextViewText(R.id.time, content.time)
             val wide = width(content.name, REGULAR) + width(content.time, MEDIUM)

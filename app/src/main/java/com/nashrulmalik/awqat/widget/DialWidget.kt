@@ -62,10 +62,14 @@ class DialWidget : AwqatWidget() {
             fun size(id: Int, text: String, font: Typeface, width: Float, most: Float) =
                 views.setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_DIP, ring * minOf(width / width(text, font), most))
             views.setTextViewText(R.id.name, content.name)
-            size(R.id.name, content.name, REGULAR, 0.5f, 0.1f)
+            if (options.countdown) size(R.id.name, content.name, REGULAR, 0.5f, 0.1f) else size(R.id.name, content.name, REGULAR, 0.9f, 0.18f)
             views.setTextViewText(R.id.time, content.time)
-            size(R.id.time, content.time, MEDIUM, 0.66f, 0.22f)
-            if (content.lastHour) {
+            if (options.countdown) size(R.id.time, content.time, MEDIUM, 0.66f, 0.22f) else size(R.id.time, content.time, MEDIUM, 0.92f, 0.34f)
+            if (!options.countdown) {
+                // The ring still takes its room.
+                for (id in listOf(R.id.ring_track, R.id.ring_left)) views.setViewVisibility(id, View.INVISIBLE)
+                for (id in listOf(R.id.left, R.id.colons)) views.setViewVisibility(id, View.GONE)
+            } else if (content.lastHour) {
                 content.countDown(views, R.id.left)
                 content.colons(views)
                 for (id in listOf(R.id.left, R.id.colons)) size(id, content.widestSeconds, MEDIUM, 0.54f, 0.12f)
@@ -75,7 +79,7 @@ class DialWidget : AwqatWidget() {
                 content.stand(views, R.id.left, left)
                 size(R.id.left, left, MEDIUM, 0.54f, 0.1f)
             }
-            views.setViewVisibility(R.id.left, View.VISIBLE)
+            if (options.countdown) views.setViewVisibility(R.id.left, View.VISIBLE)
 
             val cells = content.cells
             val room = width - ring - GAP - 2 * LINE_PADDING - LINE_GAP

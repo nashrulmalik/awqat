@@ -149,5 +149,6 @@
     <string name="widget_edit">Edit widget</string>
     <string name="widget_edit_desc">Changes apply only to this widget.</string>
     <string name="widget_place">Place and date</string>
+    <string name="widget_countdown">Countdown</string>
     <string name="widget_reset">Use the app\'s settings</string>
 </resources>

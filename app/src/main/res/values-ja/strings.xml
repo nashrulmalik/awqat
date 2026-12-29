@@ -148,5 +148,6 @@
     <string name="widget_edit">ウィジェットを編集</string>
     <string name="widget_edit_desc">変更はこのウィジェットにのみ適用されます。</string>
     <string name="widget_place">場所と日付</string>
+    <string name="widget_countdown">カウントダウン</string>
     <string name="widget_reset">アプリの設定に合わせる</string>
 </resources>

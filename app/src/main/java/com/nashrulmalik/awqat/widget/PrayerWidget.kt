@@ -43,14 +43,16 @@ class PrayerWidget : AwqatWidget() {
         private const val TABLET_WIDTH = 480f
 
         /** The part of [size] that the widget fills: all of one row, and about one row's height of more. */
-        private fun filled(size: SizeF): SizeF {
+        private fun filled(size: SizeF, countdown: Boolean): SizeF {
             val rows = ceil(size.height / ROW_HEIGHT)
             val height = when {
                 size.width >= TABLET_WIDTH -> minOf(size.height, highest(size.width))
                 rows > 1 -> maxOf(size.height / rows, NORMAL_HEIGHT)
                 else -> size.height
             }
-            return SizeF(size.width, height)
+            // The box gets no higher where the bar would have been.
+            val bar = FOOTER * (widgetScale(SizeF(size.width, height)) ?: 1f)
+            return SizeF(size.width, if (countdown) height else maxOf(height - bar, minOf(height, NORMAL_HEIGHT - FOOTER)))
         }
 
         fun isPlaced(context: Context) = widgetIds(context, PrayerWidget::class.java).isNotEmpty()
@@ -80,7 +82,7 @@ class PrayerWidget : AwqatWidget() {
         ) { size, options -> build(context, now, hasBar(size, options), size, options = options) }
 
         /** Without the place and date there is room for the bar in a lower widget. */
-        fun hasBar(size: SizeF, options: WidgetOptions) = size.height >= if (options.place) BAR_HEIGHT else BAR_HEIGHT - HEADER
+        fun hasBar(size: SizeF, options: WidgetOptions) = options.countdown && size.height >= if (options.place) BAR_HEIGHT else BAR_HEIGHT - HEADER
 
         /** In dp, the same for all prayers. */
         private class TextSizes(val name: Float, val time: Float)
@@ -100,8 +102,8 @@ class PrayerWidget : AwqatWidget() {
             context: Context, now: Instant, bar: Boolean, space: SizeF? = null, lightWallpaper: Boolean = wallpaperIsLight(context),
             options: WidgetOptions = defaultOptions(context),
         ): RemoteViews {
-            val size = space?.let(::filled)
-            val scale = size?.takeIf { bar }?.let(::widgetScale)
+            val size = space?.let { filled(it, options.countdown) }
+            val scale = size?.takeIf { bar || !options.countdown }?.let(::widgetScale)
             val content = WidgetContent(context, now, options)
             val text = content.text
             val (from, until, _, day) = content.countdown
@@ -109,9 +111,9 @@ class PrayerWidget : AwqatWidget() {
             // Only sunrise can be missing from the box.
             val target = cells.firstOrNull { it.at == until }
             val highlighted = content.highlighted
-            val rows = if (options.place) HEADER + FOOTER else FOOTER
+            val rows = (if (options.place) HEADER else 0) + if (bar) FOOTER else 0
             val large = when {
-                size == null || !bar || size.height <= NORMAL_HEIGHT -> null
+                size == null || !bar && options.countdown || size.height - rows <= NORMAL_HEIGHT - HEADER - FOOTER -> null
                 scale == null -> textSizes(cells, size, 1f, rows, 0.365f)
                 else -> textSizes(cells, size, scale, rows, 0.45f)
             }
@@ -157,7 +159,7 @@ class PrayerWidget : AwqatWidget() {
             }
             for (c in cells) {
                 val here = c === highlighted
-                val countdownHere = here && !bar
+                val countdownHere = here && !bar && options.countdown
                 val layout = when {
                     countdownHere -> R.layout.widget_cell_next_countdown
                     large == null -> if (here) R.layout.widget_cell_next else look.layout(R.layout.widget_cell, R.layout.widget_cell_clear)

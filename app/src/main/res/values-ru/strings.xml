@@ -148,5 +148,6 @@
     <string name="widget_edit">Изменить виджет</string>
     <string name="widget_edit_desc">Изменения действуют только для этого виджета.</string>
     <string name="widget_place">Место и дата</string>
+    <string name="widget_countdown">Обратный отсчёт</string>
     <string name="widget_reset">Использовать настройки приложения</string>
 </resources>

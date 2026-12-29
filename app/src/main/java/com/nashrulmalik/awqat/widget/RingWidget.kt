@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.util.SizeF
 import android.util.TypedValue
+import android.view.Gravity
 import android.view.View
 import android.widget.RemoteViews
 import com.nashrulmalik.awqat.R
@@ -20,6 +21,7 @@ class RingWidget : AwqatWidget() {
         private const val PADDING = 8
         private const val GAP = 8
         private const val NAME_GAP = 6
+        private const val PLACE_ROW = 18
 
         /** Until the launcher tells the size, the smallest it can be. */
         private val SMALLEST = SizeF(180f, 48f)
@@ -67,20 +69,22 @@ class RingWidget : AwqatWidget() {
             )
 
             // In a high cell the ring must leave room for the text.
-            val ring = minOf(size.height - 2 * PADDING, size.width * 0.3f)
+            val ring = if (options.countdown) minOf(size.height - 2 * PADDING, size.width * 0.3f) else 0f
             val start = size.height * 0.24f
-            val room = size.width - 2 * PADDING - ring - start - GAP
+            val end = if (options.countdown) GAP.toFloat() else start
+            val room = size.width - 2 * PADDING - ring - start - end
             for (id in listOf(R.id.ring_track, R.id.ring_left)) views.setInt(id, "setMaxWidth", (ring * density).toInt())
             views.setImageViewBitmap(R.id.ring_track, rings.first)
             views.setImageViewBitmap(R.id.ring_left, rings.second)
-            val padding = listOf(start, GAP.toFloat()).map { (it * density).toInt() }
+            val padding = listOf(start, end).map { (it * density).toInt() }
                 .let { if (content.rtl) it.reversed() else it }
             views.setViewPadding(R.id.texts, padding[0], 0, padding[1], 0)
 
             views.setTextViewText(R.id.name, name)
             views.setTextViewText(R.id.time, time)
             val wide = width(name, REGULAR) + width(time, MEDIUM)
-            val main = minOf((room - NAME_GAP) * 0.98f / wide, size.height * if (options.place) 0.32f else 0.4f)
+            val high = if (options.place) minOf(size.height * 0.32f, (size.height - 2 * PADDING - PLACE_ROW) / 1.2f) else size.height * 0.4f
+            val main = minOf((room - NAME_GAP) * 0.98f / wide, high)
             for (id in listOf(R.id.name, R.id.time)) views.setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_DIP, main)
             if (options.place) {
                 views.placeAndDate(content.place, content.date, room, size.height, density)
@@ -88,6 +92,10 @@ class RingWidget : AwqatWidget() {
                 views.setViewVisibility(R.id.place_row, View.GONE)
             }
 
+            if (!options.countdown) {
+                views.setViewVisibility(R.id.ring, View.GONE)
+                for (id in listOf(R.id.name_row, R.id.place_row)) views.setInt(id, "setGravity", Gravity.CENTER)
+            }
             // The hours with the minutes small below them, and in the last hour the minutes and seconds.
             fun size(id: Int, wide: Float, room: Float, most: Float) =
                 views.setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_DIP, ring * minOf(room / wide, most))

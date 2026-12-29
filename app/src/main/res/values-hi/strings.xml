@@ -148,5 +148,6 @@
     <string name="widget_edit">विजेट में बदलाव करें</string>
     <string name="widget_edit_desc">बदलाव सिर्फ़ इस विजेट पर लागू होंगे।</string>
     <string name="widget_place">जगह और तारीख़</string>
+    <string name="widget_countdown">उलटी गिनती</string>
     <string name="widget_reset">ऐप की सेटिंग इस्तेमाल करें</string>
 </resources>

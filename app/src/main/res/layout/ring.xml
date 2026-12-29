@@ -12,7 +12,9 @@
         android:id="@+id/texts"
         style="@style/RingText">
 
-        <LinearLayout style="@style/RingRow">
+        <LinearLayout
+            android:id="@+id/name_row"
+            style="@style/RingRow">
 
             <TextView
                 android:id="@+id/name"
@@ -53,6 +55,7 @@
     </LinearLayout>
 
     <FrameLayout
+        android:id="@+id/ring"
         android:layout_width="wrap_content"
         android:layout_height="match_parent">
 

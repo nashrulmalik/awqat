@@ -148,5 +148,6 @@
     <string name="widget_edit">উইজেট সম্পাদনা করুন</string>
     <string name="widget_edit_desc">পরিবর্তন শুধু এই উইজেটে প্রযোজ্য।</string>
     <string name="widget_place">অবস্থান ও তারিখ</string>
+    <string name="widget_countdown">কাউন্টডাউন</string>
     <string name="widget_reset">অ্যাপের সেটিংস ব্যবহার করুন</string>
 </resources>

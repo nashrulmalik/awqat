@@ -148,5 +148,6 @@
     <string name="widget_edit">Modifica widget</string>
     <string name="widget_edit_desc">Le modifiche valgono solo per questo widget.</string>
     <string name="widget_place">Luogo e data</string>
+    <string name="widget_countdown">Conto alla rovescia</string>
     <string name="widget_reset">Usa le impostazioni dell\'app</string>
 </resources>

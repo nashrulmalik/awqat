@@ -10,6 +10,7 @@ data class WidgetOptions(
     val dhuha: Boolean,
     /** Whether it tells the place and date, if it has room for them at all. */
     val place: Boolean = true,
+    val countdown: Boolean = true,
 ) {
     constructor(settings: Settings) : this(settings.widgetStyle, settings.widgetSunrise, settings.widgetDhuha)
 }
@@ -23,18 +24,20 @@ class WidgetOptionsStore(context: Context) {
         val style = prefs.getString("style_$id", null) ?: return null
         return WidgetOptions(
             WidgetStyle.entries.firstOrNull { it.name == style } ?: return null,
-            prefs.getBoolean("sunrise_$id", false), prefs.getBoolean("dhuha_$id", false), prefs.getBoolean("place_$id", true),
+            prefs.getBoolean("sunrise_$id", false), prefs.getBoolean("dhuha_$id", false),
+            prefs.getBoolean("place_$id", true), prefs.getBoolean("countdown_$id", true),
         )
     }
 
     operator fun set(id: Int, options: WidgetOptions?) = prefs.edit {
         if (options == null) {
-            for (key in listOf("style", "sunrise", "dhuha", "place")) remove("${key}_$id")
+            for (key in listOf("style", "sunrise", "dhuha", "place", "countdown")) remove("${key}_$id")
         } else {
             putString("style_$id", options.style.name)
             putBoolean("sunrise_$id", options.sunrise)
             putBoolean("dhuha_$id", options.dhuha)
             putBoolean("place_$id", options.place)
+            putBoolean("countdown_$id", options.countdown)
         }
     }
 }

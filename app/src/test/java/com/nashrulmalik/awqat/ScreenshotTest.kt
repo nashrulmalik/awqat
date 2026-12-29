@@ -1182,8 +1182,9 @@ class ScreenshotTest {
                 tap(R.string.dhuha)
                 if (kind.canShowSunrise) tap(R.string.sunrise)
                 if (kind.canShowPlace) tap(R.string.widget_place) else compose.onNodeWithText(text.getString(R.string.widget_place)).assertDoesNotExist()
+                tap(R.string.widget_countdown)
                 save("own")
-                assertEquals(WidgetOptions(WidgetStyle.SEMI, kind.canShowSunrise, true, !kind.canShowPlace), store[id])
+                assertEquals(WidgetOptions(WidgetStyle.SEMI, kind.canShowSunrise, true, !kind.canShowPlace, false), store[id])
                 assertNull(store[other])
                 val times = { widget: Int -> shadow.getViewFor(widget).texts().map { it.text.toString() } }
                 if (kind.canShowSunrise) assertTrue("Dhuha" in times(id) && "Dhuha" !in times(other))
@@ -1240,6 +1241,38 @@ class ScreenshotTest {
             assertTrue(name, texts.none { it.id == R.id.place || it.id == R.id.date })
             for (t in texts) assertTrue("$name ${t.text}", t.layout.height <= t.height && t.layout.getEllipsisCount(0) == 0)
             if (kind == WidgetKind.TIMES) assertTrue(name, view.findViewById<ProgressBar>(R.id.remaining) != null)
+        }
+    }
+
+    /** Nothing tells the time left, in any kind, whether hours or minutes remain. */
+    @Test
+    fun widgetsWithoutCountdown() {
+        settings()
+        val zone = SettingsStore.get(context).flow.value.place.zone
+        val countdown = setOf(R.id.left, R.id.left_unit, R.id.colons, R.id.countdown, R.id.target, R.id.remaining, R.id.ring_left, R.id.ring_track)
+        fun all(view: View): List<View> =
+            listOf(view) + ((view as? ViewGroup)?.let { g -> (0 until g.childCount).flatMap { all(g.getChildAt(it)) } } ?: emptyList())
+        for ((name, kind, size) in listOf(
+            Triple("times", WidgetKind.TIMES, SizeF(340f, 90f)), Triple("times_low", WidgetKind.TIMES, SizeF(340f, 55f)),
+            Triple("times_high", WidgetKind.TIMES, SizeF(391f, 111f)), Triple("times_tall", WidgetKind.TIMES, SizeF(391f, 222f)),
+            Triple("times_tablet", WidgetKind.TIMES, SizeF(700f, 240f)),
+            Triple("ring", WidgetKind.RING, SizeF(340f, 90f)), Triple("ring_low", WidgetKind.RING, SizeF(250f, 50f)),
+            Triple("sun", WidgetKind.SUN, SizeF(340f, 290f)), Triple("dial", WidgetKind.DIAL, SizeF(340f, 190f)),
+            Triple("dial_small", WidgetKind.DIAL, SizeF(220f, 130f)),
+        )) for (place in listOf(true, false)) for (hour in listOf(10, 11)) {
+            val now = LocalDate.of(2027, 1, 7).atTime(hour, 20).atZone(zone).toInstant()
+            val options = WidgetOptions(WidgetStyle.SOLID, sunrise = false, dhuha = false, place = place, countdown = false)
+            val view = kind.preview(context, now, size, options).apply(context, FrameLayout(context))
+            repeat(2) { // autosize settles on the second pass
+                view.measure(View.MeasureSpec.makeMeasureSpec((size.width * 2).toInt(), View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec((size.height * 2).toInt(), View.MeasureSpec.EXACTLY))
+                view.layout(0, 0, view.measuredWidth, view.measuredHeight)
+            }
+            if (hour == 10) save("nocount_${name}_$place", draw(view))
+            assertEquals(name, emptyList<View>(), all(view).filter { it.id in countdown && it.isShownIn() })
+            for (t in view.texts().filter { it.isShownIn() && it.text.isNotEmpty() && it.id != R.id.place }) {
+                assertTrue("$name ${t.text}", t.layout.height <= t.height && t.layout.getEllipsisCount(0) == 0)
+                assertTrue("$name ${t.text}", t.layout.getLineWidth(0) <= t.width)
+            }
         }
     }
 

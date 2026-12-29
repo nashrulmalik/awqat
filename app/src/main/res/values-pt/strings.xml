@@ -148,5 +148,6 @@
     <string name="widget_edit">Editar widget</string>
     <string name="widget_edit_desc">As alterações valem só para este widget.</string>
     <string name="widget_place">Local e data</string>
+    <string name="widget_countdown">Contagem regressiva</string>
     <string name="widget_reset">Usar as configurações do app</string>
 </resources>
