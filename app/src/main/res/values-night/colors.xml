@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="window">#0F1512</color>
-    <color name="widget_background">#0F1512</color>
+    <color name="widget_background">#1B211E</color>
     <color name="widget_next">#83D5C4</color>
     <color name="widget_on_next">#00382F</color>
-    <color name="widget_name">#DBE5DF</color>
-    <color name="widget_time">#FFFFFF</color>
+    <color name="widget_name">#BFC9C3</color>
+    <color name="widget_time">#DEE4DF</color>
 </resources>

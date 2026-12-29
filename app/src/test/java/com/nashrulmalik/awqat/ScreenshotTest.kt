@@ -883,7 +883,7 @@ class ScreenshotTest {
         settings()
         compose.setContent { AwqatTheme { AwqatRoot(Tab.SETTINGS) } }
         for ((label, style, opacity) in listOf(
-            Triple("Semi transparan", WidgetStyle.SEMI, 0.78f), Triple("Transparan", WidgetStyle.CLEAR, 0f), Triple("Solid", WidgetStyle.SOLID, 1f),
+            Triple("Semi transparan", WidgetStyle.SEMI, 0.8f), Triple("Transparan", WidgetStyle.CLEAR, 0f), Triple("Solid", WidgetStyle.SOLID, 1f),
         )) {
             compose.onNodeWithText(label).performScrollTo().performClick()
             compose.waitForIdle()
@@ -900,7 +900,7 @@ class ScreenshotTest {
         compose.setContent { AwqatTheme { AwqatRoot(Tab.SETTINGS) } }
         compose.onNodeWithText("Semi transparan").performScrollTo()
         save("settings_style_dark", draw(compose.activity.window.decorView))
-        for ((style, opacity) in listOf(WidgetStyle.SEMI to 0.68f, WidgetStyle.CLEAR to 0f, WidgetStyle.SOLID to 1f)) {
+        for ((style, opacity) in listOf(WidgetStyle.SEMI to 0.8f, WidgetStyle.CLEAR to 0f, WidgetStyle.SOLID to 1f)) {
             for (ring in listOf(true, false)) assertEquals(opacity, opacity(styled(style, ring, "dark"), ring), 0.01f)
         }
         styled(WidgetStyle.CLEAR, false, "tall", 220)
