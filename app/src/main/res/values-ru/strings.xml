@@ -130,4 +130,8 @@
     <string name="theme">Тема</string>
     <string name="theme_light">Светлая</string>
     <string name="theme_dark">Тёмная</string>
+    <string name="sunrise_short">Восход</string>
+    <string name="dhuha">Духа</string>
+    <string name="dhuha_desc">Начинается, когда солнце поднимается на 4,5°.</string>
+    <string name="widget_times">Дополнительное время в виджете</string>
 </resources>

@@ -30,7 +30,13 @@ data class CalcParams(
 }
 
 /** Start instants for one local date, always whole minutes. */
-data class PrayerDay(val date: LocalDate, val zone: ZoneId, val times: Map<Prayer, Instant>) {
+data class PrayerDay(
+    val date: LocalDate,
+    val zone: ZoneId,
+    val times: Map<Prayer, Instant>,
+    /** Null near the poles on days when the sun stays too low. */
+    val dhuha: Instant?,
+) {
     fun instant(p: Prayer): Instant = times.getValue(p)
 
     /** Wall-clock minutes after this date's midnight. Can pass 1440 when Isha falls after midnight. */
@@ -43,6 +49,9 @@ internal fun wallMinutes(date: LocalDate, instant: Instant, zone: ZoneId): Int =
 object PrayerCalculator {
     private const val HORIZON = -0.833 // refraction plus the sun's semi-diameter
     private const val FALLBACK_LATITUDE = 62.0
+
+    /** Dhuha begins once the sun is "a spear's length" up. Timetables differ; this is the usual figure in Indonesia. */
+    private const val DHUHA_ALTITUDE = 4.5
     private const val LEAST_DHUHR = 5.0 // minutes
 
     fun compute(date: LocalDate, p: CalcParams): PrayerDay {
@@ -58,8 +67,8 @@ object PrayerCalculator {
             ?: error("No solution for $date at ${p.latitude}, ${p.longitude}")
 
         val midnight = utcDate.atStartOfDay(ZoneOffset.UTC).toInstant()
-        val times = raw.mapValues { (prayer, minutes) ->
-            val m = p.method
+        val m = p.method
+        val times = raw.times.mapValues { (prayer, minutes) ->
             val rounded = when {
                 m.ihtiyat == 0 -> round(minutes)
                 prayer == Prayer.SUNRISE -> floor(minutes) - m.ihtiyat
@@ -68,11 +77,18 @@ object PrayerCalculator {
             val shift = (m.tweaks[prayer] ?: 0) + (p.offsets[prayer] ?: 0)
             midnight.plusSeconds((rounded.toLong() + shift) * 60)
         }
-        return PrayerDay(date, p.zone, times)
+        // A correction of sunrise moves the start of Dhuha too.
+        val dhuha = raw.dhuha.takeUnless(Double::isNaN)?.let {
+            val rounded = if (m.ihtiyat == 0) round(it) else ceil(it) + m.ihtiyat
+            midnight.plusSeconds((rounded.toLong() + (p.offsets[Prayer.SUNRISE] ?: 0)) * 60)
+        }?.takeIf { it > times.getValue(Prayer.SUNRISE) && it < times.getValue(Prayer.DHUHR) }
+        return PrayerDay(date, p.zone, times, dhuha)
     }
 
+    private class Raw(val times: Map<Prayer, Double>, val dhuha: Double)
+
     /** Minutes after UTC midnight of [date], or null when the sun does not rise or set there. */
-    private fun solve(date: LocalDate, p: CalcParams, lat: Double): Map<Prayer, Double>? {
+    private fun solve(date: LocalDate, p: CalcParams, lat: Double): Raw? {
         val jd0 = date.toEpochDay() + 2440587.5
         val guess = 720 - 4 * p.longitude
 
@@ -117,7 +133,7 @@ object PrayerCalculator {
         } else {
             sunset + cap(m.ishaAngle, at(1) { -m.ishaAngle } - sunset)
         }
-        return mapOf(
+        val times = mapOf(
             Prayer.FAJR to fajr,
             Prayer.SUNRISE to sunrise,
             Prayer.DHUHR to transit(guess),
@@ -125,6 +141,7 @@ object PrayerCalculator {
             Prayer.MAGHRIB to maghrib,
             Prayer.ISHA to isha,
         )
+        return Raw(times, at(-1) { DHUHA_ALTITUDE })
     }
 
     private class Sun(val declination: Double, val equationOfTime: Double)

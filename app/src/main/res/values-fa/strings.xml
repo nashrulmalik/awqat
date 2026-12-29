@@ -130,4 +130,8 @@
     <string name="theme">پوسته</string>
     <string name="theme_light">روشن</string>
     <string name="theme_dark">تیره</string>
+    <string name="sunrise_short">طلوع</string>
+    <string name="dhuha">ضحی</string>
+    <string name="dhuha_desc">وقتی خورشید ۴٫۵° بالا بیاید آغاز می‌شود.</string>
+    <string name="widget_times">زمان‌های بیشتر در ابزارک</string>
 </resources>

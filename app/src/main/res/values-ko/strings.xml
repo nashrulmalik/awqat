@@ -130,4 +130,8 @@
     <string name="theme">테마</string>
     <string name="theme_light">라이트</string>
     <string name="theme_dark">다크</string>
+    <string name="sunrise_short">일출</string>
+    <string name="dhuha">두하</string>
+    <string name="dhuha_desc">태양 고도가 4.5°가 되면 시작됩니다.</string>
+    <string name="widget_times">위젯에 추가할 시간</string>
 </resources>

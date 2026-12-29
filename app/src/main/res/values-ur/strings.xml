@@ -130,4 +130,8 @@
     <string name="theme">تھیم</string>
     <string name="theme_light">ہلکی</string>
     <string name="theme_dark">گہری</string>
+    <string name="sunrise_short">طلوع</string>
+    <string name="dhuha">چاشت</string>
+    <string name="dhuha_desc">سورج 4.5° بلند ہونے پر شروع ہوتا ہے۔</string>
+    <string name="widget_times">ویجیٹ پر اضافی اوقات</string>
 </resources>

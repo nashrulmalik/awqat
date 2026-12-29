@@ -130,4 +130,8 @@
     <string name="theme">テーマ</string>
     <string name="theme_light">ライト</string>
     <string name="theme_dark">ダーク</string>
+    <string name="sunrise_short">日の出</string>
+    <string name="dhuha">ドゥハー</string>
+    <string name="dhuha_desc">太陽の高度が4.5°になると始まります。</string>
+    <string name="widget_times">ウィジェットに追加する時刻</string>
 </resources>

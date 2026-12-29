@@ -198,22 +198,39 @@ fun SettingsScreen(settings: Settings, now: Instant, update: ((Settings) -> Sett
             },
         ) { Text(stringResource(R.string.hijri_date)) }
 
-        Spacer(Modifier.height(16.dp))
+        Header(R.string.widget_times)
         val widgets = remember { AppWidgetManager.getInstance(context) }
-        val rows = if (widgets?.isRequestPinAppWidgetSupported == true) 4 else 3
+        val canAdd = widgets?.isRequestPinAppWidgetSupported == true
+        val widgetRows = if (canAdd) 3 else 2
+        SegmentedListItem(
+            checked = settings.widgetSunrise,
+            onCheckedChange = { on -> update { it.copy(widgetSunrise = on) } },
+            shapes = ListItemDefaults.segmentedShapes(0, widgetRows), colors = rowColors(),
+            trailingContent = { Switch(settings.widgetSunrise, null) },
+            verticalAlignment = Alignment.CenterVertically,
+        ) { Text(stringResource(R.string.sunrise)) }
+        SegmentedListItem(
+            checked = settings.widgetDhuha,
+            onCheckedChange = { on -> update { it.copy(widgetDhuha = on) } },
+            shapes = ListItemDefaults.segmentedShapes(1, widgetRows), colors = rowColors(),
+            supportingContent = { Text(stringResource(R.string.dhuha_desc)) },
+            trailingContent = { Switch(settings.widgetDhuha, null) },
+        ) { Text(stringResource(R.string.dhuha)) }
+        if (canAdd) {
+            Row1(stringResource(R.string.add_widget), null, 2, widgetRows) {
+                widgets.requestPinAppWidget(ComponentName(context, PrayerWidget::class.java), null, null)
+            }
+        }
+
+        Spacer(Modifier.height(16.dp))
         val tag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
         Row1(
             stringResource(R.string.language),
             if (tag.isEmpty()) stringResource(R.string.system_default) else nativeName(formats.locale.toLanguageTag()),
-            0, rows,
+            0, 3,
         ) { dialog = Dialog.LANGUAGE }
-        Row1(stringResource(R.string.theme), stringResource(settings.theme.nameRes()), 1, rows) { dialog = Dialog.THEME }
-        if (rows == 4) {
-            Row1(stringResource(R.string.add_widget), null, 2, 4) {
-                widgets.requestPinAppWidget(ComponentName(context, PrayerWidget::class.java), null, null)
-            }
-        }
-        Row1(stringResource(R.string.privacy_policy), null, rows - 1, rows) { dialog = Dialog.PRIVACY }
+        Row1(stringResource(R.string.theme), stringResource(settings.theme.nameRes()), 1, 3) { dialog = Dialog.THEME }
+        Row1(stringResource(R.string.privacy_policy), null, 2, 3) { dialog = Dialog.PRIVACY }
     }
 
     val close = { dialog = null }

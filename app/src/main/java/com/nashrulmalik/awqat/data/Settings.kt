@@ -56,6 +56,9 @@ data class Settings(
     /** The phone's time zone when the place was chosen; another one now means the user has travelled. */
     val phoneZone: String? = null,
     val theme: ThemeChoice = ThemeChoice.SYSTEM,
+    /** Which times the widget shows besides the five prayers. */
+    val widgetSunrise: Boolean = false,
+    val widgetDhuha: Boolean = false,
 ) {
     /** Elsewhere the word is unknown or, as in Turkey, means the start of Fajr itself. */
     val hasImsak get() = place.country in IMSAK_COUNTRIES
@@ -132,6 +135,8 @@ class SettingsStore private constructor(context: Context) {
                 legend = p.getBoolean("legend", true),
                 phoneZone = p.getString("phoneZone", null),
                 theme = p.enum<ThemeChoice>("theme") ?: ThemeChoice.SYSTEM,
+                widgetSunrise = p.getBoolean("widgetSunrise", false),
+                widgetDhuha = p.getBoolean("widgetDhuha", false),
             )
         }
 
@@ -158,6 +163,8 @@ class SettingsStore private constructor(context: Context) {
             putBoolean("legend", s.legend)
             putString("phoneZone", s.phoneZone)
             putString("theme", s.theme.name)
+            putBoolean("widgetSunrise", s.widgetSunrise)
+            putBoolean("widgetDhuha", s.widgetDhuha)
             putBoolean("autoSilent", s.autoSilent)
             putString("silentMode", s.silentMode.name)
             putInt("silentMinutes", s.silentMinutes)

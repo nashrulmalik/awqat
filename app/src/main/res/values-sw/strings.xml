@@ -130,4 +130,8 @@
     <string name="theme">Mandhari</string>
     <string name="theme_light">Mwanga</string>
     <string name="theme_dark">Giza</string>
+    <string name="sunrise_short">Macheo</string>
+    <string name="dhuha">Dhuha</string>
+    <string name="dhuha_desc">Huanza jua likifika nyuzi 4.5° juu.</string>
+    <string name="widget_times">Nyakati za ziada kwenye wijeti</string>
 </resources>

@@ -52,6 +52,31 @@ class PrayerCalculatorTest {
         }
     }
 
+    /** The sun is 4.5° high when it is as far from noon as adhan2 has it for a twilight angle of -4.5°. */
+    @Test
+    fun dhuhaBeginsWhenTheSunIsASpearHigh() {
+        val plain = yogyakarta.copy(method = Method.MWL)
+        for (i in 0L until 365L) {
+            val date = LocalDate.of(2027, 1, 1).plusDays(i)
+            val day = PrayerCalculator.compute(date, plain)
+            val ref = PrayerTimes(
+                Coordinates(plain.latitude, plain.longitude), DateComponents(date.year, date.monthValue, date.dayOfMonth),
+                CalculationParameters(fajrAngle = -4.5, ishaAngle = 17.0, highLatitudeRule = HighLatitudeRule.MIDDLE_OF_THE_NIGHT),
+            )
+            val diff = day.dhuha!!.epochSecond - ref.fajr.toEpochMilliseconds() / 1000
+            assertTrue("$date differs by ${diff}s", abs(diff) <= 60)
+        }
+        val date = LocalDate.of(2027, 1, 7)
+        val kemenag = PrayerCalculator.compute(date, yogyakarta)
+        assertTrue(kemenag.dhuha!! > PrayerCalculator.compute(date, plain).dhuha!!)
+        // It moves with a correction of sunrise.
+        val moved = PrayerCalculator.compute(date, yogyakarta.copy(offsets = mapOf(Prayer.SUNRISE to 3)))
+        assertEquals(kemenag.dhuha!!.plusSeconds(180), moved.dhuha)
+        // In Reykjavik's midwinter the sun rises but never gets that high.
+        val north = CalcParams(64.15, -21.94, ZoneId.of("Atlantic/Reykjavik"), Method.MWL)
+        assertEquals(null, PrayerCalculator.compute(LocalDate.of(2027, 12, 21), north).dhuha)
+    }
+
     @Test
     fun timesStayOrderedAndOnTheirDateEverywhere() {
         val zones = mapOf(
@@ -68,6 +93,7 @@ class PrayerCalculatorTest {
             Prayer.entries.zipWithNext { a, b ->
                 assertTrue("$zone $date $a<$b", day.instant(a) < day.instant(b))
             }
+            day.dhuha?.let { assertTrue(it > day.instant(Prayer.SUNRISE) && it < day.instant(Prayer.DHUHR)) }
         }
     }
 

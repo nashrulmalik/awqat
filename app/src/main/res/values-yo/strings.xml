@@ -130,4 +130,8 @@
     <string name="theme">Àwọ̀ ìrísí</string>
     <string name="theme_light">Mímọ́lẹ̀</string>
     <string name="theme_dark">Dúdú</string>
+    <string name="sunrise_short">Ìlà</string>
+    <string name="dhuha">Dúhà</string>
+    <string name="dhuha_desc">Ó bẹ̀rẹ̀ nígbà tí oòrùn bá ga ní 4.5°.</string>
+    <string name="widget_times">Àfikún àkókò lórí wíjẹ́ẹ̀tì</string>
 </resources>

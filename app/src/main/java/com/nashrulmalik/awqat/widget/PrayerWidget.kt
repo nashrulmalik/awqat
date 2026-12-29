@@ -33,7 +33,8 @@ import java.time.Instant
 
 /**
  * The 4x1 widget: place and date, a box with the five times, and a bar that runs out until the next prayer.
- * During Fajr it runs out until sunrise. The box stays the day's timetable, so it then highlights Fajr.
+ * The user can add sunrise and Dhuha. During Fajr the bar runs out until sunrise, and the box then highlights
+ * Fajr if it does not show sunrise.
  * In a taller widget the text is larger. Where the launcher's row is too low for the bar, the countdown moves next to the prayer's name.
  */
 class PrayerWidget : AppWidgetProvider() {
@@ -55,8 +56,8 @@ class PrayerWidget : AppWidgetProvider() {
         private const val ROW_WIDTH = 270f
         private const val MAX_SCALE = 2.2f
 
-        /** What styles.xml says: the cells' share of the box, its padding and theirs, and both rows around it. */
-        private const val CELLS = 5.25f
+        /** What styles.xml says: how much wider the next cell is, the box's padding and theirs, and both rows around it. */
+        private const val NEXT_EXTRA = 0.25f
         private const val PADDING = 4
         private const val CELL_PADDING = 3
         private const val LINE_PADDING = 16
@@ -79,12 +80,25 @@ class PrayerWidget : AppWidgetProvider() {
         fun nextChange(settings: Settings, now: Instant): Instant {
             val schedule = settings.schedule
             val midnight = schedule.today(now).plusDays(1).atStartOfDay(settings.place.zone).toInstant()
-            val from = schedule.previous(now).at
-            val next = schedule.next(now).at
+            val (from, next) = span(settings, now)
             val step = (Duration.between(from, next).seconds / BAR_STEPS).coerceAtLeast(60)
             val tick = from.plusSeconds((Duration.between(from, now).seconds / step + 1) * step)
             return minOf(tick, next, midnight)
         }
+
+        /** What the bar runs from and to. Dhuha counts only if the widget shows it. */
+        private fun span(settings: Settings, now: Instant): Pair<Instant, Instant> {
+            val from = settings.schedule.previous(now).at
+            val next = settings.schedule.next(now)
+            val dhuha = next.day.dhuha.takeIf { settings.widgetDhuha && next.prayer == Prayer.DHUHR }
+            return when {
+                dhuha == null -> from to next.at
+                now < dhuha -> from to dhuha
+                else -> dhuha to next.at
+            }
+        }
+
+        private class Cell(val name: String, val time: String, val at: Instant)
 
         fun update(context: Context, now: Instant) {
             val ids = ids(context)
@@ -133,9 +147,11 @@ class PrayerWidget : AppWidgetProvider() {
         private class TextSizes(val name: Float, val time: Float, val list: Boolean)
 
         /** Limited by the width or by the height of the box; whichever arrangement allows clearly larger text wins. */
-        private fun textSizes(names: List<String>, times: List<String>, size: SizeF, scale: Float): TextSizes {
+        private fun textSizes(cells: List<Cell>, size: SizeF, scale: Float): TextSizes {
+            val names = cells.map { it.name }
+            val times = cells.map { it.time }
             val height = size.height - ROWS * scale - 2 * PADDING
-            val cell = ((size.width - 2 * PADDING) / CELLS - 2 * CELL_PADDING) * 0.96f
+            val cell = ((size.width - 2 * PADDING) / (cells.size + NEXT_EXTRA) - 2 * CELL_PADDING) * 0.96f
             val time = minOf(fit(times, TIME_FONT, cell), height * 0.45f)
             val line = (size.width - 2 * PADDING - 2 * LINE_PADDING) * 0.94f
             val lineTime = minOf(fit(times, TIME_FONT, line * 0.45f), height / names.size * 0.62f)
@@ -153,13 +169,22 @@ class PrayerWidget : AppWidgetProvider() {
             val settings = SettingsStore.get(context).flow.value
             val schedule = settings.schedule
             // After Isha this is already tomorrow's day.
-            val next = schedule.next(now)
-            val cells = Prayer.obligatory.map { prayer ->
-                val name = if (schedule.isJumuah(prayer, next.day.date)) R.string.jumuah else prayer.nameRes()
-                val time = next.day.instant(prayer).atZone(next.day.zone).toLocalTime()
-                Triple(prayer, text.getString(name), formats.shortTime(time))
+            val day = schedule.next(now).day
+            val (from, until) = span(settings, now)
+            fun cell(name: Int, at: Instant) =
+                Cell(text.getString(name), formats.shortTime(at.atZone(day.zone).toLocalTime()), at)
+            fun cell(prayer: Prayer) =
+                cell(if (schedule.isJumuah(prayer, day.date)) R.string.jumuah else prayer.nameRes(), day.instant(prayer))
+            val cells = buildList {
+                add(cell(Prayer.FAJR))
+                if (settings.widgetSunrise) add(cell(R.string.sunrise_short, day.instant(Prayer.SUNRISE)))
+                if (settings.widgetDhuha) day.dhuha?.let { add(cell(R.string.dhuha, it)) }
+                for (prayer in Prayer.obligatory - Prayer.FAJR) add(cell(prayer))
             }
-            val large = if (size == null || scale == null) null else textSizes(cells.map { it.second }, cells.map { it.third }, size, scale)
+            // Only sunrise can be missing from the box.
+            val target = cells.firstOrNull { it.at == until }
+            val highlighted = target ?: cells.first()
+            val large = if (size == null || scale == null) null else textSizes(cells, size, scale)
             val row = RemoteViews(context.packageName, if (large?.list == true) R.layout.widget_list else R.layout.widget)
             val lightWallpaper = wallpaperIsLight(context)
             val headerLayout = if (lightWallpaper) R.layout.widget_header_dark else R.layout.widget_header
@@ -171,17 +196,17 @@ class PrayerWidget : AppWidgetProvider() {
             row.addView(R.id.header, header)
             row.removeAllViews(android.R.id.background)
             // The launcher counts down by itself. Only the bar needs redrawing.
-            val end = SystemClock.elapsedRealtime() + Duration.between(now, next.at).toMillis()
+            val end = SystemClock.elapsedRealtime() + Duration.between(now, until).toMillis()
             row.removeAllViews(R.id.footer)
             if (bar) {
-                val from = schedule.previous(now).at
-                val left = Duration.between(now, next.at).seconds * 1000 / Duration.between(from, next.at).seconds
+                val left = Duration.between(now, until).seconds * 1000 / Duration.between(from, until).seconds
                 val footer = RemoteViews(
                     context.packageName, if (lightWallpaper) R.layout.widget_footer_dark else R.layout.widget_footer,
                 )
                 footer.setProgressBar(R.id.remaining, 1000, left.toInt(), false)
-                val nextName = if (schedule.isJumuah(next.prayer, next.day.date)) R.string.jumuah else next.prayer.nameRes()
-                footer.setTextViewText(R.id.target, text.getString(R.string.countdown_to, text.getString(nextName)))
+                val toSunrise = until == day.instant(Prayer.SUNRISE)
+                val targetName = if (target == null || toSunrise) text.getString(R.string.sunrise) else target.name
+                footer.setTextViewText(R.id.target, text.getString(R.string.countdown_to, targetName))
                 footer.setChronometerCountDown(R.id.countdown, true)
                 footer.setChronometer(R.id.countdown, end, null, true)
                 if (scale != null) {
@@ -190,23 +215,23 @@ class PrayerWidget : AppWidgetProvider() {
                 }
                 row.addView(R.id.footer, footer)
             }
-            val highlighted = if (next.prayer == Prayer.SUNRISE) Prayer.FAJR else next.prayer
-            for ((prayer, name, time) in cells) {
-                val countdownHere = prayer == highlighted && !bar
+            for (c in cells) {
+                val here = c === highlighted
+                val countdownHere = here && !bar
                 val layout = when {
                     countdownHere -> R.layout.widget_cell_next_countdown
-                    large == null -> if (prayer == highlighted) R.layout.widget_cell_next else R.layout.widget_cell
-                    large.list -> if (prayer == highlighted) R.layout.widget_line_next else R.layout.widget_line
-                    else -> if (prayer == highlighted) R.layout.widget_cell_next_large else R.layout.widget_cell_large
+                    large == null -> if (here) R.layout.widget_cell_next else R.layout.widget_cell
+                    large.list -> if (here) R.layout.widget_line_next else R.layout.widget_line
+                    else -> if (here) R.layout.widget_cell_next_large else R.layout.widget_cell_large
                 }
                 val cell = RemoteViews(context.packageName, layout)
                 if (countdownHere) {
                     cell.setChronometerCountDown(R.id.countdown, true)
-                    cell.setChronometer(R.id.countdown, end, "$name · %s", true)
+                    cell.setChronometer(R.id.countdown, end, "${c.name} · %s", true)
                 } else {
-                    cell.setTextViewText(R.id.name, name)
+                    cell.setTextViewText(R.id.name, c.name)
                 }
-                cell.setTextViewText(R.id.time, time)
+                cell.setTextViewText(R.id.time, c.time)
                 if (large != null) {
                     cell.setTextViewTextSize(R.id.time, TypedValue.COMPLEX_UNIT_DIP, large.time)
                     cell.setTextViewTextSize(R.id.name, TypedValue.COMPLEX_UNIT_DIP, large.name)

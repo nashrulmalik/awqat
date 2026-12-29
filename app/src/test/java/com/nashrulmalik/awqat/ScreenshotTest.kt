@@ -514,13 +514,13 @@ class ScreenshotTest {
     @Test @Config(qualifiers = "in-w392dp-h750dp-xhdpi")
     fun qiblaWithoutCompass() = shoot("qibla_none", Tab.QIBLA)
 
-    private fun widget(name: String, wDp: Int, hDp: Int, bar: Boolean = true, hour: Int = 10, check: (View) -> Unit = {}) {
-        settings()
+    private fun widget(name: String, wDp: Int, hDp: Int, bar: Boolean = true, hour: Int = 10, extras: Boolean = false, check: (View) -> Unit = {}) {
+        settings { it.copy(widgetSunrise = extras, widgetDhuha = extras) }
         val now = LocalDate.of(2027, 1, 7).atTime(hour, 0).atZone(ZoneId.of("Asia/Jakarta")).toInstant()
         val density = context.resources.displayMetrics.density
         val parent = FrameLayout(compose.activity)
         val view = PrayerWidget.build(context, now, bar, SizeF(wDp.toFloat(), hDp.toFloat())).apply(compose.activity, parent) as ViewGroup
-        assertEquals(5, view.findViewById<ViewGroup>(android.R.id.background).childCount)
+        assertEquals(if (extras) 7 else 5, view.findViewById<ViewGroup>(android.R.id.background).childCount)
         val countdown = view.findViewById<Chronometer>(R.id.countdown)
         countdown.base = countdown.base // what the first tick does once the view is on screen
         assertTrue(countdown.isCountDown)
@@ -671,9 +671,9 @@ class ScreenshotTest {
     fun widgetLargeFont() = widget("widget_font", 340, 70)
 
     /** The text of a taller widget is larger, equally in each cell, and nothing is cut off. */
-    private fun grown(name: String, w: Int, h: Int, times: Float, info: Float = times) = widget(name, w, h) { view ->
+    private fun grown(name: String, w: Int, h: Int, times: Float, info: Float = times, extras: Boolean = false) = widget(name, w, h, extras = extras) { view ->
         val density = context.resources.displayMetrics.density
-        val cells = view.findViewById<ViewGroup>(android.R.id.background).let { box -> (0 until 5).map { i -> box.getChildAt(i) } }
+        val cells = view.findViewById<ViewGroup>(android.R.id.background).let { box -> (0 until box.childCount).map { i -> box.getChildAt(i) } }
         val sizes = cells.map { it.findViewById<TextView>(R.id.time).textSize / density }.distinct()
         assertEquals(1, sizes.size)
         assertTrue("$sizes", sizes.single() >= 20 * times)
@@ -716,6 +716,63 @@ class ScreenshotTest {
             putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 300)
         },
     )
+
+    @Test fun widgetExtrasInOneRow() = widget("widget_extra_row", 360, 100, extras = true)
+    @Test fun widgetExtrasLow() = widget("widget_extra_low", 340, 50, bar = false, extras = true)
+    @Test fun widgetExtrasTwoRows() = grown("widget_extra_two", 360, 200, 0.75f, 1.3f, extras = true)
+    @Test fun widgetExtrasThreeRows() = grown("widget_extra_list", 360, 320, 1f, 1.3f, extras = true)
+    @Test fun widgetExtrasTablet() = grown("widget_extra_tablet", 700, 240, 1.5f, extras = true)
+    @Test @Config(qualifiers = "de-xhdpi") fun widgetExtrasGerman() = widget("widget_extra_de", 360, 100, extras = true) {
+        val box = it.findViewById<ViewGroup>(android.R.id.background)
+        val sizes = (0 until box.childCount).map { i -> box.getChildAt(i).findViewById<TextView>(R.id.name).textSize }
+        assertTrue("$sizes", sizes.min() > 0.7f * sizes.max())
+    }
+
+    @Test @Config(qualifiers = "fr-xhdpi") fun widgetExtrasFrench() = grown("widget_extra_fr", 360, 320, 1f, 1.3f, extras = true)
+
+    /** The bar and the highlight stop at each time that the widget shows. */
+    @Test
+    fun widgetCountsDownToTheExtrasItShows() {
+        settings()
+        val store = SettingsStore.get(context)
+        val day = store.flow.value.schedule.day(LocalDate.of(2027, 1, 7))
+        fun at(p: Prayer) = day.instant(p)
+        val dhuha = day.dhuha!!
+        fun check(now: Instant, sunrise: Boolean, dhuhaShown: Boolean, highlighted: Int, target: Int, end: Instant) {
+            store.update { it.copy(widgetSunrise = sunrise, widgetDhuha = dhuhaShown) }
+            val view = PrayerWidget.build(context, now, bar = true).apply(compose.activity, null)
+            val box = view.findViewById<ViewGroup>(android.R.id.background)
+            val marked = (0 until box.childCount).map { i -> box.getChildAt(i) }.single { it.background != null }
+            assertEquals(context.getString(highlighted), marked.findViewById<TextView>(R.id.name).text.toString())
+            val name = context.getString(R.string.countdown_to, context.getString(target))
+            assertEquals(name, view.findViewById<TextView>(R.id.target).text.toString())
+            assertEquals(end, PrayerWidget.nextChange(store.flow.value, end.minusSeconds(20)))
+        }
+        val fajr = at(Prayer.FAJR).plusSeconds(600)
+        val risen = at(Prayer.SUNRISE).plusSeconds(60)
+        val later = dhuha.plusSeconds(60)
+        check(fajr, true, true, R.string.sunrise, R.string.sunrise, at(Prayer.SUNRISE))
+        check(fajr, false, true, R.string.fajr, R.string.sunrise, at(Prayer.SUNRISE))
+        check(risen, true, true, R.string.dhuha, R.string.dhuha, dhuha)
+        check(risen, true, false, R.string.dhuhr, R.string.dhuhr, at(Prayer.DHUHR))
+        check(later, true, true, R.string.dhuhr, R.string.dhuhr, at(Prayer.DHUHR))
+        // The bar is full again right after each of them.
+        val bar = PrayerWidget.build(context, dhuha, bar = true).apply(compose.activity, null)
+            .findViewById<ProgressBar>(R.id.remaining)
+        assertEquals(1000, bar.progress)
+    }
+
+    @Test
+    fun widgetExtrasAreSwitchedOnInSettings() {
+        settings()
+        compose.setContent { AwqatTheme { AwqatRoot(Tab.SETTINGS) } }
+        compose.onNodeWithText(context.getString(R.string.sunrise)).performScrollTo().performClick()
+        compose.onNodeWithText(context.getString(R.string.dhuha)).performScrollTo().performClick()
+        compose.waitForIdle()
+        val s = SettingsStore.get(context).flow.value
+        assertTrue(s.widgetSunrise && s.widgetDhuha)
+        save("settings_widget", draw(compose.activity.window.decorView))
+    }
 
     @Test fun widgetTwoRows() = grown("widget_grown_phone", 360, 200, 1.1f, 1.3f)
     @Test fun widgetThreeRowsNarrow() = grown("widget_grown_narrow", 300, 300, 1.3f, 1.1f)

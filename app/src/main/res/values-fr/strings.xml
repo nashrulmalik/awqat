@@ -130,4 +130,8 @@
     <string name="theme">Thème</string>
     <string name="theme_light">Clair</string>
     <string name="theme_dark">Sombre</string>
+    <string name="sunrise_short">Lever</string>
+    <string name="dhuha">Duha</string>
+    <string name="dhuha_desc">Commence quand le soleil est à 4,5° de hauteur.</string>
+    <string name="widget_times">Heures supplémentaires dans le widget</string>
 </resources>

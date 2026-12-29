@@ -130,4 +130,8 @@
     <string name="theme">Tema</string>
     <string name="theme_light">Cerah</string>
     <string name="theme_dark">Gelap</string>
+    <string name="sunrise_short">Syuruk</string>
+    <string name="dhuha">Dhuha</string>
+    <string name="dhuha_desc">Bermula apabila matahari setinggi 4.5°.</string>
+    <string name="widget_times">Waktu tambahan pada widget</string>
 </resources>
