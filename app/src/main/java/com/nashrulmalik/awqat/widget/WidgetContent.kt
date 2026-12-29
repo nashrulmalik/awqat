@@ -149,6 +149,16 @@ internal fun defaultOptions(context: Context) = WidgetOptions(SettingsStore.get(
 internal fun RemoteViews.setDirection(rtl: Boolean) =
     setInt(android.R.id.background, "setLayoutDirection", if (rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR)
 
+/**
+ * The launcher keeps the views of a layout that it already shows, with all that an earlier drawing did to them: what was
+ * hidden stays so, and a ring keeps its size, since an image does not notice a new maximum width. Views inside another
+ * layout are made anew.
+ */
+internal fun RemoteViews.fresh(context: Context) = RemoteViews(context.packageName, R.layout.fresh).also {
+    it.removeAllViews(R.id.root)
+    it.addView(R.id.root, this)
+}
+
 internal fun RemoteViews.openApp(context: Context, id: Int) = setOnClickPendingIntent(
     id, PendingIntent.getActivity(context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE),
 )

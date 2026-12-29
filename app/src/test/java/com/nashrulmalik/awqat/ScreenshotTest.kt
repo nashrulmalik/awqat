@@ -1277,6 +1277,44 @@ class ScreenshotTest {
         assertEquals(android.appwidget.AppWidgetProviderInfo.RESIZE_BOTH, resizable)
     }
 
+    /** The launcher first resizes what it has, and gets the drawing for the new size after that. */
+    @Test
+    fun widgetResizedLooksAsPlacedAtThatSize() {
+        settings()
+        val now = LocalDate.of(2027, 1, 7).atTime(10, 0).atZone(ZoneId.of("Asia/Jakarta")).toInstant()
+        val density = context.resources.displayMetrics.density
+        val wrong = mutableListOf<String>()
+        for (kind in WidgetKind.entries) {
+            fun drawing(size: SizeF, place: Boolean = true) = kind.preview(context, now, size, WidgetOptions(WidgetStyle.SEMI, true, false, place))
+            fun lay(view: View, size: SizeF) = repeat(2) {
+                val (w, h) = listOf(size.width, size.height).map { (it * density).toInt() }
+                view.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY))
+                view.layout(0, 0, w, h)
+            }
+            fun bounds(view: View): List<String> = listOf("${view.javaClass.simpleName} ${view.left} ${view.top} ${view.right} ${view.bottom}") +
+                ((view as? ViewGroup)?.let { g -> (0 until g.childCount).flatMap { bounds(g.getChildAt(it)) } } ?: emptyList())
+            val height = when (kind) { WidgetKind.DIAL -> 214f; WidgetKind.SUN -> 300f; else -> 90f }
+            val sizes = listOf(SizeF(356f, height), SizeF(240f, height), SizeF(356f, height), SizeF(356f, height * 0.8f), SizeF(356f, height))
+            val placed = drawing(sizes[0]).apply(context, FrameLayout(context))
+            lay(placed, sizes[0])
+            for ((step, size) in sizes.withIndex().drop(1)) {
+                lay(placed, size)
+                drawing(size).reapply(context, placed)
+                lay(placed, size)
+                val fresh = drawing(size).apply(context, FrameLayout(context)).also { lay(it, size) }
+                val differences = bounds(fresh).zip(bounds(placed)).filter { (a, b) -> a != b }
+                if (differences.isNotEmpty()) wrong += "$kind $step $size: ${differences.take(3)}"
+                if (kind == WidgetKind.DIAL && step == sizes.lastIndex) save("dial_resized", draw(placed))
+            }
+            // The same for what the user edits.
+            for (place in listOf(false, true)) drawing(sizes[0], place).reapply(context, placed)
+            lay(placed, sizes[0])
+            val fresh = drawing(sizes[0]).apply(context, FrameLayout(context)).also { lay(it, sizes[0]) }
+            if (bounds(fresh) != bounds(placed)) wrong += "$kind edited"
+        }
+        assertEquals(emptyList<String>(), wrong)
+    }
+
     @Test
     fun widgetTwoRowsKeepsThePrayersSideBySide() = widget("widget_two_rows", 360, 200) {
         val box = it.findViewById<ViewGroup>(android.R.id.background)

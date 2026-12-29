@@ -99,7 +99,7 @@ class DialWidget : AwqatWidget() {
             }
             views.setDirection(content.rtl)
             views.openApp(context, android.R.id.background)
-            return views
+            return views.fresh(context)
         }
     }
 }

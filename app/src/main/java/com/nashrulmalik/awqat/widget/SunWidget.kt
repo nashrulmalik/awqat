@@ -117,7 +117,7 @@ class SunWidget : AwqatWidget() {
             }
             views.setDirection(content.rtl)
             views.openApp(context, android.R.id.background)
-            return views
+            return views.fresh(context)
         }
 
         /** Three layers, since each has a colour of its own, which the layout sets. */
