@@ -8,12 +8,16 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.Paint
+import android.graphics.Typeface
 import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
 import android.util.SizeF
+import android.util.TypedValue
 import android.widget.RemoteViews
 import androidx.core.content.ContextCompat
+import androidx.core.os.BundleCompat
 import com.nashrulmalik.awqat.MainActivity
 import com.nashrulmalik.awqat.R
 import com.nashrulmalik.awqat.core.Prayer
@@ -30,7 +34,7 @@ import java.time.Instant
 /**
  * The 4x1 widget: place and date, a box with the five times, and a bar that runs out until the next prayer.
  * During Fajr it runs out until sunrise. The box stays the day's timetable, so it then highlights Fajr.
- * Where the launcher's row is too low for the bar, the countdown moves next to the prayer's name.
+ * In a taller widget the text is larger. Where the launcher's row is too low for the bar, the countdown moves next to the prayer's name.
  */
 class PrayerWidget : AppWidgetProvider() {
     // Also schedules the alarm that moves the highlight.
@@ -45,6 +49,23 @@ class PrayerWidget : AppWidgetProvider() {
 
         /** The bar moves in this many steps, but at most once a minute. */
         private const val BAR_STEPS = 120
+
+        /** From this size on, in dp, the widget is more than one row and its text grows with it. */
+        private const val ROW_HEIGHT = 125f
+        private const val ROW_WIDTH = 270f
+        private const val MAX_SCALE = 2.2f
+
+        /** What styles.xml says: the cells' share of the box, its padding and theirs, and both rows around it. */
+        private const val CELLS = 5.25f
+        private const val PADDING = 4
+        private const val CELL_PADDING = 3
+        private const val LINE_PADDING = 16
+        private const val ROWS = 37
+        private const val NAME_FONT = "sans-serif"
+        private const val TIME_FONT = "sans-serif-medium"
+
+        /** As many as Android accepts. */
+        private const val MAX_SIZES = 16
 
         private fun ids(context: Context): IntArray {
             if (!isUnlocked(context)) return IntArray(0) // Android refuses the question until then
@@ -69,19 +90,34 @@ class PrayerWidget : AppWidgetProvider() {
             val ids = ids(context)
             if (ids.isEmpty()) return
             val manager = AppWidgetManager.getInstance(context)
-            val low = build(context, now, bar = false)
-            val full = build(context, now, bar = true)
+            for (id in ids) manager.updateAppWidget(id, views(context, now, manager.getAppWidgetOptions(id)))
+        }
+
+        /** One layout for each size in which the launcher shows the widget, such as portrait and landscape. */
+        private fun views(context: Context, now: Instant, options: Bundle): RemoteViews {
+            fun fitting(size: SizeF) = build(context, now, bar = size.height >= BAR_HEIGHT, size)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                // The launcher picks the largest one that fits.
-                val sizes = mapOf(SizeF(100f, 40f) to low, SizeF(100f, BAR_HEIGHT.toFloat()) to full)
-                manager.updateAppWidget(ids, RemoteViews(sizes))
-            } else {
-                for (id in ids) {
-                    // The maximum height is the one in portrait.
-                    val height = manager.getAppWidgetOptions(id).getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT)
-                    manager.updateAppWidget(id, if (height >= BAR_HEIGHT) full else low)
-                }
+                val sizes = BundleCompat.getParcelableArrayList(options, AppWidgetManager.OPTION_APPWIDGET_SIZES, SizeF::class.java)
+                    .orEmpty().distinct().take(MAX_SIZES)
+                if (sizes.isNotEmpty()) return RemoteViews(sizes.associateWith(::fitting))
             }
+            fun size(width: String, height: String) = SizeF(options.getInt(width).toFloat(), options.getInt(height).toFloat())
+            val landscape = size(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT)
+            val portrait = size(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && (portrait.width <= 0 || portrait.height <= 0)) {
+                // The launcher has not told any size. It picks the largest one that fits.
+                return RemoteViews(listOf(SizeF(100f, 40f), SizeF(100f, BAR_HEIGHT.toFloat())).associateWith(::fitting))
+            }
+            return RemoteViews(fitting(landscape), fitting(portrait))
+        }
+
+        /** How much larger than in one row the text above and below the box is. */
+        private fun scale(size: SizeF) = minOf(size.height / ROW_HEIGHT, size.width / ROW_WIDTH).coerceIn(1f, MAX_SCALE)
+
+        /** The largest text size, in dp, at which each of [texts] is at most [width] dp wide. */
+        private fun fit(texts: List<String>, font: String, width: Float): Float {
+            val paint = Paint().apply { typeface = Typeface.create(font, Typeface.NORMAL); textSize = 100f }
+            return width / texts.maxOf(paint::measureText) * 100f
         }
 
         /** The same hint launchers use to choose the colour of icon labels. */
@@ -93,19 +129,44 @@ class PrayerWidget : AppWidgetProvider() {
             return colors.colorHints and WallpaperColors.HINT_SUPPORTS_DARK_TEXT != 0
         }
 
-        fun build(context: Context, now: Instant, bar: Boolean): RemoteViews {
+        /** In dp, the same for all prayers. With [list] they are below each other instead of side by side. */
+        private class TextSizes(val name: Float, val time: Float, val list: Boolean)
+
+        /** Limited by the width or by the height of the box; whichever arrangement allows clearly larger text wins. */
+        private fun textSizes(names: List<String>, times: List<String>, size: SizeF, scale: Float): TextSizes {
+            val height = size.height - ROWS * scale - 2 * PADDING
+            val cell = ((size.width - 2 * PADDING) / CELLS - 2 * CELL_PADDING) * 0.96f
+            val time = minOf(fit(times, TIME_FONT, cell), height * 0.45f)
+            val line = (size.width - 2 * PADDING - 2 * LINE_PADDING) * 0.94f
+            val lineTime = minOf(fit(times, TIME_FONT, line * 0.45f), height / names.size * 0.62f)
+            if (lineTime > time * 1.1f) {
+                return TextSizes(minOf(fit(names, NAME_FONT, line * 0.55f), lineTime * 0.8f), lineTime, list = true)
+            }
+            return TextSizes(minOf(fit(names, NAME_FONT, cell), time * 0.65f), time, list = false)
+        }
+
+        /** [size] is in dp; without it, or up to one row high, the text has its normal size. */
+        fun build(context: Context, now: Instant, bar: Boolean, size: SizeF? = null): RemoteViews {
+            val scale = size?.takeIf { bar && it.height > ROW_HEIGHT }?.let(::scale)
             val text = ContextCompat.getContextForLanguage(context)
             val formats = Formats(text)
             val settings = SettingsStore.get(context).flow.value
             val schedule = settings.schedule
             // After Isha this is already tomorrow's day.
             val next = schedule.next(now)
-            val row = RemoteViews(context.packageName, R.layout.widget)
+            val cells = Prayer.obligatory.map { prayer ->
+                val name = if (schedule.isJumuah(prayer, next.day.date)) R.string.jumuah else prayer.nameRes()
+                val time = next.day.instant(prayer).atZone(next.day.zone).toLocalTime()
+                Triple(prayer, text.getString(name), formats.shortTime(time))
+            }
+            val large = if (size == null || scale == null) null else textSizes(cells.map { it.second }, cells.map { it.third }, size, scale)
+            val row = RemoteViews(context.packageName, if (large?.list == true) R.layout.widget_list else R.layout.widget)
             val lightWallpaper = wallpaperIsLight(context)
             val headerLayout = if (lightWallpaper) R.layout.widget_header_dark else R.layout.widget_header
             val header = RemoteViews(context.packageName, headerLayout)
             header.setTextViewText(R.id.place, settings.place.nameIn(formats.locale))
             header.setTextViewText(R.id.date, formats.weekday(schedule.today(now)))
+            if (scale != null) header.enlarge(scale, R.id.header_row, 19, listOf(R.id.place, R.id.date), listOf(R.id.place_icon, R.id.date_icon))
             row.removeAllViews(R.id.header)
             row.addView(R.id.header, header)
             row.removeAllViews(android.R.id.background)
@@ -123,26 +184,33 @@ class PrayerWidget : AppWidgetProvider() {
                 footer.setTextViewText(R.id.target, text.getString(R.string.countdown_to, text.getString(nextName)))
                 footer.setChronometerCountDown(R.id.countdown, true)
                 footer.setChronometer(R.id.countdown, end, null, true)
+                if (scale != null) {
+                    footer.enlarge(scale, R.id.footer_row, 18, listOf(R.id.target, R.id.countdown))
+                    footer.setInt(R.id.target, "setMaxWidth", (size.width * 0.45f * context.resources.displayMetrics.density).toInt())
+                }
                 row.addView(R.id.footer, footer)
             }
             val highlighted = if (next.prayer == Prayer.SUNRISE) Prayer.FAJR else next.prayer
-            for (prayer in Prayer.obligatory) {
+            for ((prayer, name, time) in cells) {
                 val countdownHere = prayer == highlighted && !bar
                 val layout = when {
                     countdownHere -> R.layout.widget_cell_next_countdown
-                    prayer == highlighted -> R.layout.widget_cell_next
-                    else -> R.layout.widget_cell
+                    large == null -> if (prayer == highlighted) R.layout.widget_cell_next else R.layout.widget_cell
+                    large.list -> if (prayer == highlighted) R.layout.widget_line_next else R.layout.widget_line
+                    else -> if (prayer == highlighted) R.layout.widget_cell_next_large else R.layout.widget_cell_large
                 }
-                val name = if (schedule.isJumuah(prayer, next.day.date)) R.string.jumuah else prayer.nameRes()
-                val time = next.day.instant(prayer).atZone(next.day.zone).toLocalTime()
                 val cell = RemoteViews(context.packageName, layout)
                 if (countdownHere) {
                     cell.setChronometerCountDown(R.id.countdown, true)
-                    cell.setChronometer(R.id.countdown, end, text.getString(name) + " · %s", true)
+                    cell.setChronometer(R.id.countdown, end, "$name · %s", true)
                 } else {
-                    cell.setTextViewText(R.id.name, text.getString(name))
+                    cell.setTextViewText(R.id.name, name)
                 }
-                cell.setTextViewText(R.id.time, formats.shortTime(time))
+                cell.setTextViewText(R.id.time, time)
+                if (large != null) {
+                    cell.setTextViewTextSize(R.id.time, TypedValue.COMPLEX_UNIT_DIP, large.time)
+                    cell.setTextViewTextSize(R.id.name, TypedValue.COMPLEX_UNIT_DIP, large.name)
+                }
                 row.addView(android.R.id.background, cell)
             }
             row.setOnClickPendingIntent(
@@ -152,6 +220,17 @@ class PrayerWidget : AppWidgetProvider() {
                 ),
             )
             return row
+        }
+
+        /** Before Android 12 the height of a row is fixed, so its text keeps its size. */
+        private fun RemoteViews.enlarge(scale: Float, row: Int, height: Int, texts: List<Int>, icons: List<Int> = emptyList()) {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+            for (id in texts) setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_DIP, 12 * scale)
+            setViewLayoutHeight(row, height * scale, TypedValue.COMPLEX_UNIT_DIP)
+            for (id in icons) {
+                setViewLayoutWidth(id, 14 * scale, TypedValue.COMPLEX_UNIT_DIP)
+                setViewLayoutHeight(id, 14 * scale, TypedValue.COMPLEX_UNIT_DIP)
+            }
         }
     }
 }

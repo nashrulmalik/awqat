@@ -1,5 +1,7 @@
 package com.nashrulmalik.awqat
 
+import android.os.Bundle
+import android.appwidget.AppWidgetManager
 import android.Manifest
 import android.app.Application
 import android.app.WallpaperColors
@@ -7,6 +9,7 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
+import android.util.SizeF
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Chronometer
@@ -511,12 +514,12 @@ class ScreenshotTest {
     @Test @Config(qualifiers = "in-w392dp-h750dp-xhdpi")
     fun qiblaWithoutCompass() = shoot("qibla_none", Tab.QIBLA)
 
-    private fun widget(name: String, wDp: Int, hDp: Int, bar: Boolean = true, hour: Int = 10) {
+    private fun widget(name: String, wDp: Int, hDp: Int, bar: Boolean = true, hour: Int = 10, check: (View) -> Unit = {}) {
         settings()
         val now = LocalDate.of(2027, 1, 7).atTime(hour, 0).atZone(ZoneId.of("Asia/Jakarta")).toInstant()
         val density = context.resources.displayMetrics.density
         val parent = FrameLayout(compose.activity)
-        val view = PrayerWidget.build(context, now, bar).apply(compose.activity, parent) as ViewGroup
+        val view = PrayerWidget.build(context, now, bar, SizeF(wDp.toFloat(), hDp.toFloat())).apply(compose.activity, parent) as ViewGroup
         assertEquals(5, view.findViewById<ViewGroup>(android.R.id.background).childCount)
         val countdown = view.findViewById<Chronometer>(R.id.countdown)
         countdown.base = countdown.base // what the first tick does once the view is on screen
@@ -537,6 +540,7 @@ class ScreenshotTest {
         parent.addView(view)
         parent.layout(0, 0, w, h)
         save(name, draw(parent))
+        check(view)
     }
 
     @Test
@@ -665,6 +669,68 @@ class ScreenshotTest {
 
     @Test @Config(fontScale = 1.3f)
     fun widgetLargeFont() = widget("widget_font", 340, 70)
+
+    /** The text of a taller widget is larger, equally in each cell, and nothing is cut off. */
+    private fun grown(name: String, w: Int, h: Int, times: Float, info: Float = times) = widget(name, w, h) { view ->
+        val density = context.resources.displayMetrics.density
+        val cells = view.findViewById<ViewGroup>(android.R.id.background).let { box -> (0 until 5).map { i -> box.getChildAt(i) } }
+        val sizes = cells.map { it.findViewById<TextView>(R.id.time).textSize / density }.distinct()
+        assertEquals(1, sizes.size)
+        assertTrue("$sizes", sizes.single() >= 20 * times)
+        val place = view.findViewById<TextView>(R.id.place)
+        assertTrue("${place.textSize / density}", place.textSize / density >= 12 * info)
+        val texts = cells.flatMap { listOf<TextView>(it.findViewById(R.id.name), it.findViewById(R.id.time)) } +
+            listOf(R.id.place, R.id.date, R.id.target, R.id.countdown).map { view.findViewById<TextView>(it) }
+        for (t in texts) {
+            assertEquals("${t.text}", 0, t.layout.getEllipsisCount(0))
+            assertTrue("${t.text}", t.layout.getLineWidth(0) <= t.width && t.layout.height <= t.height)
+        }
+    }
+
+    /** What the launcher reports after the widget is resized, as a list of sizes or only as limits. */
+    private fun resized(options: Bundle) {
+        settings()
+        val manager = AppWidgetManager.getInstance(context)
+        val shadow = shadowOf(manager)
+        val id = shadow.createWidget(PrayerWidget::class.java, R.layout.widget)
+        fun size() = shadow.getViewFor(id).findViewById<TextView>(R.id.place).textSize / context.resources.displayMetrics.density
+        assertEquals(12f, size(), 0.1f)
+        manager.updateAppWidgetOptions(id, options)
+        PrayerWidget().onAppWidgetOptionsChanged(context, manager, id, options)
+        assertTrue("${size()}", size() > 20f)
+    }
+
+    @Test
+    fun widgetGrowsWhenResized() = resized(
+        Bundle().apply {
+            putParcelableArrayList(AppWidgetManager.OPTION_APPWIDGET_SIZES, arrayListOf(SizeF(700f, 240f), SizeF(600f, 240f)))
+        },
+    )
+
+    @Test
+    fun widgetGrowsWhenOnlyLimitsAreKnown() = resized(
+        Bundle().apply {
+            putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 600)
+            putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, 700)
+            putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 240)
+            putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 300)
+        },
+    )
+
+    @Test fun widgetTwoRows() = grown("widget_grown_phone", 360, 200, 1.1f, 1.3f)
+    @Test fun widgetThreeRowsNarrow() = grown("widget_grown_narrow", 300, 300, 1.3f, 1.1f)
+    @Test fun widgetThreeRows() = grown("widget_grown_list", 360, 320, 1.4f, 1.3f)
+    @Test @Config(qualifiers = "ta-xhdpi") fun widgetListTamil() = grown("widget_list_ta", 360, 320, 1.4f, 1.3f)
+    @Test fun widgetNarrowest() = widget("widget_narrowest", 180, 200)
+    @Test fun widgetTablet() = grown("widget_grown_tablet", 700, 240, 1.9f)
+    @Test @Config(qualifiers = "de-xhdpi") fun widgetGrownGerman() = grown("widget_grown_de", 360, 200, 1.1f, 1.3f)
+    @Test @Config(qualifiers = "ar-ldrtl-night-xhdpi") fun widgetGrownArabic() = grown("widget_grown_ar", 600, 240, 1.5f)
+    @Test @Config(sdk = [29]) fun widgetTabletOnAndroid10() = grown("widget_grown_29", 700, 240, 1.9f, 1f)
+
+    @Test
+    fun widgetInOneRowKeepsItsSize() = widget("widget_one_row", 360, 118) {
+        assertEquals(12f, it.findViewById<TextView>(R.id.place).textSize / context.resources.displayMetrics.density, 0.1f)
+    }
 
     @Test fun widgetLight() = widget("widget", 340, 70)
     @Test fun widgetSmall() = widget("widget_small", 250, 48, bar = false)

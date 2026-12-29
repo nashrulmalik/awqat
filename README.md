@@ -32,7 +32,7 @@ No ads, accounts or servers.
 - **Alarms** that follow a prayer, sunrise, imsak, the middle or the last third of the night, such as 30 minutes before
   Fajr, with chosen days and sound.
 - **Qibla**: a compass to the Kaaba from the chosen place, corrected to true north.
-- **4×1 widget**: place, date, five prayer times and a countdown bar that shrinks until the next prayer.
+- **4×1 widget**: place, date, five prayer times and a countdown bar that shrinks until the next prayer. Make it larger and the text grows with it.
 - **Auto silent** when a prayer starts, or at the pinned time, with the sound restored afterwards.
 - **21 languages**, including right-to-left layouts.
 

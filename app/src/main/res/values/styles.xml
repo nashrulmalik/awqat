@@ -10,8 +10,8 @@
         <item name="android:orientation">vertical</item>
     </style>
 
-    <!-- The rows above and below the box have a fixed height, and text in dp, because the widget cannot
-         grow: larger text there would leave no room for the prayer times.
+    <!-- The rows above and below the box have a fixed height, and text in dp, because one row is low:
+         larger text there would leave no room for the prayer times. PrayerWidget enlarges both in a taller widget.
          They lie directly on the wallpaper, so the text is light with a shadow, or dark on light wallpapers. -->
     <style name="WidgetHeader">
         <item name="android:layout_width">match_parent</item>
@@ -85,6 +85,24 @@
         <item name="android:padding">@dimen/widget_padding</item>
     </style>
 
+    <!-- In a high and narrow widget the prayers are below each other. -->
+    <style name="WidgetBox.List">
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="WidgetLine">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingHorizontal">16dp</item>
+    </style>
+
+    <style name="WidgetLine.Next">
+        <item name="android:background">@drawable/widget_next</item>
+    </style>
+
     <style name="WidgetCell">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">match_parent</item>
@@ -138,5 +156,30 @@
 
     <style name="WidgetTime.Next">
         <item name="android:textColor">@color/widget_on_next</item>
+    </style>
+
+    <!-- In a widget made taller than one row, PrayerWidget sets one text size for all the cells. -->
+    <style name="WidgetName.Large">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">0</item>
+        <item name="android:autoSizeTextType">none</item>
+    </style>
+
+    <style name="WidgetName.Next.Large">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">0</item>
+        <item name="android:autoSizeTextType">none</item>
+    </style>
+
+    <style name="WidgetTime.Large">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">0</item>
+        <item name="android:autoSizeTextType">none</item>
+    </style>
+
+    <style name="WidgetTime.Next.Large">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">0</item>
+        <item name="android:autoSizeTextType">none</item>
     </style>
 </resources>

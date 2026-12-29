@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/header_row"
     style="@style/WidgetHeader">
 
     <ImageView
+        android:id="@+id/place_icon"
         style="@style/WidgetIcon"
         android:src="@drawable/ic_location" />
 
@@ -14,6 +16,7 @@
         android:layout_weight="1" />
 
     <ImageView
+        android:id="@+id/date_icon"
         style="@style/WidgetIcon"
         android:src="@drawable/ic_calendar" />
 

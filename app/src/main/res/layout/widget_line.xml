@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/WidgetLine">
+
+    <TextView
+        android:id="@+id/name"
+        style="@style/WidgetName.Large"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:gravity="start" />
+
+    <TextView
+        android:id="@+id/time"
+        style="@style/WidgetTime.Large"
+        android:layout_width="wrap_content" />
+</LinearLayout>
