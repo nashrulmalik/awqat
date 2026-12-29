@@ -10,7 +10,7 @@ import com.nashrulmalik.awqat.R
 import com.nashrulmalik.awqat.data.WidgetOptions
 import java.time.Instant
 
-/** The 4x2 widget: a large ring that runs out in the last hour before the next time, beside a short list of the five times. */
+/** The 4x2 widget: a large ring that runs out in the last hour before the next time, beside a short list of the five times. Without the countdown only the list is left. */
 class DialWidget : AwqatWidget() {
     override fun update(context: Context, now: Instant) = Companion.update(context, now)
 
@@ -62,14 +62,10 @@ class DialWidget : AwqatWidget() {
             fun size(id: Int, text: String, font: Typeface, width: Float, most: Float) =
                 views.setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_DIP, ring * minOf(width / width(text, font), most))
             views.setTextViewText(R.id.name, content.name)
-            if (options.countdown) size(R.id.name, content.name, REGULAR, 0.5f, 0.1f) else size(R.id.name, content.name, REGULAR, 0.9f, 0.18f)
+            size(R.id.name, content.name, REGULAR, 0.5f, 0.1f)
             views.setTextViewText(R.id.time, content.time)
-            if (options.countdown) size(R.id.time, content.time, MEDIUM, 0.66f, 0.22f) else size(R.id.time, content.time, MEDIUM, 0.92f, 0.34f)
-            if (!options.countdown) {
-                // The ring still takes its room.
-                for (id in listOf(R.id.ring_track, R.id.ring_left)) views.setViewVisibility(id, View.INVISIBLE)
-                for (id in listOf(R.id.left, R.id.colons)) views.setViewVisibility(id, View.GONE)
-            } else if (content.lastHour) {
+            size(R.id.time, content.time, MEDIUM, 0.66f, 0.22f)
+            if (content.lastHour) {
                 content.countDown(views, R.id.left)
                 content.colons(views)
                 for (id in listOf(R.id.left, R.id.colons)) size(id, content.widestSeconds, MEDIUM, 0.54f, 0.12f)
@@ -79,10 +75,16 @@ class DialWidget : AwqatWidget() {
                 content.stand(views, R.id.left, left)
                 size(R.id.left, left, MEDIUM, 0.54f, 0.1f)
             }
-            if (options.countdown) views.setViewVisibility(R.id.left, View.VISIBLE)
+            views.setViewVisibility(R.id.left, View.VISIBLE)
+            if (!options.countdown) {
+                // Only the list. Its margin towards the ring becomes a part of the padding.
+                views.setViewVisibility(R.id.ring, View.GONE)
+                val (start, side) = listOf(PADDING - GAP, PADDING).map { (it * density).toInt() }
+                views.setViewPadding(android.R.id.background, if (content.rtl) side else start, side, if (content.rtl) start else side, side)
+            }
 
             val cells = content.cells
-            val room = width - ring - GAP - 2 * LINE_PADDING - LINE_GAP
+            val room = width - (if (options.countdown) ring + GAP else 0f) - 2 * LINE_PADDING - LINE_GAP
             val wide = cells.maxOf { 0.82f * width(it.name, REGULAR) + width(it.time, MEDIUM) }
             val time = minOf(room * 0.97f / wide, height / cells.size * 0.6f)
             views.removeAllViews(R.id.cells)

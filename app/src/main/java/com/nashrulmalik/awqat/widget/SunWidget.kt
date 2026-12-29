@@ -10,6 +10,7 @@ import android.graphics.PorterDuff
 import android.graphics.PorterDuffXfermode
 import android.util.SizeF
 import android.util.TypedValue
+import android.view.Gravity
 import android.view.View
 import android.widget.RemoteViews
 import androidx.core.graphics.createBitmap
@@ -89,9 +90,14 @@ class SunWidget : AwqatWidget() {
             val leftSize = minOf(header * 0.3f, (width * 0.4f - 2 * PILL_PADDING) / leftWidth, MOST_LEFT * scale)
             views.setTextViewText(R.id.left, left)
             views.setTextViewTextSize(R.id.left, TypedValue.COMPLEX_UNIT_DIP, leftSize)
-            if (!options.countdown) views.setViewVisibility(R.id.left, View.GONE)
+            if (!options.countdown) {
+                views.setViewVisibility(R.id.left, View.GONE)
+                for (id in listOf(R.id.name_row, R.id.place_row)) views.setInt(id, "setGravity", Gravity.CENTER)
+                val side = (HEADER_START * density).toInt()
+                views.setViewPadding(R.id.header, side, (4 * density).toInt(), side, 0)
+            }
             val pill = if (options.countdown) GAP + 2 * PILL_PADDING + leftWidth * leftSize + 1 else 0f
-            val room = width - HEADER_START - HEADER_END - pill
+            val room = width - HEADER_START - (if (options.countdown) HEADER_END else HEADER_START) - pill
             views.setTextViewText(R.id.name, content.name)
             views.setTextViewText(R.id.time, content.time)
             val wide = width(content.name, REGULAR) + width(content.time, MEDIUM)

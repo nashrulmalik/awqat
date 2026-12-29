@@ -1269,6 +1269,16 @@ class ScreenshotTest {
             }
             if (hour == 10) save("nocount_${name}_$place", draw(view))
             assertEquals(name, emptyList<View>(), all(view).filter { it.id in countdown && it.isShownIn() })
+            fun left(v: View): Int = if (v === view) 0 else v.left + left(v.parent as View)
+            if (kind == WidgetKind.DIAL) {
+                assertFalse(view.findViewById<View>(R.id.ring).isShownIn())
+                val cells = view.findViewById<View>(R.id.cells)
+                assertEquals(left(cells), view.width - left(cells) - cells.width)
+            }
+            if (kind == WidgetKind.SUN) {
+                val (first, last) = listOf(R.id.name, R.id.time).map { view.findViewById<View>(it) }
+                assertEquals(left(first).toFloat(), (view.width - left(last) - last.width).toFloat(), 13f) // the name's margin
+            }
             for (t in view.texts().filter { it.isShownIn() && it.text.isNotEmpty() && it.id != R.id.place }) {
                 assertTrue("$name ${t.text}", t.layout.height <= t.height && t.layout.getEllipsisCount(0) == 0)
                 assertTrue("$name ${t.text}", t.layout.getLineWidth(0) <= t.width)
