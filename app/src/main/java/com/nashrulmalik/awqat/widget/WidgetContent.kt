@@ -74,22 +74,8 @@ internal class WidgetContent(context: Context, now: Instant) {
 }
 
 /** The app's language can have another direction than the launcher's. */
-internal fun RemoteViews.setDirection(rtl: Boolean, root: Int = android.R.id.background) =
-    setInt(root, "setLayoutDirection", if (rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR)
-
-/** What styles.xml says, in dp: the height of the row above the box. */
-internal const val HEADER = 19
-
-/** Place and date in a row above the box, on the wallpaper itself. */
-internal fun RemoteViews.addHeader(context: Context, content: WidgetContent, lightWallpaper: Boolean, scale: Float?) {
-    val layout = if (lightWallpaper) R.layout.widget_header_dark else R.layout.widget_header
-    val header = RemoteViews(context.packageName, layout)
-    header.setTextViewText(R.id.place, content.place)
-    header.setTextViewText(R.id.date, content.date)
-    if (scale != null) header.enlarge(scale, R.id.header_row, HEADER, listOf(R.id.place, R.id.date), listOf(R.id.place_icon, R.id.date_icon))
-    removeAllViews(R.id.header)
-    addView(R.id.header, header)
-}
+internal fun RemoteViews.setDirection(rtl: Boolean) =
+    setInt(android.R.id.background, "setLayoutDirection", if (rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR)
 
 internal fun RemoteViews.openApp(context: Context, id: Int) = setOnClickPendingIntent(
     id, PendingIntent.getActivity(context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE),

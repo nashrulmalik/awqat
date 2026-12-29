@@ -4,7 +4,6 @@ import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
 import android.graphics.Typeface
-import android.os.Build
 import android.os.Bundle
 import android.util.SizeF
 import android.util.TypedValue
@@ -13,8 +12,7 @@ import com.nashrulmalik.awqat.R
 import com.nashrulmalik.awqat.refresh
 import java.time.Instant
 
-/** The 4x2 widget: a large ring that runs out until the next time, beside a short list of the five times.
- * The place and date are above the box, as in [PrayerWidget]. */
+/** The 4x2 widget: a large ring that runs out until the next time, beside a short list of the five times. */
 class DialWidget : AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) = refresh(context)
 
@@ -27,9 +25,6 @@ class DialWidget : AppWidgetProvider() {
         private const val GAP = 10
         private const val LINE_PADDING = 10
         private const val LINE_GAP = 6
-
-        /** The height with two rows on a phone, from which on the row above the box grows. */
-        private const val NORMAL_HEIGHT = 190
 
         /** The part of the width that the ring may take. */
         private const val RING = 0.5f
@@ -58,11 +53,8 @@ class DialWidget : AppWidgetProvider() {
                 views, listOf(R.id.name, R.id.time, R.id.left), listOf(R.id.ring_track, R.id.ring_left),
             )
 
-            // Before Android 12 the height of the row is fixed.
-            val scale = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) 1f else (size.height / NORMAL_HEIGHT).coerceIn(1f, 1.6f)
-            views.addHeader(context, content, lightWallpaper, scale)
             val width = size.width - 2 * PADDING
-            val height = size.height - 2 * PADDING - HEADER * scale
+            val height = size.height - 2 * PADDING
             val ring = minOf(height, width * RING)
             val rings = rings(content.countdown, now)
             for (id in listOf(R.id.ring_track, R.id.ring_left)) views.setInt(id, "setMaxWidth", (ring * density).toInt())
@@ -97,8 +89,8 @@ class DialWidget : AppWidgetProvider() {
                 if (!next) look.colour(line, listOf(R.id.name, R.id.time))
                 views.addView(R.id.cells, line)
             }
-            views.setDirection(content.rtl, R.id.root)
-            views.openApp(context, R.id.root)
+            views.setDirection(content.rtl)
+            views.openApp(context, android.R.id.background)
             return views
         }
     }

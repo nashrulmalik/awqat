@@ -1,70 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- This id with clipToOutline tells launchers that the widget rounds its own corners. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/root"
-    style="@style/WidgetRoot"
-    tools:ignore="HardcodedText,SpUsage">
+    android:id="@android:id/background"
+    style="@style/LargeBox"
+    android:baselineAligned="false"
+    android:clipToOutline="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="12dp"
+    tools:ignore="HardcodedText,SpUsage"
+    tools:targetApi="31">
 
     <FrameLayout
-        android:id="@+id/header"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent">
 
-    <!-- This id with clipToOutline tells launchers that the widget rounds its own corners; otherwise
-         Android 12 and later clip everything outside this box, the header included. -->
-    <LinearLayout
-        android:id="@android:id/background"
-        style="@style/LargeBox"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:baselineAligned="false"
-        android:clipToOutline="true"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:padding="12dp"
-        tools:targetApi="31">
+        <ImageView
+            android:id="@+id/ring_track"
+            style="@style/RingImage.Track"
+            android:contentDescription="@null" />
 
-        <FrameLayout
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent">
-
-            <ImageView
-                android:id="@+id/ring_track"
-                style="@style/RingImage.Track"
-                android:contentDescription="@null" />
-
-            <ImageView
-                android:id="@+id/ring_left"
-                style="@style/RingImage"
-                android:contentDescription="@null" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/name"
-                    style="@style/DialText" />
-
-                <TextView
-                    android:id="@+id/time"
-                    style="@style/DialText.Time"
-                    android:layout_marginVertical="2dp" />
-
-                <TextView
-                    android:id="@+id/left"
-                    style="@style/DialText.Left" />
-            </LinearLayout>
-        </FrameLayout>
+        <ImageView
+            android:id="@+id/ring_left"
+            style="@style/RingImage"
+            android:contentDescription="@null" />
 
         <LinearLayout
-            android:id="@+id/cells"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_marginStart="10dp"
-            android:layout_weight="1"
-            android:orientation="vertical" />
-    </LinearLayout>
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/name"
+                style="@style/DialText" />
+
+            <TextView
+                android:id="@+id/time"
+                style="@style/DialText.Time"
+                android:layout_marginVertical="2dp" />
+
+            <TextView
+                android:id="@+id/left"
+                style="@style/DialText.Left" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/cells"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="10dp"
+        android:layout_weight="1"
+        android:orientation="vertical" />
 </LinearLayout>

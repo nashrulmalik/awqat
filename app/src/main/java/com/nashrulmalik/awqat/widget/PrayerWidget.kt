@@ -86,7 +86,13 @@ class PrayerWidget : AppWidgetProvider() {
             val highlighted = content.highlighted
             val large = if (size == null || scale == null) null else textSizes(cells, size, scale)
             val row = RemoteViews(context.packageName, R.layout.widget)
-            row.addHeader(context, content, lightWallpaper, scale)
+            val headerLayout = if (lightWallpaper) R.layout.widget_header_dark else R.layout.widget_header
+            val header = RemoteViews(context.packageName, headerLayout)
+            header.setTextViewText(R.id.place, content.place)
+            header.setTextViewText(R.id.date, content.date)
+            if (scale != null) header.enlarge(scale, R.id.header_row, 19, listOf(R.id.place, R.id.date), listOf(R.id.place_icon, R.id.date_icon))
+            row.removeAllViews(R.id.header)
+            row.addView(R.id.header, header)
             val look = WidgetLook(settings.widgetStyle, lightWallpaper)
             look.setBackground(
                 row, R.drawable.widget_background, R.drawable.widget_background_semi,

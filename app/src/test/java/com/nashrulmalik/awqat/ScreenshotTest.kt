@@ -968,7 +968,7 @@ class ScreenshotTest {
         parent.layout(0, 0, w, h)
         save(name, draw(parent))
         val texts = view.texts()
-        assertEquals(5 + 2 * if (extras) 7 else 5, texts.size)
+        assertEquals((if (sun) 5 else 3) + 2 * if (extras) 7 else 5, texts.size)
         for (t in texts) {
             if (!t.isVisible) continue
             if (t.id != R.id.place) assertEquals("$name ${t.text}", 0, t.layout.getEllipsisCount(0))
@@ -995,7 +995,7 @@ class ScreenshotTest {
     fun largeWidgetsShowTheNextTime() {
         both("day")
         val dial = large("dial_day", false, 340, 190)
-        assertEquals(listOf("Yogyakarta", "Kam, 7 Jan", "Dzuhur", "11.47"), dial.texts().take(4).map { it.text.toString() })
+        assertEquals(listOf("Dzuhur", "11.47"), dial.texts().take(2).map { it.text.toString() })
         assertEquals("147", dial.findViewById<TextView>(R.id.left).text.filter(Char::isDigit).toString())
     }
 
@@ -1018,12 +1018,6 @@ class ScreenshotTest {
         large("sun_tablet", true, 700, 340)
         large("dial_small", false, 220, 130, least = 7f)
         large("dial_high", false, 316, 240)
-        val long = large("dial_long", false, 316, 191, place = Places.all.maxBy { it.name.length })
-        val (longPlace, date) = listOf(R.id.place, R.id.date).map { long.findViewById<TextView>(it) }
-        val box = long.findViewById<View>(android.R.id.background)
-        assertTrue(long.findViewById<View>(R.id.header).bottom <= box.top)
-        assertTrue(longPlace.right <= date.left && longPlace.baseline + longPlace.top == date.baseline + date.top)
-        assertEquals(0, longPlace.layout.getEllipsisCount(0))
         large("dial_tablet", false, 700, 260)
         val north = Place("Tromsø", "Norway", 69.65, 18.96, "Europe/Oslo")
         large("sun_north", true, 340, 290, 12, place = north)
