@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.Typeface
 import android.util.SizeF
 import android.util.TypedValue
+import android.view.View
 import android.widget.RemoteViews
 import com.nashrulmalik.awqat.R
 import com.nashrulmalik.awqat.data.WidgetOptions
@@ -58,13 +59,22 @@ class DialWidget : AwqatWidget() {
             views.setImageViewBitmap(R.id.ring_track, rings.first)
             views.setImageViewBitmap(R.id.ring_left, rings.second)
             // The ring is narrower where the first and last line are.
-            fun line(id: Int, text: String, font: Typeface, width: Float, most: Float) {
-                views.setTextViewText(id, text)
+            fun size(id: Int, text: String, font: Typeface, width: Float, most: Float) =
                 views.setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_DIP, ring * minOf(width / width(text, font), most))
+            views.setTextViewText(R.id.name, content.name)
+            size(R.id.name, content.name, REGULAR, 0.5f, 0.1f)
+            views.setTextViewText(R.id.time, content.time)
+            size(R.id.time, content.time, MEDIUM, 0.66f, 0.22f)
+            if (content.lastHour) {
+                val unit = content.formats.minutes
+                content.countDown(views, R.id.left, "%s $unit")
+                size(R.id.left, "${content.widestSeconds} $unit", MEDIUM, 0.54f, 0.1f)
+            } else {
+                val left = content.left.joinToString(" ")
+                content.stand(views, R.id.left, left)
+                size(R.id.left, left, MEDIUM, 0.54f, 0.1f)
             }
-            line(R.id.name, content.name, REGULAR, 0.5f, 0.1f)
-            line(R.id.time, content.time, MEDIUM, 0.66f, 0.22f)
-            line(R.id.left, content.left.joinToString(" "), MEDIUM, 0.54f, 0.1f)
+            views.setViewVisibility(R.id.left, View.VISIBLE)
 
             val cells = content.cells
             val room = width - ring - GAP - 2 * LINE_PADDING - LINE_GAP

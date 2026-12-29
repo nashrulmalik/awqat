@@ -41,9 +41,11 @@
                 style="@style/DialText.Time"
                 android:layout_marginVertical="2dp" />
 
-            <TextView
+            <!-- Invisible until it has something to tell, since it starts with zeros. -->
+            <Chronometer
                 android:id="@+id/left"
-                style="@style/DialText.Left" />
+                style="@style/DialText.Left"
+                android:visibility="invisible" />
         </LinearLayout>
     </FrameLayout>
 

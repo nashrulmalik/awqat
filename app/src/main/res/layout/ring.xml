@@ -66,8 +66,21 @@
             style="@style/RingImage"
             android:contentDescription="@null" />
 
-        <TextView
-            android:id="@+id/left"
-            style="@style/RingLeft" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <!-- Invisible until it has something to tell, since it starts with zeros. -->
+            <Chronometer
+                android:id="@+id/left"
+                style="@style/RingLeft"
+                android:visibility="invisible" />
+
+            <TextView
+                android:id="@+id/left_unit"
+                style="@style/RingLeft.Unit" />
+        </LinearLayout>
     </FrameLayout>
 </LinearLayout>

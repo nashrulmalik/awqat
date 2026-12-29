@@ -8,6 +8,7 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.os.Build
+import android.os.SystemClock
 import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.style.RelativeSizeSpan
@@ -47,6 +48,32 @@ internal class WidgetContent(context: Context, now: Instant, options: WidgetOpti
 
     /** Rounded up like on the first page, so that one minute shows until the time has really begun. */
     private val minutes = ((Duration.between(now, countdown.until).seconds + 59) / 60).toInt()
+
+    /** Then the minutes and seconds are counted down, which the launcher does by itself. */
+    private val remaining = Duration.between(now, countdown.until)
+    val lastHour = remaining.seconds <= 3600
+
+    /** The hours alone and the minutes beyond them, in whole words. */
+    val hours = formats.duration(minutes / 60 * 60, wide = true)
+    val minutesBeyond = if (minutes % 60 > 0) formats.duration(minutes % 60, wide = true) else null
+
+    /** Lets [id] tick; [format] has a place for the minutes and seconds. */
+    fun countDown(views: RemoteViews, id: Int, format: String? = null) = count(views, id, format, true)
+
+    /** Writes [text] into the same view, which must stop first. It keeps the time, which it tells to screen readers. */
+    fun stand(views: RemoteViews, id: Int, text: CharSequence) {
+        count(views, id, null, false)
+        views.setTextViewText(id, text)
+    }
+
+    private fun count(views: RemoteViews, id: Int, format: String?, started: Boolean) {
+        views.setString(id, "setFormat", format) // before the base, which writes the first text
+        views.setChronometerCountDown(id, true)
+        views.setChronometer(id, SystemClock.elapsedRealtime() + remaining.toMillis(), format, started)
+    }
+
+    /** As wide as the minutes and seconds can be. */
+    val widestSeconds = formats.number(0).repeat(4) + ":"
 
     /** The hours and the minutes that are left, without those that are zero. */
     val left = listOfNotNull(

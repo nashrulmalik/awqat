@@ -236,15 +236,19 @@
     </style>
 
     <style name="RingLeft">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
         <item name="android:fallbackLineSpacing">false</item>
         <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="android:gravity">center</item>
         <item name="android:includeFontPadding">false</item>
-        <item name="android:maxLines">2</item>
+        <item name="android:maxLines">1</item>
         <item name="android:textColor">@color/widget_time</item>
         <item name="android:textSize">12dp</item>
+    </style>
+
+    <style name="RingLeft.Unit">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/widget_name</item>
     </style>
 
     <!-- The large widgets. SunWidget and DialWidget set the text sizes. -->
@@ -377,6 +381,13 @@
     </style>
 
     <style name="RingLeft.Clear">
+        <item name="android:shadowColor">#99000000</item>
+        <item name="android:shadowDy">1</item>
+        <item name="android:shadowRadius">3</item>
+        <item name="android:textColor">@android:color/white</item>
+    </style>
+
+    <style name="RingLeft.Unit.Clear">
         <item name="android:shadowColor">#99000000</item>
         <item name="android:shadowDy">1</item>
         <item name="android:shadowRadius">3</item>

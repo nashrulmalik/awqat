@@ -828,17 +828,20 @@ class ScreenshotTest {
         parent.addView(view)
         parent.layout(0, 0, w, h)
         save(name, draw(parent))
-        for (id in listOf(R.id.name, R.id.time, R.id.left, R.id.date)) {
+        for (id in listOf(R.id.name, R.id.time, R.id.left, R.id.date, R.id.left_unit)) {
             val t = view.findViewById<TextView>(id)
+            if (!t.isVisible) continue
             assertEquals("${t.text}", 0, t.layout.getEllipsisCount(0))
             assertTrue("${t.text}", t.layout.getLineWidth(0) <= t.width && t.layout.height <= t.height)
-            assertTrue("${t.text} ${t.textSize / density}", t.textSize / density >= 9)
+            assertTrue("${t.text} ${t.textSize / density}", t.textSize / density >= if (id == R.id.left_unit) 5.5f else 9f)
         }
         // The ring is round and its text stays inside it.
         val ring = view.findViewById<View>(R.id.ring_left)
         assertTrue("${ring.width} ${ring.height}", ring.width >= 0.3f * h)
-        val left = view.findViewById<TextView>(R.id.left)
-        assertTrue((0 until left.layout.lineCount).all { left.layout.getLineWidth(it) < 0.68f * ring.width })
+        for (id in listOf(R.id.left, R.id.left_unit)) {
+            val t = view.findViewById<TextView>(id)
+            assertTrue("${t.text}", !t.isVisible || t.layout.getLineWidth(0) < 0.68f * ring.width)
+        }
         return view
     }
 
@@ -871,7 +874,8 @@ class ScreenshotTest {
         }
         for ((name, minute) in listOf("ring_59" to 14, "ring_30" to 43)) ring(name, 372, 100, 14, minute)
         large("dial_59", false, 340, 190, 14, 14)
-        large("dial_15", false, 340, 190, 14, 58)
+        val last = large("dial_15", false, 340, 190, 14, 58).findViewById<TextView>(R.id.left).text
+        assertEquals("1500 menit", last.filter { it.isLetterOrDigit() || it == ' ' }.toString())
     }
 
     @Test
@@ -882,8 +886,13 @@ class ScreenshotTest {
             listOf("Dzuhur", "11.47", "Yogyakarta", "Kam, 7 Jan"),
             listOf(R.id.name, R.id.time, R.id.place, R.id.date).map { text(it) },
         )
-        assertEquals(listOf("1", "47"), text(R.id.left).lines().map { it.filter(Char::isDigit) })
-        assertEquals("7", text(R.id.left, ring("ring_almost", 372, 100, 11, 40)).filter(Char::isDigit))
+        assertEquals("1 jam" to "47 menit", text(R.id.left) to text(R.id.left_unit))
+        // The minutes and seconds tick by themselves. Hours are not shown without minutes, and neither are the zeros.
+        val last = ring("ring_almost", 372, 100, 11, 40)
+        assertEquals("0700" to "menit", text(R.id.left, last).filter(Char::isDigit) to text(R.id.left_unit, last))
+        val whole = ring("ring_hours", 372, 100, 9, 47)
+        assertEquals("2 jam", text(R.id.left, whole))
+        assertFalse(whole.findViewById<View>(R.id.left_unit).isVisible)
         val now = LocalDate.of(2027, 1, 7).atTime(10, 0, 20).atZone(ZoneId.of("Asia/Jakarta")).toInstant()
         assertEquals(now.plusSeconds(40), RingWidget.nextChange(now))
     }
@@ -904,6 +913,8 @@ class ScreenshotTest {
         for (tag in LANGUAGES) {
             RuntimeEnvironment.setQualifiers("+" + "b+" + tag.replace("-", "+"))
             ring("ring_lang_$tag", 340, 90, 15, 20)
+            ring("ring_last_$tag", 340, 90, 17, 30)
+            large("dial_last_$tag", false, 316, 191, 17, 30, least = 7f)
         }
     }
 
@@ -983,11 +994,12 @@ class ScreenshotTest {
         val dhuhr = s.schedule.day(LocalDate.of(2027, 1, 7)).instant(Prayer.DHUHR)
         fun text(id2: Int) = shadow.getViewFor(id).findViewById<TextView>(id2).text.toString()
         refresh(context, dhuhr.minusSeconds(130))
-        assertEquals("Dzuhur" to "3", text(R.id.name) to text(R.id.left).filter(Char::isDigit))
+        assertEquals("Dzuhur" to "0210", text(R.id.name) to text(R.id.left).filter(Char::isDigit))
         refresh(context, dhuhr.minusSeconds(120))
-        assertEquals("2", text(R.id.left).filter(Char::isDigit))
+        assertEquals("0200", text(R.id.left).filter(Char::isDigit))
         refresh(context, dhuhr)
         assertEquals("Ashar", text(R.id.name))
+        assertEquals("3 jam", text(R.id.left)) // and no longer ticks
     }
 
     /** Draws a large widget and checks that all its text fits. */
@@ -1096,7 +1108,7 @@ class ScreenshotTest {
         fun texts(view: Int) = ids.map { shadow.getViewFor(it).findViewById<TextView>(view).text.toString() }
         refresh(context, dhuhr.minusSeconds(130))
         assertEquals(listOf("Dzuhur", "Dzuhur"), texts(R.id.name))
-        assertEquals(listOf("3", "3"), texts(R.id.left).map { it.filter(Char::isDigit) })
+        assertEquals(listOf("3", "0210"), texts(R.id.left).map { it.filter(Char::isDigit) })
         refresh(context, dhuhr)
         assertEquals(listOf("Ashar", "Ashar"), texts(R.id.name))
     }

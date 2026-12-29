@@ -62,7 +62,7 @@ class RingWidget : AwqatWidget() {
                 R.drawable.ring_outline_light, R.drawable.ring_outline_dark,
             )
             look.colour(
-                views, listOf(R.id.name, R.id.time, R.id.place, R.id.date, R.id.left),
+                views, listOf(R.id.name, R.id.time, R.id.place, R.id.date, R.id.left, R.id.left_unit),
                 listOf(R.id.place_icon, R.id.date_icon, R.id.ring_track, R.id.ring_left),
             )
 
@@ -88,11 +88,24 @@ class RingWidget : AwqatWidget() {
                 views.setViewVisibility(R.id.place_row, View.GONE)
             }
 
-            val lines = content.left
-            views.setTextViewText(R.id.left, lines.map(::smallUnits).reduce { a, b -> a.append("\n").append(b) })
-            val widest = lines.maxOf { line -> line.partition(Char::isDigit).let { width(it.first, MEDIUM) + UNIT * width(it.second, MEDIUM) } }
-            val left = if (lines.size > 1) minOf(ring * 0.57f / widest, ring * 0.27f) else minOf(ring * 0.66f / widest, ring * 0.32f)
-            views.setTextViewTextSize(R.id.left, TypedValue.COMPLEX_UNIT_DIP, left)
+            // The hours with the minutes small below them, and in the last hour the minutes and seconds.
+            fun size(id: Int, wide: Float, room: Float, most: Float) =
+                views.setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_DIP, ring * minOf(room / wide, most))
+            if (content.lastHour) {
+                content.countDown(views, R.id.left)
+                size(R.id.left, width(content.widestSeconds, MEDIUM), 0.64f, 0.27f)
+            } else {
+                content.stand(views, R.id.left, smallUnits(content.hours))
+                val (digits, unit) = content.hours.partition(Char::isDigit)
+                size(R.id.left, width(digits, MEDIUM) + UNIT * width(unit, MEDIUM), 0.62f, 0.28f)
+            }
+            views.setViewVisibility(R.id.left, View.VISIBLE)
+            val below = if (content.lastHour) content.formats.minutes else content.minutesBeyond
+            views.setViewVisibility(R.id.left_unit, if (below == null) View.GONE else View.VISIBLE)
+            if (below != null) {
+                views.setTextViewText(R.id.left_unit, below)
+                size(R.id.left_unit, width(below, REGULAR), 0.58f, 0.145f)
+            }
 
             views.setDirection(content.rtl)
             views.openApp(context, android.R.id.background)

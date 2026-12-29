@@ -97,7 +97,7 @@ fun WidgetEditor(
 
 private class Choice(val label: Int, val on: Boolean, val change: (Boolean) -> WidgetOptions)
 
-/** The widget itself, in its own size or as wide as fits. */
+/** The widget itself, in its own size or as wide as fits, drawn again whenever [now] moves on. */
 @Composable
 private fun Preview(kind: WidgetKind, size: SizeF, options: WidgetOptions, now: Instant) = BoxWithConstraints(
     Modifier.fillMaxWidth().clip(MaterialTheme.shapes.extraLarge).background(PREVIEW_WALLPAPER).padding(16.dp),
@@ -105,7 +105,7 @@ private fun Preview(kind: WidgetKind, size: SizeF, options: WidgetOptions, now: 
 ) {
     // Not the activity's: AppCompat's views refuse remote calls, and the widget follows the phone's theme, not the app's.
     val app = LocalContext.current.applicationContext
-    val views = remember(kind, size, options, now) { kind.preview(app, now, size, options) }
+    val views = remember(kind, size, options, now) { kind.preview(app, Instant.now(), size, options) }
     val scale = minOf(1f, maxWidth.value / size.width, MAX_HEIGHT / size.height)
     Box(Modifier.size((size.width * scale).dp, (size.height * scale).dp), Alignment.Center) {
         AndroidView(
