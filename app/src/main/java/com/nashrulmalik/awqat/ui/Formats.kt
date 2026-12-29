@@ -87,10 +87,6 @@ class Formats(context: Context) {
         }
     }
 
-    /** The word alone, to stand beside minutes and seconds. */
-    val minutes: String
-        get() = MeasureFormat.getInstance(locale, MeasureFormat.FormatWidth.WIDE).getUnitDisplayName(MeasureUnit.MINUTE)
-
     private fun formatter(skeleton: String) = pattern(DateFormat.getBestDateTimePattern(locale, skeleton))
 
     // Android's CLDR patterns may hold day periods ("B") that java.time cannot parse on older versions.

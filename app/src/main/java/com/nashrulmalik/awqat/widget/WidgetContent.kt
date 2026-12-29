@@ -57,19 +57,18 @@ internal class WidgetContent(context: Context, now: Instant, options: WidgetOpti
     val hours = formats.duration(minutes / 60 * 60, wide = true)
     val minutesBeyond = if (minutes % 60 > 0) formats.duration(minutes % 60, wide = true) else null
 
-    /** Lets [id] tick; [format] has a place for the minutes and seconds. */
-    fun countDown(views: RemoteViews, id: Int, format: String? = null) = count(views, id, format, true)
+    /** Lets [id] tick, without a word for the unit: the seconds tell that it is a countdown. */
+    fun countDown(views: RemoteViews, id: Int) = count(views, id, true)
 
     /** Writes [text] into the same view, which must stop first. It keeps the time, which it tells to screen readers. */
     fun stand(views: RemoteViews, id: Int, text: CharSequence) {
-        count(views, id, null, false)
+        count(views, id, false)
         views.setTextViewText(id, text)
     }
 
-    private fun count(views: RemoteViews, id: Int, format: String?, started: Boolean) {
-        views.setString(id, "setFormat", format) // before the base, which writes the first text
+    private fun count(views: RemoteViews, id: Int, started: Boolean) {
         views.setChronometerCountDown(id, true)
-        views.setChronometer(id, SystemClock.elapsedRealtime() + remaining.toMillis(), format, started)
+        views.setChronometer(id, SystemClock.elapsedRealtime() + remaining.toMillis(), null, started)
     }
 
     /** As wide as the minutes and seconds can be. */

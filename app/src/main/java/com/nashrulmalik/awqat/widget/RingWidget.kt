@@ -93,14 +93,14 @@ class RingWidget : AwqatWidget() {
                 views.setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_DIP, ring * minOf(room / wide, most))
             if (content.lastHour) {
                 content.countDown(views, R.id.left)
-                size(R.id.left, width(content.widestSeconds, MEDIUM), 0.64f, 0.27f)
+                size(R.id.left, width(content.widestSeconds, MEDIUM), 0.63f, 0.3f)
             } else {
                 content.stand(views, R.id.left, smallUnits(content.hours))
                 val (digits, unit) = content.hours.partition(Char::isDigit)
                 size(R.id.left, width(digits, MEDIUM) + UNIT * width(unit, MEDIUM), 0.62f, 0.28f)
             }
             views.setViewVisibility(R.id.left, View.VISIBLE)
-            val below = if (content.lastHour) content.formats.minutes else content.minutesBeyond
+            val below = content.minutesBeyond.takeUnless { content.lastHour }
             views.setViewVisibility(R.id.left_unit, if (below == null) View.GONE else View.VISIBLE)
             if (below != null) {
                 views.setTextViewText(R.id.left_unit, below)

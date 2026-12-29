@@ -66,9 +66,8 @@ class DialWidget : AwqatWidget() {
             views.setTextViewText(R.id.time, content.time)
             size(R.id.time, content.time, MEDIUM, 0.66f, 0.22f)
             if (content.lastHour) {
-                val unit = content.formats.minutes
-                content.countDown(views, R.id.left, "%s $unit")
-                size(R.id.left, "${content.widestSeconds} $unit", MEDIUM, 0.54f, 0.1f)
+                content.countDown(views, R.id.left)
+                size(R.id.left, content.widestSeconds, MEDIUM, 0.54f, 0.12f)
             } else {
                 val left = content.left.joinToString(" ")
                 content.stand(views, R.id.left, left)

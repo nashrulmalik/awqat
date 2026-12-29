@@ -838,9 +838,10 @@ class ScreenshotTest {
         // The ring is round and its text stays inside it.
         val ring = view.findViewById<View>(R.id.ring_left)
         assertTrue("${ring.width} ${ring.height}", ring.width >= 0.3f * h)
+        val below = view.findViewById<View>(R.id.left_unit)
         for (id in listOf(R.id.left, R.id.left_unit)) {
             val t = view.findViewById<TextView>(id)
-            assertTrue("${t.text}", !t.isVisible || t.layout.getLineWidth(0) < 0.68f * ring.width)
+            assertTrue("${t.text}", !t.isVisible || t.layout.getLineWidth(0) < (if (below.isVisible) 0.68f else 0.75f) * ring.width)
         }
         return view
     }
@@ -873,7 +874,7 @@ class ScreenshotTest {
         for ((name, minute) in listOf("ring_59" to 14, "ring_30" to 43, "ring_7" to 66, "ring_1" to 72)) ring(name, 372, 100, 14 + minute / 60, minute % 60)
         large("dial_59", false, 340, 190, 14, 14)
         val last = large("dial_15", false, 340, 190, 14, 58).findViewById<TextView>(R.id.left).text
-        assertEquals("1500 menit", last.filter { it.isLetterOrDigit() || it == ' ' }.toString())
+        assertEquals("1500", last.filter { it.isLetterOrDigit() }.toString())
     }
 
     @Test
@@ -887,7 +888,8 @@ class ScreenshotTest {
         assertEquals("1 jam" to "47 menit", text(R.id.left) to text(R.id.left_unit))
         // The minutes and seconds tick by themselves. Hours are not shown without minutes, and neither are the zeros.
         val last = ring("ring_almost", 372, 100, 11, 40)
-        assertEquals("0700" to "menit", text(R.id.left, last).filter(Char::isDigit) to text(R.id.left_unit, last))
+        assertEquals("0700", text(R.id.left, last).filter(Char::isDigit))
+        assertFalse(last.findViewById<View>(R.id.left_unit).isVisible)
         val whole = ring("ring_hours", 372, 100, 9, 47)
         assertEquals("2 jam", text(R.id.left, whole))
         assertFalse(whole.findViewById<View>(R.id.left_unit).isVisible)
