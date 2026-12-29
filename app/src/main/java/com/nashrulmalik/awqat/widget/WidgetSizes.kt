@@ -65,6 +65,9 @@ private fun sized(options: Bundle, unknown: List<SizeF>, build: (SizeF) -> Remot
 internal fun widgetScale(size: SizeF): Float? =
     if (size.height <= ROW_HEIGHT) null else minOf(size.height / ROW_HEIGHT, size.width / ROW_WIDTH).coerceIn(1f, MAX_SCALE)
 
+/** From this height on, [widgetScale] does not grow at this width. */
+internal fun highest(width: Float) = ROW_HEIGHT * (width / ROW_WIDTH).coerceIn(1f, MAX_SCALE)
+
 /** Before Android 12 the height of a row is fixed, so its text keeps its size. */
 internal fun RemoteViews.enlarge(scale: Float, row: Int, height: Int, texts: List<Int>, icons: List<Int> = emptyList()) {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return

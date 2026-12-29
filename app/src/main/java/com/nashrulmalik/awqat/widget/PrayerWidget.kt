@@ -17,7 +17,8 @@ import java.time.Instant
  * The 4x1 widget: place and date, a box with the five times, and a bar that runs out until the next prayer.
  * The user can add sunrise and Dhuha. During Fajr the bar runs out until sunrise, and the box then highlights
  * Fajr if it does not show sunrise.
- * Where the launcher's row is higher, as on a tablet, the text is larger. Where the launcher's row is too low for the bar, the countdown moves next to the prayer's name.
+ * Where the launcher's row is too low for the bar, the countdown moves next to the prayer's name; the user can then make
+ * the widget taller. That does not stretch it: it stays in the middle. Only on a tablet, where a row is higher, it grows.
  */
 class PrayerWidget : AwqatWidget() {
     override fun update(context: Context, now: Instant) = Companion.update(context, now)
@@ -35,6 +36,14 @@ class PrayerWidget : AwqatWidget() {
         private const val CELL_PADDING = 3
         private const val HEADER = 19
         private const val FOOTER = 18
+
+        /** In dp: the most that the widget fills, and from which width it may grow beyond that. */
+        private const val MAX_HEIGHT = 100f
+        private const val TABLET_WIDTH = 480f
+
+        /** The part of [size] that the widget fills. */
+        private fun filled(size: SizeF) =
+            SizeF(size.width, minOf(size.height, if (size.width < TABLET_WIDTH) MAX_HEIGHT else highest(size.width)))
 
         fun isPlaced(context: Context) = widgetIds(context, PrayerWidget::class.java).isNotEmpty()
 
@@ -78,11 +87,12 @@ class PrayerWidget : AwqatWidget() {
             return TextSizes(minOf(fit(names, REGULAR, cell), time * 0.65f), time)
         }
 
-        /** [size] is in dp; without it, or up to one row high, the text has its normal size. */
+        /** [space] is in dp; without it, or up to one row high, the text has its normal size. */
         fun build(
-            context: Context, now: Instant, bar: Boolean, size: SizeF? = null, lightWallpaper: Boolean = wallpaperIsLight(context),
+            context: Context, now: Instant, bar: Boolean, space: SizeF? = null, lightWallpaper: Boolean = wallpaperIsLight(context),
             options: WidgetOptions = defaultOptions(context),
         ): RemoteViews {
+            val size = space?.let(::filled)
             val scale = size?.takeIf { bar }?.let(::widgetScale)
             val content = WidgetContent(context, now, options)
             val text = content.text
@@ -93,6 +103,9 @@ class PrayerWidget : AwqatWidget() {
             val highlighted = content.highlighted
             val large = if (size == null || scale == null) null else textSizes(cells, size, scale, if (options.place) HEADER + FOOTER else FOOTER)
             val row = RemoteViews(context.packageName, R.layout.widget)
+            val beside = if (space == null || size == null) 0f else (space.height - size.height) / 2
+            val margin = (beside * context.resources.displayMetrics.density).toInt()
+            row.setViewPadding(R.id.root, 0, margin, 0, margin)
             row.removeAllViews(R.id.header)
             if (options.place) {
                 val headerLayout = if (lightWallpaper) R.layout.widget_header_dark else R.layout.widget_header

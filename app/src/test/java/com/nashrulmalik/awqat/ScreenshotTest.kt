@@ -747,7 +747,7 @@ class ScreenshotTest {
 
     @Test fun widgetExtrasInOneRow() = widget("widget_extra_row", 360, 100, extras = true)
     @Test fun widgetExtrasLow() = widget("widget_extra_low", 340, 50, bar = false, extras = true)
-    @Test fun widgetExtrasTwoRows() = grown("widget_extra_two", 360, 200, 0.75f, 1.3f, extras = true)
+    @Test fun widgetExtrasTwoRows() = widget("widget_extra_two", 360, 200, extras = true)
     @Test fun widgetExtrasTablet() = grown("widget_extra_tablet", 700, 240, 1.5f, extras = true)
     @Test @Config(qualifiers = "de-xhdpi") fun widgetExtrasGerman() = widget("widget_extra_de", 360, 100, extras = true) {
         val box = it.findViewById<ViewGroup>(android.R.id.background)
@@ -1258,7 +1258,25 @@ class ScreenshotTest {
         assertEquals(id, started.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0))
     }
 
-    /** One that an older version let the user make taller. */
+    /** On a phone, a taller widget looks as in one row and stays in the middle. */
+    @Test
+    fun widgetMadeTallerIsNotStretched() {
+        fun box(view: View) = view.findViewById<ViewGroup>(android.R.id.background)
+        fun texts(view: View) = view.texts().map { it.textSize }
+        var row = 0 to emptyList<Float>()
+        widget("widget_row", 360, 100) { row = box(it).height to texts(it) }
+        for (height in listOf(140, 200, 320)) widget("widget_tall_$height", 360, height) {
+            assertEquals(row, box(it).height to texts(it))
+            val above = it.findViewById<View>(R.id.header).top
+            assertTrue("$above", above > 0)
+            assertEquals(above, it.height - it.findViewById<View>(R.id.footer).bottom)
+        }
+        val info = context.resources.getXml(R.xml.prayer_widget)
+        while (info.name != "appwidget-provider") info.next()
+        val resizable = info.getAttributeIntValue("http://schemas.android.com/apk/res/android", "resizeMode", 0)
+        assertEquals(android.appwidget.AppWidgetProviderInfo.RESIZE_BOTH, resizable)
+    }
+
     @Test
     fun widgetTwoRowsKeepsThePrayersSideBySide() = widget("widget_two_rows", 360, 200) {
         val box = it.findViewById<ViewGroup>(android.R.id.background)
