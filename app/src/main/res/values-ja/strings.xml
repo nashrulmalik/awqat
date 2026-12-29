@@ -137,4 +137,5 @@
     <string name="widget_times">ウィジェットに追加する時刻</string>
     <string name="ring">カウントダウン</string>
     <string name="ring_desc">次の礼拝時刻と、円形のカウントダウン</string>
+    <string name="widget_opacity">ウィジェット背景の不透明度</string>
 </resources>

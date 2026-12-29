@@ -137,4 +137,5 @@
     <string name="widget_times">Waktu tambahan pada widget</string>
     <string name="ring">Kiraan detik</string>
     <string name="ring_desc">Waktu solat seterusnya, dengan bulatan kiraan detik</string>
+    <string name="widget_opacity">Kelegapan latar widget</string>
 </resources>

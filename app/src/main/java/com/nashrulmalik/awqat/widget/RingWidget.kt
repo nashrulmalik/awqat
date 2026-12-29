@@ -111,6 +111,10 @@ class RingWidget : AppWidgetProvider() {
             val time = formats.time(until.atZone(day.zone).toLocalTime())
             val views = RemoteViews(context.packageName, R.layout.ring)
             val density = context.resources.displayMetrics.density
+            views.setOpacity(
+                settings.widgetOpacity,
+                R.drawable.ring_background, R.drawable.ring_background_80, R.drawable.ring_background_60,
+            )
 
             // In a high cell the ring must leave room for the text.
             val ring = minOf(size.height - 2 * PADDING, size.width * 0.3f)

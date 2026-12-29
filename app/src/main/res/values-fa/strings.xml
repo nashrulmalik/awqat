@@ -137,4 +137,5 @@
     <string name="widget_times">زمان‌های بیشتر در ابزارک</string>
     <string name="ring">شمارش معکوس</string>
     <string name="ring_desc">وقت نماز بعدی با حلقهٔ شمارش معکوس</string>
+    <string name="widget_opacity">میزان ماتی پس‌زمینهٔ ابزارک</string>
 </resources>

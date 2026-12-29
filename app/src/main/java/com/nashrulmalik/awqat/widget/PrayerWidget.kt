@@ -141,6 +141,10 @@ class PrayerWidget : AppWidgetProvider() {
             if (scale != null) header.enlarge(scale, R.id.header_row, 19, listOf(R.id.place, R.id.date), listOf(R.id.place_icon, R.id.date_icon))
             row.removeAllViews(R.id.header)
             row.addView(R.id.header, header)
+            row.setOpacity(
+                settings.widgetOpacity,
+                R.drawable.widget_background, R.drawable.widget_background_80, R.drawable.widget_background_60,
+            )
             row.removeAllViews(android.R.id.background)
             // The launcher counts down by itself. Only the bar needs redrawing.
             val end = SystemClock.elapsedRealtime() + Duration.between(now, until).toMillis()

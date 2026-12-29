@@ -81,6 +81,7 @@ import com.nashrulmalik.awqat.canScheduleExact
 import com.nashrulmalik.awqat.core.Method
 import com.nashrulmalik.awqat.core.Prayer
 import com.nashrulmalik.awqat.data.DeviceLocation
+import com.nashrulmalik.awqat.data.OPACITIES
 import com.nashrulmalik.awqat.data.Place
 import com.nashrulmalik.awqat.data.Places
 import com.nashrulmalik.awqat.data.Settings
@@ -209,26 +210,34 @@ fun SettingsScreen(settings: Settings, now: Instant, update: ((Settings) -> Sett
         Header(R.string.widget_times)
         val widgets = remember { AppWidgetManager.getInstance(context) }
         val canAdd = widgets?.isRequestPinAppWidgetSupported == true
-        val widgetRows = if (canAdd) 4 else 2
         SegmentedListItem(
             checked = settings.widgetSunrise,
             onCheckedChange = { on -> update { it.copy(widgetSunrise = on) } },
-            shapes = ListItemDefaults.segmentedShapes(0, widgetRows), colors = rowColors(),
+            shapes = ListItemDefaults.segmentedShapes(0, 2), colors = rowColors(),
             trailingContent = { Switch(settings.widgetSunrise, null) },
             verticalAlignment = Alignment.CenterVertically,
         ) { Text(stringResource(R.string.sunrise)) }
         SegmentedListItem(
             checked = settings.widgetDhuha,
             onCheckedChange = { on -> update { it.copy(widgetDhuha = on) } },
-            shapes = ListItemDefaults.segmentedShapes(1, widgetRows), colors = rowColors(),
+            shapes = ListItemDefaults.segmentedShapes(1, 2), colors = rowColors(),
             trailingContent = { Switch(settings.widgetDhuha, null) },
             verticalAlignment = Alignment.CenterVertically,
         ) { Text(stringResource(R.string.dhuha)) }
+
+        Spacer(Modifier.height(16.dp))
+        val widgetRows = if (canAdd) 3 else 1
+        SegmentedListItem(
+            shapes = ListItemDefaults.segmentedShapes(0, widgetRows), colors = rowColors(),
+            supportingContent = {
+                OpacityPicker(settings.widgetOpacity, formats) { percent -> update { it.copy(widgetOpacity = percent) } }
+            },
+        ) { Text(stringResource(R.string.widget_opacity)) }
         if (canAdd) {
-            Row1(stringResource(R.string.add_widget), stringResource(R.string.widget_desc), 2, widgetRows) {
+            Row1(stringResource(R.string.add_widget), stringResource(R.string.widget_desc), 1, widgetRows) {
                 widgets.requestPinAppWidget(ComponentName(context, PrayerWidget::class.java), null, null)
             }
-            Row1(stringResource(R.string.add_widget), stringResource(R.string.ring_desc), 3, widgetRows) {
+            Row1(stringResource(R.string.add_widget), stringResource(R.string.ring_desc), 2, widgetRows) {
                 widgets.requestPinAppWidget(ComponentName(context, RingWidget::class.java), null, null)
             }
         }
@@ -352,6 +361,22 @@ private fun ModePicker(mode: SilentMode, onChange: (SilentMode) -> Unit) {
             icon = { Icon(painterResource(R.drawable.ic_dnd), null, Modifier.size(20.dp)) },
             shapes = ButtonGroupDefaults.connectedTrailingButtonShapes(),
         ) { Text(stringResource(R.string.mode_silent), maxLines = 1) }
+    }
+}
+
+@Composable
+private fun OpacityPicker(percent: Int, formats: Formats, onChange: (Int) -> Unit) {
+    Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
+        OPACITIES.forEachIndexed { index, value ->
+            ToggleButton(
+                percent == value, { onChange(value) }, Modifier.weight(1f),
+                shapes = when (index) {
+                    0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                    OPACITIES.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+                    else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                },
+            ) { Text(formats.percent(value), maxLines = 1) }
+        }
     }
 }
 

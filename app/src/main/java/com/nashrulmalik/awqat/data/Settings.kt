@@ -61,6 +61,8 @@ data class Settings(
     /** Which times the widget shows besides the five prayers. */
     val widgetSunrise: Boolean = false,
     val widgetDhuha: Boolean = false,
+    /** How opaque the background of both widgets is, in percent; one of [OPACITIES]. */
+    val widgetOpacity: Int = 100,
 ) {
     /** Elsewhere the word is unknown or, as in Turkey, means the start of Fajr itself. */
     val hasImsak get() = place.country in IMSAK_COUNTRIES
@@ -75,6 +77,9 @@ data class Settings(
     val schedule get() = Schedule(params, pins, summerPins)
     val noticePrayers get() = if (notice) noticeChoice else emptySet()
 }
+
+/** With less than the last one the text is hard to read on some wallpapers. */
+val OPACITIES = listOf(100, 80, 60)
 
 private val IMSAK_COUNTRIES = setOf("ID", "MY", "SG", "BN")
 
@@ -140,6 +145,7 @@ class SettingsStore private constructor(context: Context) {
                 showDhuha = p.getBoolean("showDhuha", true),
                 widgetSunrise = p.getBoolean("widgetSunrise", false),
                 widgetDhuha = p.getBoolean("widgetDhuha", false),
+                widgetOpacity = p.getInt("widgetOpacity", 100),
             )
         }
 
@@ -169,6 +175,7 @@ class SettingsStore private constructor(context: Context) {
             putBoolean("showDhuha", s.showDhuha)
             putBoolean("widgetSunrise", s.widgetSunrise)
             putBoolean("widgetDhuha", s.widgetDhuha)
+            putInt("widgetOpacity", s.widgetOpacity)
             putBoolean("autoSilent", s.autoSilent)
             putString("silentMode", s.silentMode.name)
             putInt("silentMinutes", s.silentMinutes)

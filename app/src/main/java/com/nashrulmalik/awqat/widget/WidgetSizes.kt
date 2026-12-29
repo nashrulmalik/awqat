@@ -58,6 +58,16 @@ private fun sized(options: Bundle, unknown: List<SizeF>, build: (SizeF) -> Remot
 internal fun widgetScale(size: SizeF): Float? =
     if (size.height <= ROW_HEIGHT) null else minOf(size.height / ROW_HEIGHT, size.width / ROW_WIDTH).coerceIn(1f, MAX_SCALE)
 
+/** Only a resource, and not a colour, follows the theme by itself. */
+internal fun RemoteViews.setOpacity(percent: Int, full: Int, most: Int, half: Int) {
+    val background = when (percent) {
+        80 -> most
+        60 -> half
+        else -> full
+    }
+    setInt(android.R.id.background, "setBackgroundResource", background)
+}
+
 /** Before Android 12 the height of a row is fixed, so its text keeps its size. */
 internal fun RemoteViews.enlarge(scale: Float, row: Int, height: Int, texts: List<Int>, icons: List<Int> = emptyList()) {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return

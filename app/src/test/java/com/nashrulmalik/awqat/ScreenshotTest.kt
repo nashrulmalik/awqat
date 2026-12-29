@@ -861,6 +861,39 @@ class ScreenshotTest {
         }
     }
 
+    /** The wallpaper shows through the background of both widgets, but not through their text. */
+    @Test
+    fun widgetBackgroundCanBeTransparent() {
+        settings()
+        compose.setContent { AwqatTheme { AwqatRoot(Tab.SETTINGS) } }
+        val now = LocalDate.of(2027, 1, 7).atTime(10, 0).atZone(ZoneId.of("Asia/Jakarta")).toInstant()
+        val size = SizeF(360f, 100f)
+        fun drawn(ring: Boolean): Bitmap {
+            val views = if (ring) RingWidget.build(context, now, size) else PrayerWidget.build(context, now, true, size)
+            val view = views.apply(compose.activity, FrameLayout(compose.activity))
+            repeat(2) {
+                view.measure(View.MeasureSpec.makeMeasureSpec(720, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(200, View.MeasureSpec.EXACTLY))
+                view.layout(0, 0, 720, 200)
+            }
+            return draw(view)
+        }
+        for ((label, percent) in listOf("80%" to 80, "60%" to 60, "100%" to 100)) {
+            compose.onNodeWithText(label).performScrollTo().performClick()
+            compose.waitForIdle()
+            assertEquals(percent, SettingsStore.get(context).flow.value.widgetOpacity)
+            if (percent == 60) save("settings_opacity", draw(compose.activity.window.decorView))
+            for (ring in listOf(true, false)) {
+                val bitmap = drawn(ring)
+                save("opacity_${if (ring) "ring" else "five"}_$percent", bitmap)
+                // Between the texts, where only the background is.
+                val alpha = bitmap.getPixel(if (ring) 480 else 12, 100) ushr 24
+                assertEquals(255 * percent / 100f, alpha.toFloat(), 2f)
+                val opaque = (0 until 720 step 2).any { x -> (60 until 130 step 2).any { y -> bitmap.getPixel(x, y) ushr 24 == 255 } }
+                assertTrue(opaque)
+            }
+        }
+    }
+
     @Test
     fun ringPreview() {
         val view = compose.activity.layoutInflater.inflate(R.layout.ring_preview, FrameLayout(compose.activity), false)
