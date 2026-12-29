@@ -135,4 +135,6 @@
     <string name="dhuha_show">Tampil di halaman Hari ini.</string>
     <string name="dhuha_desc">Mulai saat tinggi matahari 4,5°.</string>
     <string name="widget_times">Waktu tambahan di widget</string>
+    <string name="ring">Hitung mundur</string>
+    <string name="ring_desc">Waktu sholat berikutnya, dengan lingkaran hitung mundur</string>
 </resources>

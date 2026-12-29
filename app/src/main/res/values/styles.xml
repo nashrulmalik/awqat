@@ -182,4 +182,85 @@
         <item name="android:layout_weight">0</item>
         <item name="android:autoSizeTextType">none</item>
     </style>
+
+    <!-- The capsule with one time and a ring. RingWidget sets the sizes to fit; these are for one low row. -->
+    <style name="RingBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:background">@drawable/ring_background</item>
+        <item name="android:baselineAligned">false</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:padding">8dp</item>
+    </style>
+
+    <style name="RingText">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">8dp</item>
+    </style>
+
+    <style name="RingRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+
+    <style name="RingLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:fallbackLineSpacing">false</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/widget_name</item>
+        <item name="android:textSize">12dp</item>
+    </style>
+
+    <style name="RingLabel.Name">
+        <item name="android:layout_marginEnd">6dp</item>
+        <item name="android:textSize">18dp</item>
+    </style>
+
+    <style name="RingLabel.Time">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/widget_time</item>
+        <item name="android:textSize">18dp</item>
+    </style>
+
+    <style name="RingIcon">
+        <item name="android:layout_width">14dp</item>
+        <item name="android:layout_height">14dp</item>
+        <item name="android:layout_marginEnd">3dp</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:tint">@color/widget_name</item>
+    </style>
+
+    <!-- As wide as it is high. -->
+    <style name="RingImage">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:adjustViewBounds">true</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:tint">@color/widget_next</item>
+    </style>
+
+    <style name="RingImage.Track">
+        <item name="android:alpha">0.25</item>
+    </style>
+
+    <style name="RingLeft">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:fallbackLineSpacing">false</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:gravity">center</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:textColor">@color/widget_time</item>
+        <item name="android:textSize">12dp</item>
+    </style>
 </resources>

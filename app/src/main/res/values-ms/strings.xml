@@ -135,4 +135,6 @@
     <string name="dhuha_show">Dipaparkan pada halaman Hari ini.</string>
     <string name="dhuha_desc">Bermula apabila matahari setinggi 4.5°.</string>
     <string name="widget_times">Waktu tambahan pada widget</string>
+    <string name="ring">Kiraan detik</string>
+    <string name="ring_desc">Waktu solat seterusnya, dengan bulatan kiraan detik</string>
 </resources>

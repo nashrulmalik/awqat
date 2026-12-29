@@ -135,4 +135,6 @@
     <string name="dhuha_show">오늘 화면에 표시됩니다.</string>
     <string name="dhuha_desc">태양 고도가 4.5°가 되면 시작됩니다.</string>
     <string name="widget_times">위젯에 추가할 시간</string>
+    <string name="ring">카운트다운</string>
+    <string name="ring_desc">다음 예배 시간과 원형 카운트다운</string>
 </resources>

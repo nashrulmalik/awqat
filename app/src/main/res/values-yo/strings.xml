@@ -135,4 +135,6 @@
     <string name="dhuha_show">Ó máa hàn ní ojú ìwé Òní.</string>
     <string name="dhuha_desc">Ó bẹ̀rẹ̀ nígbà tí oòrùn bá ga ní 4.5°.</string>
     <string name="widget_times">Àfikún àkókò lórí wíjẹ́ẹ̀tì</string>
+    <string name="ring">Kíka àkókò</string>
+    <string name="ring_desc">Àkókò ìrun tó kàn, pẹ̀lú òrùka tó ń ka àkókò</string>
 </resources>

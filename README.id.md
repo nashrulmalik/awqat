@@ -30,6 +30,7 @@ Tanpa iklan, akun, atau server.
 - **Alarm** yang mengikuti waktu sholat, imsak, terbit, Dhuha, pertengahan malam, atau sepertiga malam terakhir, misalnya 30 menit sebelum Subuh, dengan hari dan suara pilihan.
 - **Kiblat**: kompas ke arah Ka'bah dari lokasi yang dipilih, terhadap utara sejati.
 - **Widget 4×1**: lokasi dan tanggal, kotak lima waktu, dan bar hitung mundur yang menyusut sampai sholat berikutnya. Kalau diperbesar, tulisannya ikut membesar. Terbit dan Dhuha bisa ditambahkan dari setelan.
+- **Widget hitung mundur**: kapsul berisi satu waktu sholat berikutnya, lokasi, dan tanggal, di samping lingkaran yang menyusut sampai waktunya tiba.
 - **Senyap otomatis** saat masuk waktu, atau pada jam yang disematkan, lalu suara dikembalikan.
 - **21 bahasa**, termasuk tata letak kanan ke kiri.
 

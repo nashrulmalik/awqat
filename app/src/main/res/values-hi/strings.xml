@@ -135,4 +135,6 @@
     <string name="dhuha_show">आज वाले पेज पर दिखता है।</string>
     <string name="dhuha_desc">सूरज के 4.5° ऊपर आने पर शुरू होता है।</string>
     <string name="widget_times">विजेट पर अतिरिक्त समय</string>
+    <string name="ring">उलटी गिनती</string>
+    <string name="ring_desc">अगली नमाज़ का समय, गोल उलटी गिनती के साथ</string>
 </resources>

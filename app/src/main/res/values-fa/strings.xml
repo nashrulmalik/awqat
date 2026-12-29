@@ -135,4 +135,6 @@
     <string name="dhuha_show">در صفحهٔ امروز نمایش داده می‌شود.</string>
     <string name="dhuha_desc">وقتی خورشید ۴٫۵° بالا بیاید آغاز می‌شود.</string>
     <string name="widget_times">زمان‌های بیشتر در ابزارک</string>
+    <string name="ring">شمارش معکوس</string>
+    <string name="ring_desc">وقت نماز بعدی با حلقهٔ شمارش معکوس</string>
 </resources>

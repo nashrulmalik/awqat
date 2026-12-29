@@ -135,4 +135,6 @@
     <string name="dhuha_show">Wird auf der Seite „Heute“ angezeigt.</string>
     <string name="dhuha_desc">Beginnt, wenn die Sonne 4,5° hoch steht.</string>
     <string name="widget_times">Weitere Zeiten im Widget</string>
+    <string name="ring">Countdown</string>
+    <string name="ring_desc">Die nächste Gebetszeit mit einem Ring als Countdown</string>
 </resources>

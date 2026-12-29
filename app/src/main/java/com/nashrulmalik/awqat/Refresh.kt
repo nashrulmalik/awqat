@@ -20,6 +20,7 @@ import com.nashrulmalik.awqat.notice.PrayerNotice
 import com.nashrulmalik.awqat.silence.SilenceController
 import com.nashrulmalik.awqat.silence.SilenceService
 import com.nashrulmalik.awqat.widget.PrayerWidget
+import com.nashrulmalik.awqat.widget.RingWidget
 import java.time.Duration
 import java.time.Instant
 
@@ -97,9 +98,15 @@ fun refresh(context: Context, now: Instant = Instant.now(), foreground: Boolean 
     AlarmController(app).schedule(now)
     schedule(app, EventReceiver.ACTION_NOTICE, listOfNotNull(notice.next(now), pins.next(now)).minOrNull(), wake = true)
     schedule(app, EventReceiver.ACTION_SILENCE, silence.nextChange(now), wake = true)
-    val next = if (PrayerWidget.isPlaced(app)) PrayerWidget.nextChange(settings, now) else null
+    // The ring also tells the minutes in words, which only a new drawing can change.
+    val next = when {
+        RingWidget.isPlaced(app) -> RingWidget.nextChange(now)
+        PrayerWidget.isPlaced(app) -> PrayerWidget.nextChange(settings, now)
+        else -> null
+    }
     schedule(app, EventReceiver.ACTION_WIDGET, next, wake = false)
     PrayerWidget.update(app, now)
+    RingWidget.update(app, now)
 }
 
 fun canScheduleExact(context: Context): Boolean = Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||

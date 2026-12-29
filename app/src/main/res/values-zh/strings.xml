@@ -135,4 +135,6 @@
     <string name="dhuha_show">显示在“今天”页面。</string>
     <string name="dhuha_desc">太阳高度达到 4.5° 时开始。</string>
     <string name="widget_times">小组件中的额外时间</string>
+    <string name="ring">倒计时</string>
+    <string name="ring_desc">下一次礼拜时间，配有环形倒计时</string>
 </resources>

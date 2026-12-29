@@ -135,4 +135,6 @@
     <string name="dhuha_show">Bugün sayfasında gösterilir.</string>
     <string name="dhuha_desc">Güneş 4,5° yükselince başlar.</string>
     <string name="widget_times">Widget\'ta ek vakitler</string>
+    <string name="ring">Geri sayım</string>
+    <string name="ring_desc">Sıradaki namaz vakti ve geri sayan bir halka</string>
 </resources>

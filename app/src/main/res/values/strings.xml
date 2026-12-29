@@ -136,4 +136,6 @@
     <string name="dhuha_show">Shown on the Today page.</string>
     <string name="dhuha_desc">Starts when the sun is 4.5° high.</string>
     <string name="widget_times">Extra times on the widget</string>
+    <string name="ring">Countdown</string>
+    <string name="ring_desc">The next prayer time, with a ring that counts down</string>
 </resources>

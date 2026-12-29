@@ -135,4 +135,6 @@
     <string name="dhuha_show">Se muestra en la página Hoy.</string>
     <string name="dhuha_desc">Empieza cuando el sol está a 4,5° de altura.</string>
     <string name="widget_times">Horas adicionales en el widget</string>
+    <string name="ring">Cuenta atrás</string>
+    <string name="ring_desc">La próxima oración, con un anillo de cuenta atrás</string>
 </resources>

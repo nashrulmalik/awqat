@@ -135,4 +135,6 @@
     <string name="dhuha_show">Huonyeshwa kwenye ukurasa wa Leo.</string>
     <string name="dhuha_desc">Huanza jua likifika nyuzi 4.5° juu.</string>
     <string name="widget_times">Nyakati za ziada kwenye wijeti</string>
+    <string name="ring">Hesabu ya kurudi nyuma</string>
+    <string name="ring_desc">Wakati wa sala inayofuata, pamoja na duara linalohesabu</string>
 </resources>

@@ -135,4 +135,6 @@
     <string name="dhuha_show">Показывается на странице «Сегодня».</string>
     <string name="dhuha_desc">Начинается, когда солнце поднимается на 4,5°.</string>
     <string name="widget_times">Дополнительное время в виджете</string>
+    <string name="ring">Обратный отсчёт</string>
+    <string name="ring_desc">Время следующего намаза и кольцо обратного отсчёта</string>
 </resources>

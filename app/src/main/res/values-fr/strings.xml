@@ -135,4 +135,6 @@
     <string name="dhuha_show">S\'affiche sur la page Aujourd\'hui.</string>
     <string name="dhuha_desc">Commence quand le soleil est à 4,5° de hauteur.</string>
     <string name="widget_times">Heures supplémentaires dans le widget</string>
+    <string name="ring">Compte à rebours</string>
+    <string name="ring_desc">La prochaine prière, avec un anneau de compte à rebours</string>
 </resources>

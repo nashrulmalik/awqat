@@ -92,6 +92,7 @@ import com.nashrulmalik.awqat.notice.Greeting
 import com.nashrulmalik.awqat.silence.SilenceController
 import com.nashrulmalik.awqat.silence.nameRes
 import com.nashrulmalik.awqat.widget.PrayerWidget
+import com.nashrulmalik.awqat.widget.RingWidget
 import kotlinx.coroutines.launch
 import java.text.Normalizer
 import java.time.Instant
@@ -208,7 +209,7 @@ fun SettingsScreen(settings: Settings, now: Instant, update: ((Settings) -> Sett
         Header(R.string.widget_times)
         val widgets = remember { AppWidgetManager.getInstance(context) }
         val canAdd = widgets?.isRequestPinAppWidgetSupported == true
-        val widgetRows = if (canAdd) 3 else 2
+        val widgetRows = if (canAdd) 4 else 2
         SegmentedListItem(
             checked = settings.widgetSunrise,
             onCheckedChange = { on -> update { it.copy(widgetSunrise = on) } },
@@ -224,8 +225,11 @@ fun SettingsScreen(settings: Settings, now: Instant, update: ((Settings) -> Sett
             verticalAlignment = Alignment.CenterVertically,
         ) { Text(stringResource(R.string.dhuha)) }
         if (canAdd) {
-            Row1(stringResource(R.string.add_widget), null, 2, widgetRows) {
+            Row1(stringResource(R.string.add_widget), stringResource(R.string.widget_desc), 2, widgetRows) {
                 widgets.requestPinAppWidget(ComponentName(context, PrayerWidget::class.java), null, null)
+            }
+            Row1(stringResource(R.string.add_widget), stringResource(R.string.ring_desc), 3, widgetRows) {
+                widgets.requestPinAppWidget(ComponentName(context, RingWidget::class.java), null, null)
             }
         }
 

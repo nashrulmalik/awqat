@@ -135,4 +135,6 @@
     <string name="dhuha_show">Appare nella pagina Oggi.</string>
     <string name="dhuha_desc">Inizia quando il sole è alto 4,5°.</string>
     <string name="widget_times">Altri orari nel widget</string>
+    <string name="ring">Conto alla rovescia</string>
+    <string name="ring_desc">La prossima preghiera, con un anello per il conto alla rovescia</string>
 </resources>

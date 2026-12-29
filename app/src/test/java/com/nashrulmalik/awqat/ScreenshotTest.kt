@@ -62,6 +62,7 @@ import com.nashrulmalik.awqat.ui.Tab
 import com.nashrulmalik.awqat.ui.languagesByName
 import com.nashrulmalik.awqat.ui.TodayScreen
 import com.nashrulmalik.awqat.widget.PrayerWidget
+import com.nashrulmalik.awqat.widget.RingWidget
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -796,6 +797,94 @@ class ScreenshotTest {
         val s = SettingsStore.get(context).flow.value
         assertTrue(s.widgetSunrise && s.widgetDhuha)
         save("settings_widget", draw(compose.activity.window.decorView))
+    }
+
+    private fun ring(name: String, wDp: Int, hDp: Int, hour: Int = 10, minute: Int = 0, place: Place? = null): View {
+        settings { it.copy(place = place ?: it.place) }
+        val zone = SettingsStore.get(context).flow.value.place.zone
+        val now = LocalDate.of(2027, 1, 7).atTime(hour, minute).atZone(zone).toInstant()
+        val density = context.resources.displayMetrics.density
+        val parent = FrameLayout(compose.activity)
+        val view = RingWidget.build(context, now, SizeF(wDp.toFloat(), hDp.toFloat())).apply(compose.activity, parent)
+        val w = (wDp * density).toInt()
+        val h = (hDp * density).toInt()
+        view.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY))
+        view.layout(0, 0, w, h)
+        parent.setBackgroundColor(0xFF5B7F95.toInt())
+        parent.addView(view)
+        parent.layout(0, 0, w, h)
+        save(name, draw(parent))
+        for (id in listOf(R.id.name, R.id.time, R.id.left, R.id.date)) {
+            val t = view.findViewById<TextView>(id)
+            assertEquals("${t.text}", 0, t.layout.getEllipsisCount(0))
+            assertTrue("${t.text}", t.layout.getLineWidth(0) <= t.width && t.layout.height <= t.height)
+            assertTrue("${t.text} ${t.textSize / density}", t.textSize / density >= 9)
+        }
+        // The ring is round and its text stays inside it.
+        val ring = view.findViewById<View>(R.id.ring_left)
+        assertTrue("${ring.width} ${ring.height}", ring.width >= 0.3f * h)
+        val left = view.findViewById<TextView>(R.id.left)
+        assertTrue((0 until left.layout.lineCount).all { left.layout.getLineWidth(it) < 0.68f * ring.width })
+        return view
+    }
+
+    @Test
+    fun ringShowsOnlyTheNextTime() {
+        val view = ring("ring", 372, 100)
+        fun text(id: Int, v: View = view) = v.findViewById<TextView>(id).text.toString()
+        assertEquals(
+            listOf("Dzuhur", "11.47", "Yogyakarta", "Kam, 7 Jan"),
+            listOf(R.id.name, R.id.time, R.id.place, R.id.date).map { text(it) },
+        )
+        assertEquals(listOf("1", "47"), text(R.id.left).lines().map { it.filter(Char::isDigit) })
+        assertEquals("7", text(R.id.left, ring("ring_almost", 372, 100, 11, 40)).filter(Char::isDigit))
+        val now = LocalDate.of(2027, 1, 7).atTime(10, 0, 20).atZone(ZoneId.of("Asia/Jakarta")).toInstant()
+        assertEquals(now.plusSeconds(40), RingWidget.nextChange(now))
+    }
+
+    @Test fun ringJustStarted() { ring("ring_full", 372, 100, 15, 14) }
+    @Test fun ringLow() { ring("ring_low", 340, 56) }
+    @Test fun ringNarrow() { ring("ring_narrow", 250, 70) }
+    @Test fun ringNarrowest() { ring("ring_narrowest", 180, 90) }
+    @Test fun ringHighCell() { ring("ring_high", 360, 150) }
+    @Test fun ringTablet() { ring("ring_tablet", 700, 130) }
+    @Test @Config(qualifiers = "en-rUS-xhdpi") fun ringLongPlace() { ring("ring_en", 340, 90, place = Places.all.maxBy { it.name.length }) }
+    @Test @Config(qualifiers = "ar-ldrtl-night-xhdpi") fun ringArabicDark() { ring("ring_ar", 372, 100) }
+    @Test @Config(qualifiers = "in-night-xhdpi") fun ringDark() { ring("ring_dark", 372, 100) }
+    @Test @Config(sdk = [29]) fun ringAndroid10() { ring("ring_29", 372, 100) }
+
+    @Test
+    fun ringFitsInAllLanguages() {
+        for (tag in LANGUAGES) {
+            RuntimeEnvironment.setQualifiers("+" + "b+" + tag.replace("-", "+"))
+            ring("ring_lang_$tag", 340, 90, 15, 20)
+        }
+    }
+
+    @Test
+    fun ringPreview() {
+        val view = compose.activity.layoutInflater.inflate(R.layout.ring_preview, FrameLayout(compose.activity), false)
+        view.measure(View.MeasureSpec.makeMeasureSpec(744, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(200, View.MeasureSpec.EXACTLY))
+        view.layout(0, 0, 744, 200)
+        save("ring_preview", draw(view))
+    }
+
+    /** Placed on its own it is redrawn too, as the clock moves on. */
+    @Test
+    fun ringIsKeptUpToDate() {
+        settings()
+        val shadow = shadowOf(AppWidgetManager.getInstance(context))
+        val id = shadow.createWidget(RingWidget::class.java, R.layout.ring)
+        assertTrue(RingWidget.isPlaced(context) && !PrayerWidget.isPlaced(context))
+        val s = SettingsStore.get(context).flow.value
+        val dhuhr = s.schedule.day(LocalDate.of(2027, 1, 7)).instant(Prayer.DHUHR)
+        fun text(id2: Int) = shadow.getViewFor(id).findViewById<TextView>(id2).text.toString()
+        refresh(context, dhuhr.minusSeconds(130))
+        assertEquals("Dzuhur" to "3", text(R.id.name) to text(R.id.left).filter(Char::isDigit))
+        refresh(context, dhuhr.minusSeconds(120))
+        assertEquals("2", text(R.id.left).filter(Char::isDigit))
+        refresh(context, dhuhr)
+        assertEquals("Ashar", text(R.id.name))
     }
 
     @Test fun widgetTwoRows() = grown("widget_grown_phone", 360, 200, 1.1f, 1.3f)
