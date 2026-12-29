@@ -141,4 +141,8 @@
     <string name="style_solid">Kíkún</string>
     <string name="style_semi">Ìdajì híhàn</string>
     <string name="style_clear">Híhàn gbangba</string>
+    <string name="sun">Ipa oòrùn</string>
+    <string name="sun_desc">Ìrìn oòrùn lónìí, pẹ̀lú àkókò ìrun márùn-ún</string>
+    <string name="dial">Kíka àkókò ńlá</string>
+    <string name="dial_desc">Òrùka ńlá tó ń ka àkókò lẹ́gbẹ̀ẹ́ àkókò ìrun márùn-ún</string>
 </resources>

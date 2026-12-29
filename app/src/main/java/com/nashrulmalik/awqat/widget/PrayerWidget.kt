@@ -1,28 +1,17 @@
 package com.nashrulmalik.awqat.widget
 
-import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
-import android.content.Intent
-import android.graphics.Paint
-import android.graphics.Typeface
-import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
 import android.util.SizeF
 import android.util.TypedValue
 import android.widget.RemoteViews
-import androidx.core.content.ContextCompat
-import com.nashrulmalik.awqat.MainActivity
 import com.nashrulmalik.awqat.R
 import com.nashrulmalik.awqat.core.Prayer
 import com.nashrulmalik.awqat.data.Settings
-import com.nashrulmalik.awqat.data.SettingsStore
-import com.nashrulmalik.awqat.data.nameIn
 import com.nashrulmalik.awqat.refresh
-import com.nashrulmalik.awqat.silence.nameRes
-import com.nashrulmalik.awqat.ui.Formats
 import java.time.Duration
 import java.time.Instant
 
@@ -51,8 +40,6 @@ class PrayerWidget : AppWidgetProvider() {
         private const val PADDING = 4
         private const val CELL_PADDING = 3
         private const val ROWS = 37
-        private const val NAME_FONT = "sans-serif"
-        private const val TIME_FONT = "sans-serif-medium"
 
         fun isPlaced(context: Context) = widgetIds(context, PrayerWidget::class.java).isNotEmpty()
 
@@ -66,30 +53,22 @@ class PrayerWidget : AppWidgetProvider() {
             return minOf(tick, next, midnight)
         }
 
-        private class Cell(val name: String, val time: String, val at: Instant)
-
         fun update(context: Context, now: Instant) = updateWidgets(
             // Before the launcher tells any size: it picks the largest one that fits.
             context, PrayerWidget::class.java, listOf(SizeF(100f, 40f), SizeF(100f, BAR_HEIGHT.toFloat())),
         ) { size -> build(context, now, bar = size.height >= BAR_HEIGHT, size) }
 
-        /** The largest text size, in dp, at which each of [texts] is at most [width] dp wide. */
-        private fun fit(texts: List<String>, font: String, width: Float): Float {
-            val paint = Paint().apply { typeface = Typeface.create(font, Typeface.NORMAL); textSize = 100f }
-            return width / texts.maxOf(paint::measureText) * 100f
-        }
-
         /** In dp, the same for all prayers. */
         private class TextSizes(val name: Float, val time: Float)
 
         /** Limited by the width or by the height of the box. */
-        private fun textSizes(cells: List<Cell>, size: SizeF, scale: Float): TextSizes {
+        private fun textSizes(cells: List<WidgetCell>, size: SizeF, scale: Float): TextSizes {
             val names = cells.map { it.name }
             val times = cells.map { it.time }
             val height = size.height - ROWS * scale - 2 * PADDING
             val cell = ((size.width - 2 * PADDING) / (cells.size + NEXT_EXTRA) - 2 * CELL_PADDING) * 0.96f
-            val time = minOf(fit(times, TIME_FONT, cell), height * 0.45f)
-            return TextSizes(minOf(fit(names, NAME_FONT, cell), time * 0.65f), time)
+            val time = minOf(fit(times, MEDIUM, cell), height * 0.45f)
+            return TextSizes(minOf(fit(names, REGULAR, cell), time * 0.65f), time)
         }
 
         /** [size] is in dp; without it, or up to one row high, the text has its normal size. */
@@ -97,34 +76,17 @@ class PrayerWidget : AppWidgetProvider() {
             context: Context, now: Instant, bar: Boolean, size: SizeF? = null, lightWallpaper: Boolean = wallpaperIsLight(context),
         ): RemoteViews {
             val scale = size?.takeIf { bar }?.let(::widgetScale)
-            val text = ContextCompat.getContextForLanguage(context)
-            val formats = Formats(text)
-            val settings = SettingsStore.get(context).flow.value
-            val schedule = settings.schedule
-            // After Isha this is already tomorrow's day.
-            val (from, until, _, day) = schedule.countdown(now, settings.widgetDhuha)
-            fun cell(name: Int, at: Instant) =
-                Cell(text.getString(name), formats.shortTime(at.atZone(day.zone).toLocalTime()), at)
-            fun cell(prayer: Prayer) =
-                cell(if (schedule.isJumuah(prayer, day.date)) R.string.jumuah else prayer.nameRes(), day.instant(prayer))
-            val cells = buildList {
-                add(cell(Prayer.FAJR))
-                if (settings.widgetSunrise) add(cell(R.string.sunrise_short, day.instant(Prayer.SUNRISE)))
-                if (settings.widgetDhuha) day.dhuha?.let { add(cell(R.string.dhuha, it)) }
-                for (prayer in Prayer.obligatory - Prayer.FAJR) add(cell(prayer))
-            }
+            val content = WidgetContent(context, now)
+            val text = content.text
+            val settings = content.settings
+            val (from, until, _, day) = content.countdown
+            val cells = content.cells
             // Only sunrise can be missing from the box.
             val target = cells.firstOrNull { it.at == until }
-            val highlighted = target ?: cells.first()
+            val highlighted = content.highlighted
             val large = if (size == null || scale == null) null else textSizes(cells, size, scale)
             val row = RemoteViews(context.packageName, R.layout.widget)
-            val headerLayout = if (lightWallpaper) R.layout.widget_header_dark else R.layout.widget_header
-            val header = RemoteViews(context.packageName, headerLayout)
-            header.setTextViewText(R.id.place, settings.place.nameIn(formats.locale))
-            header.setTextViewText(R.id.date, formats.weekday(schedule.today(now)))
-            if (scale != null) header.enlarge(scale, R.id.header_row, 19, listOf(R.id.place, R.id.date), listOf(R.id.place_icon, R.id.date_icon))
-            row.removeAllViews(R.id.header)
-            row.addView(R.id.header, header)
+            row.addHeader(context, content, lightWallpaper, scale)
             val look = WidgetLook(settings.widgetStyle, lightWallpaper)
             look.setBackground(
                 row, R.drawable.widget_background, R.drawable.widget_background_semi,
@@ -174,12 +136,7 @@ class PrayerWidget : AppWidgetProvider() {
                 }
                 row.addView(android.R.id.background, cell)
             }
-            row.setOnClickPendingIntent(
-                R.id.root,
-                PendingIntent.getActivity(
-                    context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE,
-                ),
-            )
+            row.openApp(context, R.id.root)
             return row
         }
     }

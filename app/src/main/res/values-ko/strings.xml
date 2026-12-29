@@ -141,4 +141,8 @@
     <string name="style_solid">불투명</string>
     <string name="style_semi">반투명</string>
     <string name="style_clear">투명</string>
+    <string name="sun">태양의 길</string>
+    <string name="sun_desc">오늘 태양의 움직임과 다섯 번의 예배 시간</string>
+    <string name="dial">큰 카운트다운</string>
+    <string name="dial_desc">큰 원형 카운트다운과 다섯 번의 예배 시간</string>
 </resources>

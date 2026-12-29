@@ -141,4 +141,8 @@
     <string name="style_solid">নিরেট</string>
     <string name="style_semi">আধা স্বচ্ছ</string>
     <string name="style_clear">স্বচ্ছ</string>
+    <string name="sun">সূর্যের পথ</string>
+    <string name="sun_desc">আজ সূর্যের গতিপথ, সঙ্গে পাঁচ ওয়াক্ত নামাজের সময়</string>
+    <string name="dial">বড় কাউন্টডাউন</string>
+    <string name="dial_desc">পাঁচ ওয়াক্তের পাশে বড় গোল কাউন্টডাউন</string>
 </resources>

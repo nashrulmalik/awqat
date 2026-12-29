@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This id with clipToOutline tells launchers that the widget rounds its own corners. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@android:id/background"
+    style="@style/LargeBox"
+    android:clipToOutline="true"
+    android:orientation="vertical"
+    android:padding="4dp"
+    tools:ignore="HardcodedText,SpUsage"
+    tools:targetApi="31">
+
+    <LinearLayout
+        style="@style/SunPart"
+        android:layout_weight="26"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="10dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout style="@style/RingRow">
+
+                <TextView
+                    android:id="@+id/name"
+                    style="@style/RingLabel.Name" />
+
+                <TextView
+                    android:id="@+id/time"
+                    style="@style/RingLabel.Time" />
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/RingRow"
+                android:layout_marginTop="3dp"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:id="@+id/place_icon"
+                    style="@style/RingIcon"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_location" />
+
+                <TextView
+                    android:id="@+id/place"
+                    style="@style/RingLabel"
+                    android:layout_marginEnd="8dp" />
+
+                <ImageView
+                    android:id="@+id/date_icon"
+                    style="@style/RingIcon"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_calendar" />
+
+                <TextView
+                    android:id="@+id/date"
+                    style="@style/RingLabel" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/left"
+            style="@style/SunPill"
+            android:layout_marginStart="8dp" />
+    </LinearLayout>
+
+    <FrameLayout
+        style="@style/SunPart"
+        android:layout_weight="46">
+
+        <ImageView
+            android:id="@+id/sun_passed"
+            style="@style/SunImage.Passed"
+            android:contentDescription="@null" />
+
+        <ImageView
+            android:id="@+id/sun_ahead"
+            style="@style/SunImage"
+            android:contentDescription="@null" />
+
+        <ImageView
+            android:id="@+id/sun"
+            style="@style/SunImage.Sun"
+            android:contentDescription="@null" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/cells"
+        style="@style/SunPart"
+        android:layout_weight="28" />
+</LinearLayout>

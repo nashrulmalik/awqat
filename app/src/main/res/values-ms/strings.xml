@@ -141,4 +141,8 @@
     <string name="style_solid">Pejal</string>
     <string name="style_semi">Separa lut sinar</string>
     <string name="style_clear">Lut sinar</string>
+    <string name="sun">Laluan matahari</string>
+    <string name="sun_desc">Perjalanan matahari hari ini, dengan lima waktu solat</string>
+    <string name="dial">Kiraan detik besar</string>
+    <string name="dial_desc">Bulatan kiraan detik besar di sebelah lima waktu solat</string>
 </resources>

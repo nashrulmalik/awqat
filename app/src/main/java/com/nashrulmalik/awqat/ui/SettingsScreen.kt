@@ -101,8 +101,10 @@ import com.nashrulmalik.awqat.data.sortedFor
 import com.nashrulmalik.awqat.notice.Greeting
 import com.nashrulmalik.awqat.silence.SilenceController
 import com.nashrulmalik.awqat.silence.nameRes
+import com.nashrulmalik.awqat.widget.DialWidget
 import com.nashrulmalik.awqat.widget.PrayerWidget
 import com.nashrulmalik.awqat.widget.RingWidget
+import com.nashrulmalik.awqat.widget.SunWidget
 import java.text.Normalizer
 import java.time.Instant
 import java.util.Locale
@@ -235,7 +237,7 @@ fun SettingsScreen(settings: Settings, now: Instant, update: ((Settings) -> Sett
         ) { Text(stringResource(R.string.dhuha)) }
 
         Spacer(Modifier.height(16.dp))
-        val widgetRows = if (canAdd) 3 else 1
+        val widgetRows = if (canAdd) 1 + ADDABLE.size else 1
         SegmentedListItem(
             shapes = ListItemDefaults.segmentedShapes(0, widgetRows), colors = rowColors(),
             supportingContent = {
@@ -243,11 +245,10 @@ fun SettingsScreen(settings: Settings, now: Instant, update: ((Settings) -> Sett
             },
         ) { Text(stringResource(R.string.widget_style)) }
         if (canAdd) {
-            Row1(stringResource(R.string.add_widget), stringResource(R.string.widget_desc), 1, widgetRows) {
-                widgets.requestPinAppWidget(ComponentName(context, PrayerWidget::class.java), null, null)
-            }
-            Row1(stringResource(R.string.add_widget), stringResource(R.string.ring_desc), 2, widgetRows) {
-                widgets.requestPinAppWidget(ComponentName(context, RingWidget::class.java), null, null)
+            for ((index, widget) in ADDABLE.withIndex()) {
+                Row1(stringResource(R.string.add_widget), stringResource(widget.first), index + 1, widgetRows) {
+                    widgets.requestPinAppWidget(ComponentName(context, widget.second), null, null)
+                }
             }
         }
 
@@ -372,6 +373,13 @@ private fun ModePicker(mode: SilentMode, onChange: (SilentMode) -> Unit) {
         ) { Text(stringResource(R.string.mode_silent), maxLines = 1) }
     }
 }
+
+private val ADDABLE = listOf(
+    R.string.widget_desc to PrayerWidget::class.java,
+    R.string.ring_desc to RingWidget::class.java,
+    R.string.sun_desc to SunWidget::class.java,
+    R.string.dial_desc to DialWidget::class.java,
+)
 
 /** Each style as a small widget on a wallpaper. */
 @Composable

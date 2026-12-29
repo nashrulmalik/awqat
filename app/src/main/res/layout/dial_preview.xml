@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    style="@style/WidgetRoot"
+    tools:ignore="HardcodedText,SpUsage">
+
+    <LinearLayout
+        style="@style/WidgetHeader">
+
+        <ImageView
+            style="@style/WidgetIcon"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_location" />
+
+        <TextView
+            android:id="@+id/place"
+            style="@style/WidgetInfo"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="Yogyakarta" />
+
+        <ImageView
+            style="@style/WidgetIcon"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_calendar" />
+
+        <TextView
+            android:id="@+id/date"
+            style="@style/WidgetInfo"
+            android:text="12/26" />
+    </LinearLayout>
+
+    <!-- This id with clipToOutline tells launchers that the widget rounds its own corners; otherwise
+         Android 12 and later clip everything outside this box, the header included. -->
+    <LinearLayout
+        android:id="@android:id/background"
+        style="@style/LargeBox"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:baselineAligned="false"
+        android:clipToOutline="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="12dp"
+        tools:targetApi="31">
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/ring_track"
+                style="@style/RingImage.Track"
+                android:contentDescription="@null"
+                android:src="@drawable/ring_preview_track" />
+
+            <ImageView
+                android:id="@+id/ring_left"
+                style="@style/RingImage"
+                android:contentDescription="@null"
+                android:src="@drawable/ring_preview_left" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/name"
+                    style="@style/DialText"
+                    android:text="@string/dhuhr" />
+
+                <TextView
+                    android:id="@+id/time"
+                    style="@style/DialText.Time"
+                    android:layout_marginVertical="2dp"
+                    android:text="11:45"
+                    android:textSize="30dp" />
+
+                <TextView
+                    android:id="@+id/left"
+                    style="@style/DialText.Left"
+                    android:text="1:47" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/cells"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout style="@style/DialLine.Past">
+
+                <TextView
+                    style="@style/DialText"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="@string/fajr"
+                    android:textSize="12dp" />
+
+                <TextView
+                    style="@style/DialText.Time"
+                    android:text="04:15"
+                    android:textSize="15dp" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/DialLine.Next">
+
+                <TextView
+                    style="@style/DialText"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:textColor="@color/widget_on_next"
+                    android:text="@string/dhuhr"
+                    android:textSize="12dp" />
+
+                <TextView
+                    style="@style/DialText.Time"
+                    android:textColor="@color/widget_on_next"
+                    android:text="11:45"
+                    android:textSize="15dp" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/DialLine">
+
+                <TextView
+                    style="@style/DialText"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="@string/asr"
+                    android:textSize="12dp" />
+
+                <TextView
+                    style="@style/DialText.Time"
+                    android:text="15:10"
+                    android:textSize="15dp" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/DialLine">
+
+                <TextView
+                    style="@style/DialText"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="@string/maghrib"
+                    android:textSize="12dp" />
+
+                <TextView
+                    style="@style/DialText.Time"
+                    android:text="18:00"
+                    android:textSize="15dp" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/DialLine">
+
+                <TextView
+                    style="@style/DialText"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="@string/isha"
+                    android:textSize="12dp" />
+
+                <TextView
+                    style="@style/DialText.Time"
+                    android:text="19:15"
+                    android:textSize="15dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

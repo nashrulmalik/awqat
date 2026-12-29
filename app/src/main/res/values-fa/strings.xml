@@ -141,4 +141,8 @@
     <string name="style_solid">یک‌دست</string>
     <string name="style_semi">نیمه‌شفاف</string>
     <string name="style_clear">شفاف</string>
+    <string name="sun">مسیر خورشید</string>
+    <string name="sun_desc">مسیر خورشید در امروز با پنج وقت نماز</string>
+    <string name="dial">شمارش معکوس بزرگ</string>
+    <string name="dial_desc">حلقهٔ بزرگ شمارش معکوس در کنار پنج وقت نماز</string>
 </resources>

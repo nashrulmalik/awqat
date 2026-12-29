@@ -31,6 +31,8 @@ Tanpa iklan, akun, atau server.
 - **Kiblat**: kompas ke arah Ka'bah dari lokasi yang dipilih, terhadap utara sejati.
 - **Widget 4×1**: lokasi dan tanggal, kotak lima waktu, dan bar hitung mundur yang menyusut sampai sholat berikutnya. Terbit dan Dhuha bisa ditambahkan dari setelan.
 - **Widget hitung mundur**: kapsul berisi satu waktu sholat berikutnya, lokasi, dan tanggal, di samping lingkaran yang menyusut sampai waktunya tiba.
+- **Widget jalur matahari** (4×3): matahari bergerak di lengkungan dari Subuh sampai Isya, di atas lima waktu sholat.
+- **Widget hitung mundur besar** (4×2): lingkaran hitung mundur besar di samping daftar ringkas lima waktu, dengan lokasi dan tanggal di atas kotaknya.
 - **Senyap otomatis** saat masuk waktu, atau pada jam yang disematkan, lalu suara dikembalikan.
 - **21 bahasa**, termasuk tata letak kanan ke kiri.
 

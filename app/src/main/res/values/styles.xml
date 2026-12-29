@@ -48,6 +48,7 @@
         <item name="android:shadowRadius">3</item>
         <item name="android:textColor">#FFFFFF</item>
         <item name="android:textSize">12dp</item>
+        <item name="android:textAlignment">viewStart</item>
     </style>
 
     <style name="WidgetInfo.Dark">
@@ -246,6 +247,85 @@
         <item name="android:textSize">12dp</item>
     </style>
 
+    <!-- The large widgets. SunWidget and DialWidget set the text sizes. -->
+    <style name="LargeBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:background">@drawable/widget_background</item>
+        <item name="android:baselineAligned">false</item>
+    </style>
+
+    <style name="SunPart">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:baselineAligned">false</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+
+    <style name="SunPill">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/widget_next</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:paddingHorizontal">14dp</item>
+        <item name="android:paddingVertical">5dp</item>
+        <item name="android:textColor">@color/widget_on_next</item>
+        <item name="android:textSize">14dp</item>
+    </style>
+
+    <style name="SunImage">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:tint">@color/widget_next</item>
+    </style>
+
+    <style name="SunImage.Passed">
+        <item name="android:alpha">0.4</item>
+    </style>
+
+    <style name="SunImage.Sun">
+        <item name="android:tint">@color/widget_sun</item>
+    </style>
+
+    <style name="DialLine">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingHorizontal">10dp</item>
+    </style>
+
+    <style name="DialLine.Past">
+        <item name="android:alpha">0.6</item>
+    </style>
+
+    <style name="DialLine.Next">
+        <item name="android:background">@drawable/widget_next</item>
+    </style>
+
+    <style name="DialText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fallbackLineSpacing">false</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/widget_name</item>
+        <item name="android:textSize">13dp</item>
+    </style>
+
+    <style name="DialText.Time">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/widget_time</item>
+    </style>
+
+    <style name="DialText.Left">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/widget_next</item>
+    </style>
+
     <!-- White on the wallpaper itself, when the widget has no background. -->
     <style name="WidgetName.Clear">
         <item name="android:shadowColor">#99000000</item>
@@ -312,6 +392,35 @@
     </style>
 
     <style name="RingImage.Track.Clear">
+        <item name="android:tint">@android:color/white</item>
+    </style>
+
+    <style name="DialText.Clear">
+        <item name="android:shadowColor">#99000000</item>
+        <item name="android:shadowDy">1</item>
+        <item name="android:shadowRadius">3</item>
+        <item name="android:textColor">@android:color/white</item>
+    </style>
+
+    <style name="DialText.Time.Clear">
+        <item name="android:shadowColor">#99000000</item>
+        <item name="android:shadowDy">1</item>
+        <item name="android:shadowRadius">3</item>
+        <item name="android:textColor">@android:color/white</item>
+    </style>
+
+    <style name="DialText.Left.Clear">
+        <item name="android:shadowColor">#99000000</item>
+        <item name="android:shadowDy">1</item>
+        <item name="android:shadowRadius">3</item>
+        <item name="android:textColor">@android:color/white</item>
+    </style>
+
+    <style name="SunImage.Clear">
+        <item name="android:tint">@android:color/white</item>
+    </style>
+
+    <style name="SunImage.Passed.Clear">
         <item name="android:tint">@android:color/white</item>
     </style>
 </resources>

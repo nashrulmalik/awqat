@@ -141,4 +141,8 @@
     <string name="style_solid">不透明</string>
     <string name="style_semi">半透明</string>
     <string name="style_clear">透明</string>
+    <string name="sun">太陽軌跡</string>
+    <string name="sun_desc">今天太陽的軌跡與五次禮拜時間</string>
+    <string name="dial">大倒數</string>
+    <string name="dial_desc">大環形倒數與五次禮拜時間</string>
 </resources>

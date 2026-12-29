@@ -1,0 +1,176 @@
+package com.nashrulmalik.awqat.widget
+
+import android.app.PendingIntent
+import android.content.Context
+import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.Typeface
+import android.os.Build
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.style.RelativeSizeSpan
+import android.util.TypedValue
+import android.view.View
+import android.widget.RemoteViews
+import androidx.core.content.ContextCompat
+import androidx.core.graphics.createBitmap
+import com.nashrulmalik.awqat.MainActivity
+import com.nashrulmalik.awqat.R
+import com.nashrulmalik.awqat.core.Countdown
+import com.nashrulmalik.awqat.core.Prayer
+import com.nashrulmalik.awqat.data.SettingsStore
+import com.nashrulmalik.awqat.data.nameIn
+import com.nashrulmalik.awqat.silence.nameRes
+import com.nashrulmalik.awqat.ui.Formats
+import java.time.Duration
+import java.time.Instant
+
+internal class WidgetCell(val name: String, val time: String, val at: Instant)
+
+/** What the widgets tell, in the language of the app. */
+internal class WidgetContent(context: Context, now: Instant) {
+    val text: Context = ContextCompat.getContextForLanguage(context)
+    val rtl = text.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
+    val formats = Formats(text)
+    val settings = SettingsStore.get(context).flow.value
+    private val schedule = settings.schedule
+
+    /** After Isha its day is already tomorrow. */
+    val countdown = schedule.countdown(now, settings.widgetDhuha)
+    private val day = countdown.day
+    val name = countdown.prayer?.let(::name) ?: text.getString(R.string.dhuha)
+    val time = formats.time(countdown.until.atZone(day.zone).toLocalTime())
+    val place = settings.place.nameIn(formats.locale)
+    val date = formats.weekday(schedule.today(now))
+
+    /** Rounded up like on the first page, so that one minute shows until the time has really begun. */
+    private val minutes = ((Duration.between(now, countdown.until).seconds + 59) / 60).toInt()
+
+    /** The hours and the minutes that are left, without those that are zero. */
+    val left = listOfNotNull(
+        formats.duration(minutes / 60 * 60).takeIf { minutes >= 60 },
+        formats.duration(minutes % 60).takeIf { minutes % 60 > 0 },
+    )
+
+    /** The five prayers, and sunrise and Dhuha if the user added them. */
+    val cells = buildList {
+        add(cell(Prayer.FAJR))
+        if (settings.widgetSunrise) add(cell(text.getString(R.string.sunrise_short), day.instant(Prayer.SUNRISE)))
+        if (settings.widgetDhuha) day.dhuha?.let { add(cell(text.getString(R.string.dhuha), it)) }
+        for (prayer in Prayer.obligatory - Prayer.FAJR) add(cell(prayer))
+    }
+
+    /** The next one, or Fajr until a sunrise that is not shown. */
+    val highlighted = cells.firstOrNull { it.at == countdown.until } ?: cells.first()
+
+    private fun name(prayer: Prayer) =
+        text.getString(if (schedule.isJumuah(prayer, day.date)) R.string.jumuah else prayer.nameRes())
+
+    private fun cell(name: String, at: Instant) = WidgetCell(name, formats.shortTime(at.atZone(day.zone).toLocalTime()), at)
+
+    private fun cell(prayer: Prayer) = cell(name(prayer), day.instant(prayer))
+}
+
+/** The app's language can have another direction than the launcher's. */
+internal fun RemoteViews.setDirection(rtl: Boolean, root: Int = android.R.id.background) =
+    setInt(root, "setLayoutDirection", if (rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR)
+
+/** What styles.xml says, in dp: the height of the row above the box. */
+internal const val HEADER = 19
+
+/** Place and date in a row above the box, on the wallpaper itself. */
+internal fun RemoteViews.addHeader(context: Context, content: WidgetContent, lightWallpaper: Boolean, scale: Float?) {
+    val layout = if (lightWallpaper) R.layout.widget_header_dark else R.layout.widget_header
+    val header = RemoteViews(context.packageName, layout)
+    header.setTextViewText(R.id.place, content.place)
+    header.setTextViewText(R.id.date, content.date)
+    if (scale != null) header.enlarge(scale, R.id.header_row, HEADER, listOf(R.id.place, R.id.date), listOf(R.id.place_icon, R.id.date_icon))
+    removeAllViews(R.id.header)
+    addView(R.id.header, header)
+}
+
+internal fun RemoteViews.openApp(context: Context, id: Int) = setOnClickPendingIntent(
+    id, PendingIntent.getActivity(context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE),
+)
+
+/** The ring's bitmap, in pixels: enough for a row on a sharp screen. Its stroke is a twelfth of it. */
+private const val PIXELS = 336
+private const val STROKE = PIXELS / 12f
+
+/** The units beside the numbers in the ring are this much smaller. */
+internal const val UNIT = 0.62f
+
+/** What styles.xml says, in dp: an icon with its margin, and the space between place and date. */
+private const val ICON = 17f
+private const val GAP = 8
+
+/** Less of the place's name than this, in dp, says nothing. */
+private const val LEAST_PLACE = 36f
+
+/** The ring behind and the part that is left. The layout colours them, so that they follow the theme. */
+internal fun rings(countdown: Countdown, now: Instant): Pair<Bitmap, Bitmap> {
+    val (from, until) = countdown
+    val left = 360f * Duration.between(now, until).seconds / Duration.between(from, until).seconds
+    // The round ends stick out by half a stroke each; leave a little more than that between the parts.
+    val gap = Math.toDegrees(1.6 * STROKE / ((PIXELS - STROKE) / 2)).toFloat()
+    fun arc(start: Float, sweep: Float) = createBitmap(PIXELS, PIXELS, Bitmap.Config.ALPHA_8).also {
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = STROKE
+            strokeCap = Paint.Cap.ROUND
+        }
+        val edge = STROKE / 2
+        Canvas(it).drawArc(edge, edge, PIXELS - edge, PIXELS - edge, start - 90, sweep, false, paint)
+    }
+    fun part(start: Float, sweep: Float) =
+        if (sweep > 360 - gap) arc(0f, 360f) else arc(start + gap / 2, (sweep - gap).coerceAtLeast(0.1f))
+    val passed = 360 - left
+    val track = if (passed < gap) createBitmap(PIXELS, PIXELS, Bitmap.Config.ALPHA_8) else part(0f, passed)
+    return track to part(passed, left)
+}
+
+internal val REGULAR = Typeface.create("sans-serif", Typeface.NORMAL)
+internal val MEDIUM = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+
+/** For a text size of 1. */
+internal fun width(text: String, font: Typeface) =
+    Paint().apply { typeface = font; textSize = 100f }.measureText(text) / 100
+
+internal fun smallUnits(line: String) = SpannableStringBuilder(line).apply {
+    var from = 0
+    while (from < line.length) {
+        var to = from
+        while (to < line.length && line[to].isDigit() == line[from].isDigit()) to++
+        if (!line[from].isDigit()) setSpan(RelativeSizeSpan(UNIT), from, to, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        from = to
+    }
+}
+
+/** The date is always whole. In a narrow widget the icons go first, then the end of the place's name. */
+internal fun RemoteViews.placeAndDate(place: String, date: String, room: Float, height: Float, density: Float) {
+    setTextViewText(R.id.place, place)
+    setTextViewText(R.id.date, date)
+    val placeWidth = width(place, REGULAR) * 12 + 1
+    val dateWidth = width(date, REGULAR) * 12 + 1
+    val icons = room - dateWidth - 2 * ICON - GAP >= minOf(placeWidth, LEAST_PLACE)
+    if (!icons) for (id in listOf(R.id.place_icon, R.id.date_icon)) setViewVisibility(id, View.GONE)
+    val fixed = if (icons) 2 * ICON + GAP else GAP.toFloat()
+    // Before Android 12 the size of the icons is fixed, so the text keeps its size too.
+    val most = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) minOf(height / 100, 2f) else 1f
+    val scale = minOf(most, room / (placeWidth + dateWidth + fixed)).coerceAtLeast(1f)
+    for (id in listOf(R.id.place, R.id.date)) setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_DIP, 12 * scale)
+    if (scale > 1 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        for (id in listOf(R.id.place_icon, R.id.date_icon)) {
+            setViewLayoutWidth(id, 14 * scale, TypedValue.COMPLEX_UNIT_DIP)
+            setViewLayoutHeight(id, 14 * scale, TypedValue.COMPLEX_UNIT_DIP)
+        }
+    }
+    val left = room - (dateWidth + fixed) * scale
+    if (left < minOf(placeWidth, LEAST_PLACE)) setViewVisibility(R.id.place, View.GONE)
+    setInt(R.id.place, "setMaxWidth", (left.coerceAtLeast(0f) * density).toInt())
+}
+
+/** The largest text size at which each of [texts] is at most [width] wide. */
+internal fun fit(texts: List<String>, font: Typeface, width: Float): Float = width / texts.maxOf { width(it, font) }

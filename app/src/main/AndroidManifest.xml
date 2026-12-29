@@ -113,6 +113,30 @@
                 android:resource="@xml/ring_widget" />
         </receiver>
 
+        <receiver
+            android:name=".widget.SunWidget"
+            android:exported="false"
+            android:label="@string/sun">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/sun_widget" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.DialWidget"
+            android:exported="false"
+            android:label="@string/dial">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/dial_widget" />
+        </receiver>
+
         <!-- Keeps the in-app language choice below Android 13. -->
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"

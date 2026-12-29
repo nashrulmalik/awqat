@@ -141,4 +141,8 @@
     <string name="style_solid">Nzito</string>
     <string name="style_semi">Nusu angavu</string>
     <string name="style_clear">Angavu</string>
+    <string name="sun">Njia ya jua</string>
+    <string name="sun_desc">Safari ya jua leo, pamoja na nyakati tano za sala</string>
+    <string name="dial">Hesabu kubwa</string>
+    <string name="dial_desc">Duara kubwa linalohesabu kando ya nyakati tano za sala</string>
 </resources>

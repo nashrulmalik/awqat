@@ -142,4 +142,8 @@
     <string name="style_solid">Solid</string>
     <string name="style_semi">Semi-transparent</string>
     <string name="style_clear">Transparent</string>
+    <string name="sun">Sun path</string>
+    <string name="sun_desc">The sun on its way today, with the five prayer times</string>
+    <string name="dial">Large countdown</string>
+    <string name="dial_desc">A large countdown ring beside the five prayer times</string>
 </resources>

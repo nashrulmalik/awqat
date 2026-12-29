@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This id with clipToOutline tells launchers that the widget rounds its own corners. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@android:id/background"
+    style="@style/LargeBox"
+    android:clipToOutline="true"
+    android:orientation="vertical"
+    android:padding="4dp"
+    tools:ignore="HardcodedText,SpUsage"
+    tools:targetApi="31">
+
+    <LinearLayout
+        style="@style/SunPart"
+        android:layout_weight="26"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="10dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout style="@style/RingRow">
+
+                <TextView
+                    android:id="@+id/name"
+                    style="@style/RingLabel.Name"
+                    android:text="@string/dhuhr"
+                    android:textSize="24dp" />
+
+                <TextView
+                    android:id="@+id/time"
+                    style="@style/RingLabel.Time"
+                    android:text="11:45"
+                    android:textSize="24dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/RingRow"
+                android:layout_marginTop="3dp"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:id="@+id/place_icon"
+                    style="@style/RingIcon"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_location" />
+
+                <TextView
+                    android:id="@+id/place"
+                    style="@style/RingLabel"
+                    android:layout_marginEnd="8dp"
+                    android:text="Yogyakarta" />
+
+                <ImageView
+                    android:id="@+id/date_icon"
+                    style="@style/RingIcon"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_calendar" />
+
+                <TextView
+                    android:id="@+id/date"
+                    style="@style/RingLabel"
+                    android:text="12/26" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/left"
+            style="@style/SunPill"
+            android:layout_marginStart="8dp"
+            android:text="1:47" />
+    </LinearLayout>
+
+    <FrameLayout
+        style="@style/SunPart"
+        android:layout_weight="46">
+
+        <ImageView
+            android:id="@+id/sun_passed"
+            style="@style/SunImage.Passed"
+            android:contentDescription="@null"
+            android:src="@drawable/sun_preview_passed" />
+
+        <ImageView
+            android:id="@+id/sun_ahead"
+            style="@style/SunImage"
+            android:contentDescription="@null"
+            android:src="@drawable/sun_preview_ahead" />
+
+        <ImageView
+            android:id="@+id/sun"
+            style="@style/SunImage.Sun"
+            android:contentDescription="@null"
+            android:src="@drawable/sun_preview_sun" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/cells"
+        style="@style/SunPart"
+        android:layout_weight="28">
+
+        <LinearLayout style="@style/WidgetCell">
+
+            <TextView
+                    style="@style/WidgetName.Large"
+                android:text="@string/fajr"
+                android:textSize="11dp" />
+
+            <TextView
+                style="@style/WidgetTime.Large"
+                android:text="04:15"
+                android:textSize="16dp" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/WidgetCell.Next">
+
+            <TextView
+                    style="@style/WidgetName.Next.Large"
+                android:text="@string/dhuhr"
+                android:textSize="11dp" />
+
+            <TextView
+                style="@style/WidgetTime.Next.Large"
+                android:text="11:45"
+                android:textSize="16dp" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/WidgetCell">
+
+            <TextView
+                    style="@style/WidgetName.Large"
+                android:text="@string/asr"
+                android:textSize="11dp" />
+
+            <TextView
+                style="@style/WidgetTime.Large"
+                android:text="15:10"
+                android:textSize="16dp" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/WidgetCell">
+
+            <TextView
+                    style="@style/WidgetName.Large"
+                android:text="@string/maghrib"
+                android:textSize="11dp" />
+
+            <TextView
+                style="@style/WidgetTime.Large"
+                android:text="18:00"
+                android:textSize="16dp" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/WidgetCell">
+
+            <TextView
+                    style="@style/WidgetName.Large"
+                android:text="@string/isha"
+                android:textSize="11dp" />
+
+            <TextView
+                style="@style/WidgetTime.Large"
+                android:text="19:15"
+                android:textSize="16dp" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

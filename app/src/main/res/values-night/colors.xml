@@ -6,4 +6,5 @@
     <color name="widget_on_next">#00382F</color>
     <color name="widget_name">#BFC9C3</color>
     <color name="widget_time">#DEE4DF</color>
+    <color name="widget_sun">#FFD36E</color>
 </resources>

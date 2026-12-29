@@ -1,14 +1,14 @@
 package com.nashrulmalik.awqat
 
-import android.os.Bundle
-import android.appwidget.AppWidgetManager
 import android.Manifest
 import android.app.Application
 import android.app.WallpaperColors
+import android.appwidget.AppWidgetManager
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
+import android.os.Bundle
 import android.util.SizeF
 import android.view.View
 import android.view.ViewGroup
@@ -17,31 +17,32 @@ import android.widget.FrameLayout
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.activity.ComponentActivity
-import androidx.compose.ui.test.onLast
-import androidx.compose.runtime.key
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
-import androidx.compose.ui.test.assertIsOff
-import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.click
-import androidx.compose.ui.test.performSemanticsAction
-import androidx.compose.ui.test.performTouchInput
-import androidx.compose.ui.test.swipe
-import androidx.compose.ui.test.hasSetTextAction
-import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipe
+import androidx.core.view.isVisible
 import com.nashrulmalik.awqat.alarm.RingingScreen
 import com.nashrulmalik.awqat.core.AlarmTime
 import com.nashrulmalik.awqat.core.Prayer
@@ -57,13 +58,21 @@ import com.nashrulmalik.awqat.data.nameIn
 import com.nashrulmalik.awqat.ui.AwqatRoot
 import com.nashrulmalik.awqat.ui.AwqatTheme
 import com.nashrulmalik.awqat.ui.LANGUAGES
-import com.nashrulmalik.awqat.ui.QiblaContent
 import com.nashrulmalik.awqat.ui.PlacePicker
+import com.nashrulmalik.awqat.ui.QiblaContent
 import com.nashrulmalik.awqat.ui.Tab
-import com.nashrulmalik.awqat.ui.languagesByName
 import com.nashrulmalik.awqat.ui.TodayScreen
+import com.nashrulmalik.awqat.ui.languagesByName
+import com.nashrulmalik.awqat.widget.DialWidget
 import com.nashrulmalik.awqat.widget.PrayerWidget
 import com.nashrulmalik.awqat.widget.RingWidget
+import com.nashrulmalik.awqat.widget.SunWidget
+import java.io.File
+import java.time.DayOfWeek
+import java.time.Duration
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -78,12 +87,6 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowAlarmManager
 import org.robolectric.shadows.ShadowDialog
-import java.io.File
-import java.time.DayOfWeek
-import java.time.Duration
-import java.time.Instant
-import java.time.LocalDate
-import java.time.ZoneId
 
 /** Renders the screens and the widget to app/build/screenshots, and checks they survive every language. */
 @RunWith(RobolectricTestRunner::class)
@@ -941,6 +944,123 @@ class ScreenshotTest {
         assertEquals("2", text(R.id.left).filter(Char::isDigit))
         refresh(context, dhuhr)
         assertEquals("Ashar", text(R.id.name))
+    }
+
+    /** Draws a large widget and checks that all its text fits. */
+    private fun large(
+        name: String, sun: Boolean, wDp: Int, hDp: Int, hour: Int = 10, minute: Int = 0, place: Place? = null,
+        style: WidgetStyle = WidgetStyle.SOLID, extras: Boolean = false, light: Boolean = false, least: Float = 9f,
+    ): View {
+        settings { it.copy(place = place ?: it.place, widgetStyle = style, widgetSunrise = extras, widgetDhuha = extras) }
+        val zone = SettingsStore.get(context).flow.value.place.zone
+        val now = LocalDate.of(2027, 1, 7).atTime(hour, minute).atZone(zone).toInstant()
+        val density = context.resources.displayMetrics.density
+        val size = SizeF(wDp.toFloat(), hDp.toFloat())
+        val parent = FrameLayout(compose.activity)
+        val views = if (sun) SunWidget.build(context, now, size, light) else DialWidget.build(context, now, size, light)
+        val view = views.apply(compose.activity, parent)
+        val w = (wDp * density).toInt()
+        val h = (hDp * density).toInt()
+        view.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY))
+        view.layout(0, 0, w, h)
+        parent.setBackgroundColor(if (light) 0xFFEBEBE6.toInt() else 0xFF5B7F95.toInt())
+        parent.addView(view)
+        parent.layout(0, 0, w, h)
+        save(name, draw(parent))
+        val texts = view.texts()
+        assertEquals(5 + 2 * if (extras) 7 else 5, texts.size)
+        for (t in texts) {
+            if (!t.isVisible) continue
+            if (t.id != R.id.place) assertEquals("$name ${t.text}", 0, t.layout.getEllipsisCount(0))
+            assertEquals("$name ${t.text}", 1, t.layout.lineCount)
+            assertTrue("$name ${t.text} ${t.layout.height} ${t.height}", t.layout.height <= t.height)
+            assertTrue("$name ${t.text} ${t.textSize / density}", t.textSize / density >= least)
+            if (t.id != R.id.place) assertTrue("$name ${t.text}", t.layout.getLineWidth(0) <= t.width - t.paddingLeft - t.paddingRight + 1)
+        }
+        return view
+    }
+
+    private fun View.texts(): List<TextView> = when (this) {
+        is TextView -> listOf(this)
+        is ViewGroup -> (0 until childCount).flatMap { getChildAt(it).texts() }
+        else -> emptyList()
+    }
+
+    private fun both(name: String, hour: Int = 10, minute: Int = 0, style: WidgetStyle = WidgetStyle.SOLID, light: Boolean = false, extras: Boolean = false) {
+        large("sun_$name", true, 340, 290, hour, minute, style = style, light = light, extras = extras, least = if (extras) 7f else 9f)
+        large("dial_$name", false, 340, 190, hour, minute, style = style, light = light, extras = extras)
+    }
+
+    @Test
+    fun largeWidgetsShowTheNextTime() {
+        both("day")
+        val dial = large("dial_day", false, 340, 190)
+        assertEquals(listOf("Yogyakarta", "Kam, 7 Jan", "Dzuhur", "11.47"), dial.texts().take(4).map { it.text.toString() })
+        assertEquals("147", dial.findViewById<TextView>(R.id.left).text.filter(Char::isDigit).toString())
+    }
+
+    @Test fun largeWidgetsAfterIsha() = both("night", 22)
+    @Test fun largeWidgetsDuringFajr() = both("fajr", 4, 30)
+    @Test fun largeWidgetsBeforeAsr() = both("noon", 12, 3)
+    @Test fun largeWidgetsAlmost() = both("almost", 17, 58)
+    @Test fun largeWidgetsWithExtras() = both("extras", extras = true)
+    @Test fun largeWidgetsSemi() = both("semi", 13, style = WidgetStyle.SEMI)
+    @Test @Config(qualifiers = "in-night-xhdpi") fun largeWidgetsDark() = both("dark", 13, style = WidgetStyle.SEMI)
+    @Test fun largeWidgetsClear() = both("clear", 13, style = WidgetStyle.CLEAR)
+    @Test fun largeWidgetsClearOnLight() = both("clear_light", 13, style = WidgetStyle.CLEAR, light = true)
+    @Test @Config(qualifiers = "ar-ldrtl-night-xhdpi") fun largeWidgetsArabic() = both("ar", 13)
+    @Test @Config(sdk = [29]) fun largeWidgetsAndroid10() = both("29", 13)
+
+    @Test
+    fun largeWidgetsInOtherSizes() {
+        large("sun_two_rows", true, 316, 191)
+        large("sun_small", true, 220, 150, least = 7f)
+        large("sun_tablet", true, 700, 340)
+        large("dial_small", false, 220, 130, least = 7f)
+        large("dial_high", false, 316, 240)
+        val long = large("dial_long", false, 316, 191, place = Places.all.maxBy { it.name.length })
+        val (longPlace, date) = listOf(R.id.place, R.id.date).map { long.findViewById<TextView>(it) }
+        val box = long.findViewById<View>(android.R.id.background)
+        assertTrue(long.findViewById<View>(R.id.header).bottom <= box.top)
+        assertTrue(longPlace.right <= date.left && longPlace.baseline + longPlace.top == date.baseline + date.top)
+        assertEquals(0, longPlace.layout.getEllipsisCount(0))
+        large("dial_tablet", false, 700, 260)
+        val north = Place("Tromsø", "Norway", 69.65, 18.96, "Europe/Oslo")
+        large("sun_north", true, 340, 290, 12, place = north)
+    }
+
+    @Test
+    fun largeWidgetsFitInAllLanguages() {
+        for (tag in LANGUAGES) {
+            RuntimeEnvironment.setQualifiers("+b+" + tag.replace('-', '+'))
+            large("sun_lang_$tag", true, 316, 290, 15, 20, least = 8f)
+            large("dial_lang_$tag", false, 316, 191, 15, 20, least = 8f)
+        }
+    }
+
+    @Test
+    fun largePreviews() {
+        for ((name, layout, height) in listOf(Triple("sun", R.layout.sun_preview, 290), Triple("dial", R.layout.dial_preview, 190))) {
+            val view = compose.activity.layoutInflater.inflate(layout, FrameLayout(compose.activity), false)
+            view.measure(View.MeasureSpec.makeMeasureSpec(680, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(height * 2, View.MeasureSpec.EXACTLY))
+            view.layout(0, 0, 680, height * 2)
+            save("${name}_preview", draw(view))
+        }
+    }
+
+    /** Placed on their own they are redrawn too, as the clock moves on. */
+    @Test
+    fun largeWidgetsAreKeptUpToDate() {
+        settings()
+        val shadow = shadowOf(AppWidgetManager.getInstance(context))
+        val ids = listOf(shadow.createWidget(SunWidget::class.java, R.layout.sun), shadow.createWidget(DialWidget::class.java, R.layout.dial))
+        val dhuhr = SettingsStore.get(context).flow.value.schedule.day(LocalDate.of(2027, 1, 7)).instant(Prayer.DHUHR)
+        fun texts(view: Int) = ids.map { shadow.getViewFor(it).findViewById<TextView>(view).text.toString() }
+        refresh(context, dhuhr.minusSeconds(130))
+        assertEquals(listOf("Dzuhur", "Dzuhur"), texts(R.id.name))
+        assertEquals(listOf("3", "3"), texts(R.id.left).map { it.filter(Char::isDigit) })
+        refresh(context, dhuhr)
+        assertEquals(listOf("Ashar", "Ashar"), texts(R.id.name))
     }
 
     /** One that an older version let the user make taller. */

@@ -141,4 +141,8 @@
     <string name="style_solid">Solid</string>
     <string name="style_semi">Semi transparan</string>
     <string name="style_clear">Transparan</string>
+    <string name="sun">Jalur matahari</string>
+    <string name="sun_desc">Perjalanan matahari hari ini, dengan lima waktu sholat</string>
+    <string name="dial">Hitung mundur besar</string>
+    <string name="dial_desc">Lingkaran hitung mundur besar di samping lima waktu sholat</string>
 </resources>

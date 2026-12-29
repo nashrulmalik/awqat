@@ -141,4 +141,8 @@
     <string name="style_solid">Düz</string>
     <string name="style_semi">Yarı saydam</string>
     <string name="style_clear">Saydam</string>
+    <string name="sun">Güneşin yolu</string>
+    <string name="sun_desc">Güneşin bugünkü yolu ve beş namaz vakti</string>
+    <string name="dial">Büyük geri sayım</string>
+    <string name="dial_desc">Beş namaz vaktinin yanında büyük bir geri sayım halkası</string>
 </resources>

@@ -141,4 +141,8 @@
     <string name="style_solid">Opaque</string>
     <string name="style_semi">Semi-transparent</string>
     <string name="style_clear">Transparent</string>
+    <string name="sun">Course du soleil</string>
+    <string name="sun_desc">La course du soleil aujourd\'hui, avec les cinq prières</string>
+    <string name="dial">Grand compte à rebours</string>
+    <string name="dial_desc">Un grand anneau de compte à rebours à côté des cinq prières</string>
 </resources>

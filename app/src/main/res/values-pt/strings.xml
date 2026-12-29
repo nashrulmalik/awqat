@@ -141,4 +141,8 @@
     <string name="style_solid">Sólido</string>
     <string name="style_semi">Semi­transparente</string>
     <string name="style_clear">Transparente</string>
+    <string name="sun">Percurso do sol</string>
+    <string name="sun_desc">O percurso do sol hoje, com as cinco orações</string>
+    <string name="dial">Contagem regressiva grande</string>
+    <string name="dial_desc">Um grande anel de contagem regressiva ao lado das cinco orações</string>
 </resources>

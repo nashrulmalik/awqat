@@ -141,4 +141,8 @@
     <string name="style_solid">不透明</string>
     <string name="style_semi">半透明</string>
     <string name="style_clear">透明</string>
+    <string name="sun">太陽の道</string>
+    <string name="sun_desc">今日の太陽の動きと5回の礼拝時刻</string>
+    <string name="dial">大きなカウントダウン</string>
+    <string name="dial_desc">大きな円形カウントダウンと5回の礼拝時刻</string>
 </resources>

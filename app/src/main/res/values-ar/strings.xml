@@ -141,4 +141,8 @@
     <string name="style_solid">معتمة</string>
     <string name="style_semi">شبه شفافة</string>
     <string name="style_clear">شفافة</string>
+    <string name="sun">مسار الشمس</string>
+    <string name="sun_desc">مسار الشمس اليوم مع أوقات الصلوات الخمس</string>
+    <string name="dial">عد تنازلي كبير</string>
+    <string name="dial_desc">حلقة كبيرة للعد التنازلي بجانب أوقات الصلوات الخمس</string>
 </resources>

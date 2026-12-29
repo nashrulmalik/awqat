@@ -141,4 +141,8 @@
     <string name="style_solid">Deckend</string>
     <string name="style_semi">Halb­transparent</string>
     <string name="style_clear">Transparent</string>
+    <string name="sun">Sonnenlauf</string>
+    <string name="sun_desc">Der Lauf der Sonne heute mit den fünf Gebetszeiten</string>
+    <string name="dial">Großer Countdown</string>
+    <string name="dial_desc">Ein großer Countdown-Ring neben den fünf Gebetszeiten</string>
 </resources>
