@@ -18,7 +18,6 @@ import androidx.core.content.ContextCompat
 import androidx.core.graphics.createBitmap
 import com.nashrulmalik.awqat.MainActivity
 import com.nashrulmalik.awqat.R
-import com.nashrulmalik.awqat.core.Countdown
 import com.nashrulmalik.awqat.core.Prayer
 import com.nashrulmalik.awqat.data.SettingsStore
 import com.nashrulmalik.awqat.data.WidgetOptions
@@ -99,10 +98,15 @@ private const val GAP = 8
 /** Less of the place's name than this, in dp, says nothing. */
 private const val LEAST_PLACE = 36f
 
-/** The ring behind and the part that is left. The layout colours them, so that they follow the theme. */
-internal fun rings(countdown: Countdown, now: Instant): Pair<Bitmap, Bitmap> {
-    val (from, until) = countdown
-    val left = 360f * Duration.between(now, until).seconds / Duration.between(from, until).seconds
+/** A turn of the ring takes as long as one of a clock's minute hand. */
+private const val TURN = 3600f
+
+/**
+ * The ring behind and the part that is left: whole until the last hour, which it then counts down.
+ * The layout colours them, so that they follow the theme.
+ */
+internal fun rings(until: Instant, now: Instant): Pair<Bitmap, Bitmap> {
+    val left = 360 * (Duration.between(now, until).seconds / TURN).coerceAtMost(1f)
     // The round ends stick out by half a stroke each; leave a little more than that between the parts.
     val gap = Math.toDegrees(1.6 * STROKE / ((PIXELS - STROKE) / 2)).toFloat()
     fun arc(start: Float, sweep: Float) = createBitmap(PIXELS, PIXELS, Bitmap.Config.ALPHA_8).also {
@@ -114,11 +118,15 @@ internal fun rings(countdown: Countdown, now: Instant): Pair<Bitmap, Bitmap> {
         val edge = STROKE / 2
         Canvas(it).drawArc(edge, edge, PIXELS - edge, PIXELS - edge, start - 90, sweep, false, paint)
     }
-    fun part(start: Float, sweep: Float) =
-        if (sweep > 360 - gap) arc(0f, 360f) else arc(start + gap / 2, (sweep - gap).coerceAtLeast(0.1f))
+    fun part(start: Float, sweep: Float) = arc(start + gap / 2, (sweep - gap).coerceAtLeast(0.1f))
     val passed = 360 - left
-    val track = if (passed < gap) createBitmap(PIXELS, PIXELS, Bitmap.Config.ALPHA_8) else part(0f, passed)
-    return track to part(passed, left)
+    val track = when {
+        passed < gap -> createBitmap(PIXELS, PIXELS, Bitmap.Config.ALPHA_8)
+        left < gap -> arc(0f, 360f)
+        else -> part(0f, passed)
+    }
+    // It opens in the first minute already, to show that it has begun to run out.
+    return track to if (passed > 0) part(passed, left) else arc(0f, 360f)
 }
 
 internal val REGULAR = Typeface.create("sans-serif", Typeface.NORMAL)

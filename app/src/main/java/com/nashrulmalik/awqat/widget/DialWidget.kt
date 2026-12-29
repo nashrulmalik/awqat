@@ -9,7 +9,7 @@ import com.nashrulmalik.awqat.R
 import com.nashrulmalik.awqat.data.WidgetOptions
 import java.time.Instant
 
-/** The 4x2 widget: a large ring that runs out until the next time, beside a short list of the five times. */
+/** The 4x2 widget: a large ring that runs out in the last hour before the next time, beside a short list of the five times. */
 class DialWidget : AwqatWidget() {
     override fun update(context: Context, now: Instant) = Companion.update(context, now)
 
@@ -53,7 +53,7 @@ class DialWidget : AwqatWidget() {
             val width = size.width - 2 * PADDING
             val height = size.height - 2 * PADDING
             val ring = minOf(height, width * RING)
-            val rings = rings(content.countdown, now)
+            val rings = rings(content.countdown.until, now)
             for (id in listOf(R.id.ring_track, R.id.ring_left)) views.setInt(id, "setMaxWidth", (ring * density).toInt())
             views.setImageViewBitmap(R.id.ring_track, rings.first)
             views.setImageViewBitmap(R.id.ring_left, rings.second)

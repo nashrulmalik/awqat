@@ -8,6 +8,7 @@ import android.appwidget.AppWidgetManager
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.util.SizeF
@@ -15,6 +16,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Chronometer
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.activity.ComponentActivity
@@ -81,6 +83,8 @@ import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import kotlin.math.cos
+import kotlin.math.sin
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -836,6 +840,38 @@ class ScreenshotTest {
         val left = view.findViewById<TextView>(R.id.left)
         assertTrue((0 until left.layout.lineCount).all { left.layout.getLineWidth(it) < 0.68f * ring.width })
         return view
+    }
+
+    /** Like a clock's minute hand: whole until the last hour, a half at 30 minutes. */
+    @Test
+    fun ringRunsOutInTheLastHour() {
+        settings()
+        val schedule = SettingsStore.get(context).flow.value.schedule
+        val asr = schedule.day(LocalDate.of(2027, 1, 7)).instant(Prayer.ASR)
+        val views = listOf<(Instant) -> View>(
+            { RingWidget.build(context, it, SizeF(372f, 100f)).apply(context, FrameLayout(context)) },
+            { DialWidget.build(context, it, SizeF(340f, 190f)).apply(context, FrameLayout(context)) },
+        )
+        for (view in views) {
+            fun part(minutes: Long, id: Int = R.id.ring_left): Float {
+                val image = view(asr.minusSeconds(minutes * 60)).findViewById<ImageView>(id)
+                val ring = (image.drawable as BitmapDrawable).bitmap.copy(Bitmap.Config.ARGB_8888, false)
+                val radius = ring.width * 11 / 24f
+                return (0 until 360).count {
+                    val angle = Math.toRadians(it.toDouble())
+                    ring.getPixel((ring.width / 2 + radius * sin(angle)).toInt(), (ring.width / 2 - radius * cos(angle)).toInt()) ushr 24 > 127
+                } / 360f
+            }
+            for (minutes in listOf(180L, 61L, 60L)) assertEquals(1f, part(minutes), 0f)
+            assertEquals(0f, part(60, R.id.ring_track), 0f)
+            // The gap between the parts takes a little of each.
+            assertTrue("${part(59)}", part(59) in 0.93f..0.99f)
+            for (minutes in listOf(45L, 30L, 15L)) assertEquals(minutes / 60f, part(minutes), 0.03f)
+            assertTrue("${part(1)}", part(1) in 0.01f..0.05f)
+        }
+        for ((name, minute) in listOf("ring_59" to 14, "ring_30" to 43)) ring(name, 372, 100, 14, minute)
+        large("dial_59", false, 340, 190, 14, 14)
+        large("dial_15", false, 340, 190, 14, 58)
     }
 
     @Test

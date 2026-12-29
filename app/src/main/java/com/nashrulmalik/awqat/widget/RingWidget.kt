@@ -11,7 +11,7 @@ import com.nashrulmalik.awqat.data.WidgetOptions
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 
-/** The 4x1 capsule with only the next time, place and date, beside a ring that runs out until then. */
+/** The 4x1 capsule with only the next time, place and date, beside a ring that runs out in the last hour before. */
 class RingWidget : AwqatWidget() {
     override fun update(context: Context, now: Instant) = Companion.update(context, now)
 
@@ -45,7 +45,7 @@ class RingWidget : AwqatWidget() {
         ): RemoteViews = build(context, now, size, rings(context, now, options), lightWallpaper, options)
 
         private fun rings(context: Context, now: Instant, options: WidgetOptions) =
-            rings(WidgetContent(context, now, options).countdown, now)
+            rings(WidgetContent(context, now, options).countdown.until, now)
 
         /** [size] is in dp. */
         private fun build(

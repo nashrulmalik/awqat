@@ -33,9 +33,9 @@ No ads, accounts or servers.
   Fajr, with chosen days and sound.
 - **Qibla**: a compass to the Kaaba from the chosen place, corrected to true north.
 - **4×1 widget**: place, date, five prayer times and a countdown bar that shrinks until the next prayer. Sunrise and Dhuha can be added in the settings.
-- **Countdown widget**: a capsule with only the next prayer, place and date, beside a ring that shrinks until then.
+- **Countdown widget**: a capsule with only the next prayer, place and date, beside a ring that shrinks during the last hour.
 - **Sun path widget** (4×3): the sun moves along a curve from Fajr to Isha, above the five prayer times.
-- **Large countdown widget** (4×2): a large ring that counts down, beside a short list of the five times.
+- **Large countdown widget** (4×2): a large ring that shrinks during the last hour, beside a short list of the five times.
 - **Edit each widget**: touch and hold it, then tap the pencil, to choose its background, the extra times, and whether it shows the place and date.
 - **Auto silent** when a prayer starts, or at the pinned time, with the sound restored afterwards.
 - **21 languages**, including right-to-left layouts.

@@ -76,7 +76,7 @@
         <TextView
             android:id="@+id/left"
             style="@style/RingLeft"
-            android:text="1:47"
+            android:text="0:45"
             android:textSize="20dp" />
     </FrameLayout>
 </LinearLayout>
