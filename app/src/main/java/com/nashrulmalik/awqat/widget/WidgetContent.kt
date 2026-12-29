@@ -129,13 +129,11 @@ private const val LEAST_PLACE = 36f
 private const val TURN = 3600f
 
 /**
- * The ring behind and the part that is left: whole until the last hour, which it then counts down.
+ * The whole ring behind, and on it the part that is left: whole too until the last hour, which it then counts down.
  * The layout colours them, so that they follow the theme.
  */
 internal fun rings(until: Instant, now: Instant): Pair<Bitmap, Bitmap> {
     val left = 360 * (Duration.between(now, until).seconds / TURN).coerceAtMost(1f)
-    // The round ends stick out by half a stroke each; leave a little more than that between the parts.
-    val gap = Math.toDegrees(1.6 * STROKE / ((PIXELS - STROKE) / 2)).toFloat()
     fun arc(start: Float, sweep: Float) = createBitmap(PIXELS, PIXELS, Bitmap.Config.ALPHA_8).also {
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
@@ -145,15 +143,11 @@ internal fun rings(until: Instant, now: Instant): Pair<Bitmap, Bitmap> {
         val edge = STROKE / 2
         Canvas(it).drawArc(edge, edge, PIXELS - edge, PIXELS - edge, start - 90, sweep, false, paint)
     }
-    fun part(start: Float, sweep: Float) = arc(start + gap / 2, (sweep - gap).coerceAtLeast(0.1f))
-    val passed = 360 - left
-    val track = when {
-        passed < gap -> createBitmap(PIXELS, PIXELS, Bitmap.Config.ALPHA_8)
-        left < gap -> arc(0f, 360f)
-        else -> part(0f, passed)
-    }
-    // It opens in the first minute already, to show that it has begun to run out.
-    return track to if (passed > 0) part(passed, left) else arc(0f, 360f)
+    if (left == 360f) return arc(0f, 360f).let { it to it }
+    // The round ends stick out by half a stroke each, so the arc itself is shorter. It ends at the top.
+    val end = Math.toDegrees(STROKE / (PIXELS - STROKE).toDouble()).toFloat()
+    val sweep = (left - 2 * end).coerceAtLeast(0.1f)
+    return arc(0f, 360f) to arc(360 - end - sweep, sweep)
 }
 
 internal val REGULAR = Typeface.create("sans-serif", Typeface.NORMAL)

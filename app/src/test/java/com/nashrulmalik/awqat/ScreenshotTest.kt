@@ -866,13 +866,11 @@ class ScreenshotTest {
                 } / 360f
             }
             for (minutes in listOf(180L, 61L, 60L)) assertEquals(1f, part(minutes), 0f)
-            assertEquals(0f, part(60, R.id.ring_track), 0f)
-            // The gap between the parts takes a little of each.
-            assertTrue("${part(59)}", part(59) in 0.93f..0.99f)
-            for (minutes in listOf(45L, 30L, 15L)) assertEquals(minutes / 60f, part(minutes), 0.03f)
+            for (minutes in listOf(60L, 30L, 1L)) assertEquals(1f, part(minutes, R.id.ring_track), 0f)
+            for (minutes in listOf(59L, 45L, 30L, 15L, 7L)) assertEquals(minutes / 60f, part(minutes), 0.01f)
             assertTrue("${part(1)}", part(1) in 0.01f..0.05f)
         }
-        for ((name, minute) in listOf("ring_59" to 14, "ring_30" to 43)) ring(name, 372, 100, 14, minute)
+        for ((name, minute) in listOf("ring_59" to 14, "ring_30" to 43, "ring_7" to 66, "ring_1" to 72)) ring(name, 372, 100, 14 + minute / 60, minute % 60)
         large("dial_59", false, 340, 190, 14, 14)
         val last = large("dial_15", false, 340, 190, 14, 58).findViewById<TextView>(R.id.left).text
         assertEquals("1500 menit", last.filter { it.isLetterOrDigit() || it == ' ' }.toString())
@@ -1140,8 +1138,10 @@ class ScreenshotTest {
                 val times = { widget: Int -> shadow.getViewFor(widget).texts().map { it.text.toString() } }
                 if (kind.canShowSunrise) assertTrue("Dhuha" in times(id) && "Dhuha" !in times(other))
                 if (kind.canShowPlace) {
-                    fun place(widget: Int) = shadow.getViewFor(widget).findViewById<View>(R.id.place)
-                    assertTrue(place(other).isShownIn() && place(id)?.isShownIn() != true)
+                    // The date, since at the smallest size the place itself gives way to a long name, such as Maghrib.
+                    fun date(widget: Int) = shadow.getViewFor(widget).findViewById<View>(R.id.date)
+                    assertTrue("$kind", date(other).isShownIn())
+                    assertFalse("$kind", date(id)?.isShownIn() == true)
                 }
                 tap(R.string.widget_reset)
                 compose.waitForIdle()

@@ -5,7 +5,7 @@
     android:viewportWidth="84"
     android:viewportHeight="84">
     <path
-        android:pathData="M80.09,47.59 A38.5,38.5 0 1 1 36.41,3.91"
+        android:pathData="M80.34,45.49 A38.5,38.5 0 1 1 38.51,3.66"
         android:strokeWidth="7"
         android:strokeColor="@android:color/white"
         android:strokeLineCap="round" />
