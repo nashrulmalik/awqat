@@ -30,7 +30,7 @@ import java.time.Instant
  * The 4x1 widget: place and date, a box with the five times, and a bar that runs out until the next prayer.
  * The user can add sunrise and Dhuha. During Fajr the bar runs out until sunrise, and the box then highlights
  * Fajr if it does not show sunrise.
- * In a taller widget the text is larger. Where the launcher's row is too low for the bar, the countdown moves next to the prayer's name.
+ * Where the launcher's row is higher, as on a tablet, the text is larger. Where the launcher's row is too low for the bar, the countdown moves next to the prayer's name.
  */
 class PrayerWidget : AppWidgetProvider() {
     // Also schedules the alarm that moves the highlight.
@@ -50,7 +50,6 @@ class PrayerWidget : AppWidgetProvider() {
         private const val NEXT_EXTRA = 0.25f
         private const val PADDING = 4
         private const val CELL_PADDING = 3
-        private const val LINE_PADDING = 16
         private const val ROWS = 37
         private const val NAME_FONT = "sans-serif"
         private const val TIME_FONT = "sans-serif-medium"
@@ -80,22 +79,17 @@ class PrayerWidget : AppWidgetProvider() {
             return width / texts.maxOf(paint::measureText) * 100f
         }
 
-        /** In dp, the same for all prayers. With [list] they are below each other instead of side by side. */
-        private class TextSizes(val name: Float, val time: Float, val list: Boolean)
+        /** In dp, the same for all prayers. */
+        private class TextSizes(val name: Float, val time: Float)
 
-        /** Limited by the width or by the height of the box; whichever arrangement allows clearly larger text wins. */
+        /** Limited by the width or by the height of the box. */
         private fun textSizes(cells: List<Cell>, size: SizeF, scale: Float): TextSizes {
             val names = cells.map { it.name }
             val times = cells.map { it.time }
             val height = size.height - ROWS * scale - 2 * PADDING
             val cell = ((size.width - 2 * PADDING) / (cells.size + NEXT_EXTRA) - 2 * CELL_PADDING) * 0.96f
             val time = minOf(fit(times, TIME_FONT, cell), height * 0.45f)
-            val line = (size.width - 2 * PADDING - 2 * LINE_PADDING) * 0.94f
-            val lineTime = minOf(fit(times, TIME_FONT, line * 0.45f), height / names.size * 0.62f)
-            if (lineTime > time * 1.1f) {
-                return TextSizes(minOf(fit(names, NAME_FONT, line * 0.55f), lineTime * 0.8f), lineTime, list = true)
-            }
-            return TextSizes(minOf(fit(names, NAME_FONT, cell), time * 0.65f), time, list = false)
+            return TextSizes(minOf(fit(names, NAME_FONT, cell), time * 0.65f), time)
         }
 
         /** [size] is in dp; without it, or up to one row high, the text has its normal size. */
@@ -123,7 +117,7 @@ class PrayerWidget : AppWidgetProvider() {
             val target = cells.firstOrNull { it.at == until }
             val highlighted = target ?: cells.first()
             val large = if (size == null || scale == null) null else textSizes(cells, size, scale)
-            val row = RemoteViews(context.packageName, if (large?.list == true) R.layout.widget_list else R.layout.widget)
+            val row = RemoteViews(context.packageName, R.layout.widget)
             val headerLayout = if (lightWallpaper) R.layout.widget_header_dark else R.layout.widget_header
             val header = RemoteViews(context.packageName, headerLayout)
             header.setTextViewText(R.id.place, settings.place.nameIn(formats.locale))
@@ -163,7 +157,6 @@ class PrayerWidget : AppWidgetProvider() {
                 val layout = when {
                     countdownHere -> R.layout.widget_cell_next_countdown
                     large == null -> if (here) R.layout.widget_cell_next else look.layout(R.layout.widget_cell, R.layout.widget_cell_clear)
-                    large.list -> if (here) R.layout.widget_line_next else look.layout(R.layout.widget_line, R.layout.widget_line_clear)
                     else -> if (here) R.layout.widget_cell_next_large else look.layout(R.layout.widget_cell_large, R.layout.widget_cell_large_clear)
                 }
                 val cell = RemoteViews(context.packageName, layout)

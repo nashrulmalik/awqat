@@ -724,7 +724,6 @@ class ScreenshotTest {
     @Test fun widgetExtrasInOneRow() = widget("widget_extra_row", 360, 100, extras = true)
     @Test fun widgetExtrasLow() = widget("widget_extra_low", 340, 50, bar = false, extras = true)
     @Test fun widgetExtrasTwoRows() = grown("widget_extra_two", 360, 200, 0.75f, 1.3f, extras = true)
-    @Test fun widgetExtrasThreeRows() = grown("widget_extra_list", 360, 320, 1f, 1.3f, extras = true)
     @Test fun widgetExtrasTablet() = grown("widget_extra_tablet", 700, 240, 1.5f, extras = true)
     @Test @Config(qualifiers = "de-xhdpi") fun widgetExtrasGerman() = widget("widget_extra_de", 360, 100, extras = true) {
         val box = it.findViewById<ViewGroup>(android.R.id.background)
@@ -732,7 +731,6 @@ class ScreenshotTest {
         assertTrue("$sizes", sizes.min() > 0.7f * sizes.max())
     }
 
-    @Test @Config(qualifiers = "fr-xhdpi") fun widgetExtrasFrench() = grown("widget_extra_fr", 360, 320, 1f, 1.3f, extras = true)
 
     @Test @Config(qualifiers = "in-w392dp-h1000dp-xhdpi")
     fun todayShowsDhuhaUntilItIsHidden() {
@@ -945,13 +943,16 @@ class ScreenshotTest {
         assertEquals("Ashar", text(R.id.name))
     }
 
-    @Test fun widgetTwoRows() = grown("widget_grown_phone", 360, 200, 1.1f, 1.3f)
-    @Test fun widgetThreeRowsNarrow() = grown("widget_grown_narrow", 300, 300, 1.3f, 1.1f)
-    @Test fun widgetThreeRows() = grown("widget_grown_list", 360, 320, 1.4f, 1.3f)
-    @Test @Config(qualifiers = "ta-xhdpi") fun widgetListTamil() = grown("widget_list_ta", 360, 320, 1.4f, 1.3f)
+    /** One that an older version let the user make taller. */
+    @Test
+    fun widgetTwoRowsKeepsThePrayersSideBySide() = widget("widget_two_rows", 360, 200) {
+        val box = it.findViewById<ViewGroup>(android.R.id.background)
+        val cells = (0 until box.childCount).map(box::getChildAt)
+        assertTrue(cells.zipWithNext().all { (a, b) -> a.right <= b.left && a.top == b.top })
+    }
+
     @Test fun widgetNarrowest() = widget("widget_narrowest", 180, 200)
     @Test fun widgetTablet() = grown("widget_grown_tablet", 700, 240, 1.9f)
-    @Test @Config(qualifiers = "de-xhdpi") fun widgetGrownGerman() = grown("widget_grown_de", 360, 200, 1.1f, 1.3f)
     @Test @Config(qualifiers = "ar-ldrtl-night-xhdpi") fun widgetGrownArabic() = grown("widget_grown_ar", 600, 240, 1.5f)
     @Test @Config(sdk = [29]) fun widgetTabletOnAndroid10() = grown("widget_grown_29", 700, 240, 1.9f, 1f)
 
