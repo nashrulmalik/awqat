@@ -37,8 +37,13 @@ class SunWidget : AwqatWidget() {
         private const val PLACE_ROW = 22
         private const val NAME_GAP = 6
         private const val HEADER = 0.26f
-        private const val CHART = 0.46f
         private const val CELLS = 0.28f
+
+        /** In dp, on a phone: at most as high as in the 4x1 widget, and the text sizes above. */
+        private const val MOST_CELLS = 56f
+        private const val MOST_LEFT = 15f
+        private const val MOST_MAIN = 28f
+        private const val PHONE_WIDTH = 360f
         private const val CELL_PADDING = 3
         private const val NEXT_EXTRA = 0.25f
 
@@ -76,17 +81,19 @@ class SunWidget : AwqatWidget() {
             val width = size.width - 2 * PADDING
             val height = size.height - 2 * PADDING
 
+            val scale = (size.width / PHONE_WIDTH).coerceIn(1f, 2.2f)
+
             val header = height * HEADER
             val left = content.left.joinToString(" ")
             val leftWidth = width(left, MEDIUM)
-            val leftSize = minOf(header * 0.3f, (width * 0.4f - 2 * PILL_PADDING) / leftWidth)
+            val leftSize = minOf(header * 0.3f, (width * 0.4f - 2 * PILL_PADDING) / leftWidth, MOST_LEFT * scale)
             views.setTextViewText(R.id.left, left)
             views.setTextViewTextSize(R.id.left, TypedValue.COMPLEX_UNIT_DIP, leftSize)
             val room = width - HEADER_START - HEADER_END - GAP - 2 * PILL_PADDING - leftWidth * leftSize - 1
             views.setTextViewText(R.id.name, content.name)
             views.setTextViewText(R.id.time, content.time)
             val wide = width(content.name, REGULAR) + width(content.time, MEDIUM)
-            val main = minOf((room - NAME_GAP) * 0.98f / wide, header * if (options.place) 0.46f else 0.6f, (header - if (options.place) PLACE_ROW else 0) * 0.85f)
+            val main = minOf((room - NAME_GAP) * 0.98f / wide, header * if (options.place) 0.46f else 0.6f, (header - if (options.place) PLACE_ROW else 0) * 0.85f, MOST_MAIN * scale)
             for (id in listOf(R.id.name, R.id.time)) views.setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_DIP, main)
             if (options.place) {
                 views.placeAndDate(content.place, content.date, room, header * 1.8f, density)
@@ -94,14 +101,18 @@ class SunWidget : AwqatWidget() {
                 views.setViewVisibility(R.id.place_row, View.GONE)
             }
 
-            val chart = chart(content, now, width, height * CHART, minOf(density, MAX_WIDTH / width))
+            val cellHeight = minOf(height * CELLS, MOST_CELLS * scale)
+            val chartHeight = height * (1 - HEADER) - cellHeight
+            views.setViewPadding(R.id.chart, 0, 0, 0, (cellHeight * density).toInt())
+            views.setViewPadding(R.id.cells, 0, (chartHeight * density).toInt(), 0, 0)
+            val chart = chart(content, now, width, chartHeight, minOf(density, MAX_WIDTH / width))
             views.setImageViewBitmap(R.id.sun_passed, chart.passed)
             views.setImageViewBitmap(R.id.sun_ahead, chart.ahead)
             views.setImageViewBitmap(R.id.sun, chart.sun)
 
             val cells = content.cells
             val cellWidth = (width / (cells.size + NEXT_EXTRA) - 2 * CELL_PADDING) * 0.96f
-            val time = minOf(fit(cells.map { it.time }, MEDIUM, cellWidth), height * CELLS * 0.4f)
+            val time = minOf(fit(cells.map { it.time }, MEDIUM, cellWidth), cellHeight * 0.4f)
             val name = minOf(fit(cells.map { it.name }, REGULAR, cellWidth), time * 0.7f)
             views.removeAllViews(R.id.cells)
             for (c in cells) {

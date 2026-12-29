@@ -70,28 +70,35 @@
             android:layout_marginStart="8dp" />
     </LinearLayout>
 
+    <!-- SunWidget divides this between the two with paddings, since the times need no more than one row's height. -->
     <FrameLayout
         style="@style/SunPart"
-        android:layout_weight="46">
+        android:layout_weight="74">
 
-        <ImageView
-            android:id="@+id/sun_passed"
-            style="@style/SunImage.Passed.Clear"
-            android:contentDescription="@null" />
+        <FrameLayout
+            android:id="@+id/chart"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
 
-        <ImageView
-            android:id="@+id/sun_ahead"
-            style="@style/SunImage.Clear"
-            android:contentDescription="@null" />
+            <ImageView
+                android:id="@+id/sun_passed"
+                style="@style/SunImage.Passed.Clear"
+                android:contentDescription="@null" />
 
-        <ImageView
-            android:id="@+id/sun"
-            style="@style/SunImage.Sun"
-            android:contentDescription="@null" />
+            <ImageView
+                android:id="@+id/sun_ahead"
+                style="@style/SunImage.Clear"
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/sun"
+                style="@style/SunImage.Sun"
+                android:contentDescription="@null" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/cells"
+            style="@style/SunPart"
+            android:layout_height="match_parent" />
     </FrameLayout>
-
-    <LinearLayout
-        android:id="@+id/cells"
-        style="@style/SunPart"
-        android:layout_weight="28" />
 </LinearLayout>

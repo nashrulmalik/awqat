@@ -78,7 +78,7 @@
 
     <FrameLayout
         style="@style/SunPart"
-        android:layout_weight="46">
+        android:layout_weight="56">
 
         <ImageView
             android:id="@+id/sun_passed"
@@ -102,7 +102,7 @@
     <LinearLayout
         android:id="@+id/cells"
         style="@style/SunPart"
-        android:layout_weight="28">
+        android:layout_height="54dp">
 
         <LinearLayout style="@style/WidgetCell">
 

@@ -1114,6 +1114,19 @@ class ScreenshotTest {
         large("sun_north", true, 340, 290, 12, place = north)
     }
 
+    /** Where there is much room the curve gets it. */
+    @Test @Config(qualifiers = "in-night-xhdpi")
+    fun largeSunKeepsItsTimesLow() {
+        val density = context.resources.displayMetrics.density
+        for (height in listOf(329, 420)) {
+            val view = large("sun_high_$height", true, 356, height, 16, 54, style = WidgetStyle.SEMI)
+            val cells = view.findViewById<ViewGroup>(R.id.cells)
+            assertTrue((0 until cells.childCount).all { cells.getChildAt(it).height <= 57 * density })
+            assertTrue(view.findViewById<TextView>(R.id.left).textSize <= 15.1f * density)
+            assertTrue(view.findViewById<View>(R.id.chart).let { it.height - it.paddingBottom } > 0.5f * height * density)
+        }
+    }
+
     @Test
     fun largeWidgetsFitInAllLanguages() {
         for (tag in LANGUAGES) {
