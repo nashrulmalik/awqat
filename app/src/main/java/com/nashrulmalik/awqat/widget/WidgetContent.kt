@@ -1,17 +1,24 @@
 package com.nashrulmalik.awqat.widget
 
+import android.annotation.SuppressLint
+import android.app.LocaleManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
+import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.os.Build
 import android.os.SystemClock
 import android.text.SpannableStringBuilder
 import android.text.Spanned
+import android.text.style.ForegroundColorSpan
 import android.text.style.RelativeSizeSpan
+import android.text.style.ScaleXSpan
 import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
@@ -71,6 +78,26 @@ internal class WidgetContent(context: Context, now: Instant, options: WidgetOpti
         views.setChronometer(id, SystemClock.elapsedRealtime() + remaining.toMillis(), null, started)
     }
 
+    /**
+     * Android writes 29.45 where the phone's language has points in its times, which looks like one of the prayer times.
+     * The point lies where the lower dot of a colon does, so that a colon over it makes 29:45. All else is invisible.
+     */
+    fun colons(views: RemoteViews, before: String = "", font: Typeface = MEDIUM) {
+        val shown = countsWithPoints(text)
+        views.setViewVisibility(R.id.colons, if (shown) View.VISIBLE else View.GONE)
+        if (!shown) return
+        val line = SpannableStringBuilder(before + if (lastHour) "00:00" else "0".repeat(if (remaining.toHours() < 10) 1 else 2) + ":00:00")
+        val asWide = width(".", font) / width(":", font)
+        for (i in line.indices) {
+            if (i < before.length || line[i] != ':') {
+                line.setSpan(ForegroundColorSpan(Color.TRANSPARENT), i, i + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            } else {
+                line.setSpan(ScaleXSpan(asWide), i, i + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            }
+        }
+        views.setTextViewText(R.id.colons, line)
+    }
+
     /** As wide as the minutes and seconds can be. */
     val widestSeconds = formats.number(0).repeat(4) + ":"
 
@@ -97,6 +124,22 @@ internal class WidgetContent(context: Context, now: Instant, options: WidgetOpti
     private fun cell(name: String, at: Instant) = WidgetCell(name, formats.shortTime(at.atZone(day.zone).toLocalTime()), at)
 
     private fun cell(prayer: Prayer) = cell(name(prayer), day.instant(prayer))
+}
+
+/**
+ * Whether the launcher, which speaks the phone's language and not the app's, counts down as 29.45: with points, and with
+ * 0 to 9, which are all equally wide.
+ */
+@SuppressLint("DiscouragedApi") // Android's own format for a Chronometer has no public name
+private fun countsWithPoints(context: Context): Boolean {
+    val phone = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        context.getSystemService(LocaleManager::class.java)?.systemLocales?.takeUnless { it.isEmpty }
+    } else {
+        null
+    } ?: Resources.getSystem().configuration.locales
+    val resources = context.createConfigurationContext(Configuration().apply { setLocales(phone) }).resources
+    val format = resources.getIdentifier("elapsed_time_short_format_mm_ss", "string", "android")
+    return format != 0 && '.' in resources.getString(format) && String.format(phone[0], "%d", 0) == "0"
 }
 
 /** For a widget that was not edited. */

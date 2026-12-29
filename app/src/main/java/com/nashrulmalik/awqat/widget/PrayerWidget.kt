@@ -45,14 +45,16 @@ class PrayerWidget : AwqatWidget() {
                 .map { edited[it]?.dhuha ?: settings.widgetDhuha }.distinct().minOfOrNull { nextChange(settings, now, it) }
         }
 
-        /** When a widget next needs redrawing: the bar shrinks, the highlight moves, or the date changes. */
+        /** When a widget next needs redrawing: the bar shrinks, the countdown gets shorter, the highlight moves, or the date changes. */
         fun nextChange(settings: Settings, now: Instant, dhuha: Boolean = settings.widgetDhuha): Instant {
             val schedule = settings.schedule
             val midnight = schedule.today(now).plusDays(1).atStartOfDay(settings.place.zone).toInstant()
             val (from, next) = schedule.countdown(now, dhuha)
             val step = (Duration.between(from, next).seconds / BAR_STEPS).coerceAtLeast(60)
             val tick = from.plusSeconds((Duration.between(from, now).seconds / step + 1) * step)
-            return minOf(tick, next, midnight)
+            // The countdown then loses a digit of its hours, or the hours with their colon.
+            val shorter = listOf(10L, 1L).map { next.minusSeconds(it * 3600) }.firstOrNull { it > now } ?: next
+            return minOf(tick, shorter, next, midnight)
         }
 
         fun update(context: Context, now: Instant) = updateWidgets(
@@ -120,8 +122,9 @@ class PrayerWidget : AwqatWidget() {
                 footer.setTextViewText(R.id.target, text.getString(R.string.countdown_to, targetName))
                 footer.setChronometerCountDown(R.id.countdown, true)
                 footer.setChronometer(R.id.countdown, end, null, true)
+                content.colons(footer)
                 if (scale != null) {
-                    footer.enlarge(scale, R.id.footer_row, FOOTER, listOf(R.id.target, R.id.countdown))
+                    footer.enlarge(scale, R.id.footer_row, FOOTER, listOf(R.id.target, R.id.countdown, R.id.colons))
                     footer.setInt(R.id.target, "setMaxWidth", (size.width * 0.45f * context.resources.displayMetrics.density).toInt())
                 }
                 row.addView(R.id.footer, footer)
@@ -138,6 +141,7 @@ class PrayerWidget : AwqatWidget() {
                 if (countdownHere) {
                     cell.setChronometerCountDown(R.id.countdown, true)
                     cell.setChronometer(R.id.countdown, end, "${c.name} · %s", true)
+                    content.colons(cell, "${c.name} · ", REGULAR)
                 } else {
                     cell.setTextViewText(R.id.name, c.name)
                 }

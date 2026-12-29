@@ -62,7 +62,7 @@ class RingWidget : AwqatWidget() {
                 R.drawable.ring_outline_light, R.drawable.ring_outline_dark,
             )
             look.colour(
-                views, listOf(R.id.name, R.id.time, R.id.place, R.id.date, R.id.left, R.id.left_unit),
+                views, listOf(R.id.name, R.id.time, R.id.place, R.id.date, R.id.left, R.id.colons, R.id.left_unit),
                 listOf(R.id.place_icon, R.id.date_icon, R.id.ring_track, R.id.ring_left),
             )
 
@@ -93,8 +93,10 @@ class RingWidget : AwqatWidget() {
                 views.setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_DIP, ring * minOf(room / wide, most))
             if (content.lastHour) {
                 content.countDown(views, R.id.left)
-                size(R.id.left, width(content.widestSeconds, MEDIUM), 0.63f, 0.3f)
+                content.colons(views)
+                for (id in listOf(R.id.left, R.id.colons)) size(id, width(content.widestSeconds, MEDIUM), 0.63f, 0.3f)
             } else {
+                views.setViewVisibility(R.id.colons, View.GONE)
                 content.stand(views, R.id.left, smallUnits(content.hours))
                 val (digits, unit) = content.hours.partition(Char::isDigit)
                 size(R.id.left, width(digits, MEDIUM) + UNIT * width(unit, MEDIUM), 0.62f, 0.28f)

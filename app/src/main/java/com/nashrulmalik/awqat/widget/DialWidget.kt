@@ -48,7 +48,7 @@ class DialWidget : AwqatWidget() {
                 R.drawable.widget_outline_light, R.drawable.widget_outline_dark,
             )
             look.colour(
-                views, listOf(R.id.name, R.id.time, R.id.left), listOf(R.id.ring_track, R.id.ring_left),
+                views, listOf(R.id.name, R.id.time, R.id.left, R.id.colons), listOf(R.id.ring_track, R.id.ring_left),
             )
 
             val width = size.width - 2 * PADDING
@@ -67,9 +67,11 @@ class DialWidget : AwqatWidget() {
             size(R.id.time, content.time, MEDIUM, 0.66f, 0.22f)
             if (content.lastHour) {
                 content.countDown(views, R.id.left)
-                size(R.id.left, content.widestSeconds, MEDIUM, 0.54f, 0.12f)
+                content.colons(views)
+                for (id in listOf(R.id.left, R.id.colons)) size(id, content.widestSeconds, MEDIUM, 0.54f, 0.12f)
             } else {
                 val left = content.left.joinToString(" ")
+                views.setViewVisibility(R.id.colons, View.GONE)
                 content.stand(views, R.id.left, left)
                 size(R.id.left, left, MEDIUM, 0.54f, 0.1f)
             }

@@ -15,8 +15,22 @@
         android:ellipsize="end"
         android:maxWidth="140dp" />
 
-    <Chronometer
-        android:id="@+id/countdown"
-        style="@style/WidgetInfo.Dark"
-        android:layout_marginStart="4dp" />
+    <FrameLayout
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_marginStart="4dp">
+
+        <Chronometer
+            android:id="@+id/countdown"
+            style="@style/WidgetInfo.Dark"
+            android:layout_gravity="end" />
+
+        <!-- Lies on the view above, to write its separators as colons: see WidgetContent.colons. -->
+        <TextView
+            android:id="@+id/colons"
+            style="@style/WidgetInfo.Dark"
+            android:layout_gravity="end"
+            android:importantForAccessibility="no"
+            android:shadowColor="@android:color/transparent" />
+    </FrameLayout>
 </LinearLayout>

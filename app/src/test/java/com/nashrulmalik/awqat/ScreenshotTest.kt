@@ -554,6 +554,15 @@ class ScreenshotTest {
             )
             view.layout(0, 0, w, h)
         }
+        val colons = view.findViewById<TextView>(R.id.colons)
+        assertEquals('.' in countdown.text, colons.isVisible)
+        if (colons.isVisible) {
+            fun middles(t: TextView, c: Char) = t.text.indices.filter { t.text[it] == c }
+                .map { (t.layout.getPrimaryHorizontal(it) + t.layout.getPrimaryHorizontal(it + 1)) / 2 + t.left }
+            val (points, over) = middles(countdown, '.') to middles(colons, ':')
+            assertEquals(points.size, over.size)
+            points.zip(over).forEach { (a, b) -> assertEquals(a, b, 0.6f) }
+        }
         // On a wallpaper, since the header has no background of its own.
         parent.setBackgroundColor(0xFF5B7F95.toInt())
         parent.addView(view)
@@ -890,6 +899,12 @@ class ScreenshotTest {
         val last = ring("ring_almost", 372, 100, 11, 40)
         assertEquals("0700", text(R.id.left, last).filter(Char::isDigit))
         assertFalse(last.findViewById<View>(R.id.left_unit).isVisible)
+        // The colon lies on the point that Indonesian has there.
+        val (ticking, colons) = listOf(R.id.left, R.id.colons).map { last.findViewById<TextView>(it) }
+        assertTrue(ticking.text.contains('.') && colons.isVisible)
+        fun middle(t: TextView) = t.left + t.layout.getPrimaryHorizontal(2) + t.paint.measureText(t.text, 2, 3) / 2
+        assertEquals(middle(ticking), middle(colons), 0.6f)
+        assertEquals(ticking.top + ticking.baseline, colons.top + colons.baseline)
         val whole = ring("ring_hours", 372, 100, 9, 47)
         assertEquals("2 jam", text(R.id.left, whole))
         assertFalse(whole.findViewById<View>(R.id.left_unit).isVisible)
@@ -907,6 +922,26 @@ class ScreenshotTest {
     @Test @Config(qualifiers = "ar-ldrtl-night-xhdpi") fun ringArabicDark() { ring("ring_ar", 372, 100) }
     @Test @Config(qualifiers = "in-night-xhdpi") fun ringDark() { ring("ring_dark", 372, 100) }
     @Test @Config(sdk = [29]) fun ringAndroid10() { ring("ring_29", 372, 100) }
+
+    /** The night can be long far from the equator: then there are two digits before the first colon. */
+    @Test
+    fun colonsInALongNight() {
+        val zone = ZoneId.of("Europe/Oslo")
+        settings { it.copy(place = Place("Oslo", "NO", 59.91, 10.75, zone.id)) }
+        val schedule = SettingsStore.get(context).flow.value.schedule
+        val now = LocalDate.of(2026, 12, 21).atTime(18, 0).atZone(zone).toInstant()
+        val hours = Duration.between(now, schedule.countdown(now, false).until).toHours()
+        val view = PrayerWidget.build(context, now, true, SizeF(360f, 100f)).apply(compose.activity, FrameLayout(compose.activity))
+        assertTrue("$hours", hours >= 10)
+        assertEquals("00:00:00", view.findViewById<TextView>(R.id.colons).text.toString())
+    }
+
+    /** Digits of other widths would not stand below the colon, and have one already. */
+    @Test
+    @Config(qualifiers = "fa-ldrtl-xhdpi")
+    fun noColonOverOtherDigits() {
+        for (id in listOf(R.id.left, R.id.colons)) assertEquals(id == R.id.left, ring("ring_fa_last", 372, 100, 11, 40).findViewById<View>(id).isVisible)
+    }
 
     @Test
     fun ringFitsInAllLanguages() {
@@ -1024,7 +1059,7 @@ class ScreenshotTest {
         parent.layout(0, 0, w, h)
         save(name, draw(parent))
         val texts = view.texts()
-        assertEquals((if (sun) 5 else 3) + 2 * if (extras) 7 else 5, texts.size)
+        assertEquals((if (sun) 5 else 4) + 2 * if (extras) 7 else 5, texts.size)
         for (t in texts) {
             if (!t.isVisible) continue
             if (t.id != R.id.place) assertEquals("$name ${t.text}", 0, t.layout.getEllipsisCount(0))

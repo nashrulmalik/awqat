@@ -42,10 +42,24 @@
                 android:layout_marginVertical="2dp" />
 
             <!-- Invisible until it has something to tell, since it starts with zeros. -->
-            <Chronometer
-                android:id="@+id/left"
-                style="@style/DialText.Left.Clear"
-                android:visibility="invisible" />
+            <FrameLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <Chronometer
+                    android:id="@+id/left"
+                    style="@style/DialText.Left.Clear"
+                    android:layout_gravity="center"
+                    android:visibility="invisible" />
+
+                <!-- Lies on the view above, to write its separators as colons: see WidgetContent.colons. -->
+                <TextView
+                    android:id="@+id/colons"
+                    style="@style/DialText.Left.Clear"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:shadowColor="@android:color/transparent" />
+            </FrameLayout>
         </LinearLayout>
     </FrameLayout>
 

@@ -2,9 +2,20 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     style="@style/WidgetCell.Next.Countdown">
 
-    <Chronometer
-        android:id="@+id/countdown"
-        style="@style/WidgetName.Next" />
+    <FrameLayout style="@style/WidgetNameBox">
+
+        <Chronometer
+            android:id="@+id/countdown"
+            style="@style/WidgetName.Next"
+            android:layout_height="match_parent" />
+
+        <!-- Lies on the view above, to write its separators as colons: see WidgetContent.colons. -->
+        <TextView
+            android:id="@+id/colons"
+            style="@style/WidgetName.Next"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no" />
+    </FrameLayout>
 
     <TextView
         android:id="@+id/time"
