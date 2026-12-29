@@ -67,10 +67,27 @@
             </LinearLayout>
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/left"
-            style="@style/SunPill"
-            android:layout_marginStart="8dp" />
+        <FrameLayout
+            android:id="@+id/pill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp">
+
+            <!-- Invisible until it has something to tell, since it starts with zeros. -->
+            <Chronometer
+                android:id="@+id/left"
+                style="@style/SunPill"
+                android:layout_gravity="center"
+                android:visibility="invisible" />
+
+            <!-- Lies on the view above, to write its separators as colons: see WidgetContent.colons. -->
+            <TextView
+                android:id="@+id/colons"
+                style="@style/SunPill"
+                android:layout_gravity="center"
+                android:background="@null"
+                android:importantForAccessibility="no" />
+        </FrameLayout>
     </LinearLayout>
 
     <!-- SunWidget divides this between the two with paddings, since the times need no more than one row's height. -->

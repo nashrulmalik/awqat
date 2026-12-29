@@ -1059,7 +1059,7 @@ class ScreenshotTest {
         parent.layout(0, 0, w, h)
         save(name, draw(parent))
         val texts = view.texts()
-        assertEquals((if (sun) 5 else 4) + 2 * if (extras) 7 else 5, texts.size)
+        assertEquals((if (sun) 6 else 4) + 2 * if (extras) 7 else 5, texts.size)
         for (t in texts) {
             if (!t.isVisible) continue
             if (t.id != R.id.place) assertEquals("$name ${t.text}", 0, t.layout.getEllipsisCount(0))
@@ -1088,6 +1088,20 @@ class ScreenshotTest {
         val dial = large("dial_day", false, 340, 190)
         assertEquals(listOf("Dzuhur", "11.47"), dial.texts().take(2).map { it.text.toString() })
         assertEquals("147", dial.findViewById<TextView>(R.id.left).text.filter(Char::isDigit).toString())
+    }
+
+    /** Minutes and seconds in the last hour, which the launcher counts. */
+    @Test
+    fun largeSunCountsSecondsInTheLastHour() {
+        for ((minute, digits) in listOf(3 to "310", 14 to "5900", 58 to "1500")) {
+            val view = large("sun_left_$minute", true, 340, 290, if (minute == 3) 12 else 14, minute)
+            val left = view.findViewById<Chronometer>(R.id.left)
+            val colons = view.findViewById<TextView>(R.id.colons)
+            assertEquals(digits, left.text.filter(Char::isDigit).toString())
+            assertEquals(minute != 3, colons.isVisible)
+            assertTrue(left.isVisible && left.isCountDown)
+            if (minute != 3) assertEquals(listOf(left.left, left.baseline, left.width), listOf(colons.left, colons.baseline, colons.width))
+        }
     }
 
     @Test fun largeWidgetsAfterIsha() = both("night", 22)
@@ -1156,7 +1170,7 @@ class ScreenshotTest {
         fun texts(view: Int) = ids.map { shadow.getViewFor(it).findViewById<TextView>(view).text.toString() }
         refresh(context, dhuhr.minusSeconds(130))
         assertEquals(listOf("Dzuhur", "Dzuhur"), texts(R.id.name))
-        assertEquals(listOf("3", "0210"), texts(R.id.left).map { it.filter(Char::isDigit) })
+        assertEquals(listOf("0210", "0210"), texts(R.id.left).map { it.filter(Char::isDigit) })
         refresh(context, dhuhr)
         assertEquals(listOf("Ashar", "Ashar"), texts(R.id.name))
     }

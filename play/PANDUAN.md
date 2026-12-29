@@ -21,7 +21,7 @@ keytool -genkeypair -v -keystore awqat-upload.jks -alias upload -keyalg RSA -key
 Tanda tangani AAB yang belum ditandatangani:
 
 ```bash
-jarsigner -keystore awqat-upload.jks -signedjar awqat-2.35.aab awqat-2.35-unsigned.aab upload
+jarsigner -keystore awqat-upload.jks -signedjar awqat-2.36.aab awqat-2.36-unsigned.aab upload
 ```
 
 Kalau membangun sendiri, buat `keystore.properties` di folder utama proyek (sudah diabaikan git), lalu jalankan `./gradlew :app:bundleRelease`:

@@ -34,7 +34,9 @@
         <item name="android:tint">#DE000000</item>
     </style>
 
+    <!-- tnum: digits of one width, in a phone's own font too, so that a countdown stays still and below its colons. -->
     <style name="WidgetInfo">
+        <item name="android:fontFeatureSettings">tnum</item>
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">match_parent</item>
         <item name="android:gravity">center_vertical</item>
@@ -125,6 +127,7 @@
     </style>
 
     <style name="WidgetName.Next">
+        <item name="android:fontFeatureSettings">tnum</item>
         <item name="android:textColor">@color/widget_on_next</item>
     </style>
 
@@ -242,6 +245,7 @@
     </style>
 
     <style name="RingLeft">
+        <item name="android:fontFeatureSettings">tnum</item>
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:fallbackLineSpacing">false</item>
@@ -273,6 +277,7 @@
     </style>
 
     <style name="SunPill">
+        <item name="android:fontFeatureSettings">tnum</item>
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:background">@drawable/widget_next</item>
@@ -332,6 +337,7 @@
     </style>
 
     <style name="DialText.Left">
+        <item name="android:fontFeatureSettings">tnum</item>
         <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:textColor">@color/widget_next</item>
     </style>

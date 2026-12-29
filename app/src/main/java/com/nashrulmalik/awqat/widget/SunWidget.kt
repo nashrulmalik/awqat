@@ -85,13 +85,20 @@ class SunWidget : AwqatWidget() {
             val scale = (size.width / PHONE_WIDTH).coerceIn(1f, 2.2f)
 
             val header = height * HEADER
-            val left = content.left.joinToString(" ")
+            val left = if (content.lastHour) content.widestSeconds else content.left.joinToString(" ")
             val leftWidth = width(left, MEDIUM)
             val leftSize = minOf(header * 0.3f, (width * 0.4f - 2 * PILL_PADDING) / leftWidth, MOST_LEFT * scale)
-            views.setTextViewText(R.id.left, left)
-            views.setTextViewTextSize(R.id.left, TypedValue.COMPLEX_UNIT_DIP, leftSize)
+            if (content.lastHour) {
+                content.countDown(views, R.id.left)
+                content.colons(views)
+            } else {
+                content.stand(views, R.id.left, left)
+                views.setViewVisibility(R.id.colons, View.GONE)
+            }
+            views.setViewVisibility(R.id.left, View.VISIBLE)
+            for (id in listOf(R.id.left, R.id.colons)) views.setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_DIP, leftSize)
             if (!options.countdown) {
-                views.setViewVisibility(R.id.left, View.GONE)
+                views.setViewVisibility(R.id.pill, View.GONE)
                 for (id in listOf(R.id.name_row, R.id.place_row)) views.setInt(id, "setGravity", Gravity.CENTER)
                 val side = (HEADER_START * density).toInt()
                 views.setViewPadding(R.id.header, side, (4 * density).toInt(), side, 0)
