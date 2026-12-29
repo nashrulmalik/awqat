@@ -137,5 +137,8 @@
     <string name="widget_times">Heures supplémentaires dans le widget</string>
     <string name="ring">Compte à rebours</string>
     <string name="ring_desc">La prochaine prière, avec un anneau de compte à rebours</string>
-    <string name="widget_opacity">Opacité du fond du widget</string>
+    <string name="widget_style">Fond du widget</string>
+    <string name="style_solid">Opaque</string>
+    <string name="style_semi">Semi-transparent</string>
+    <string name="style_clear">Transparent</string>
 </resources>

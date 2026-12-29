@@ -1,8 +1,6 @@
 package com.nashrulmalik.awqat.widget
 
 import android.app.PendingIntent
-import android.app.WallpaperColors
-import android.app.WallpaperManager
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
@@ -82,15 +80,6 @@ class PrayerWidget : AppWidgetProvider() {
             return width / texts.maxOf(paint::measureText) * 100f
         }
 
-        /** The same hint launchers use to choose the colour of icon labels. */
-        private fun wallpaperIsLight(context: Context): Boolean {
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return false
-            val colors = runCatching {
-                WallpaperManager.getInstance(context).getWallpaperColors(WallpaperManager.FLAG_SYSTEM)
-            }.getOrNull() ?: return false
-            return colors.colorHints and WallpaperColors.HINT_SUPPORTS_DARK_TEXT != 0
-        }
-
         /** In dp, the same for all prayers. With [list] they are below each other instead of side by side. */
         private class TextSizes(val name: Float, val time: Float, val list: Boolean)
 
@@ -110,7 +99,9 @@ class PrayerWidget : AppWidgetProvider() {
         }
 
         /** [size] is in dp; without it, or up to one row high, the text has its normal size. */
-        fun build(context: Context, now: Instant, bar: Boolean, size: SizeF? = null): RemoteViews {
+        fun build(
+            context: Context, now: Instant, bar: Boolean, size: SizeF? = null, lightWallpaper: Boolean = wallpaperIsLight(context),
+        ): RemoteViews {
             val scale = size?.takeIf { bar }?.let(::widgetScale)
             val text = ContextCompat.getContextForLanguage(context)
             val formats = Formats(text)
@@ -133,7 +124,6 @@ class PrayerWidget : AppWidgetProvider() {
             val highlighted = target ?: cells.first()
             val large = if (size == null || scale == null) null else textSizes(cells, size, scale)
             val row = RemoteViews(context.packageName, if (large?.list == true) R.layout.widget_list else R.layout.widget)
-            val lightWallpaper = wallpaperIsLight(context)
             val headerLayout = if (lightWallpaper) R.layout.widget_header_dark else R.layout.widget_header
             val header = RemoteViews(context.packageName, headerLayout)
             header.setTextViewText(R.id.place, settings.place.nameIn(formats.locale))
@@ -141,9 +131,10 @@ class PrayerWidget : AppWidgetProvider() {
             if (scale != null) header.enlarge(scale, R.id.header_row, 19, listOf(R.id.place, R.id.date), listOf(R.id.place_icon, R.id.date_icon))
             row.removeAllViews(R.id.header)
             row.addView(R.id.header, header)
-            row.setOpacity(
-                settings.widgetOpacity,
-                R.drawable.widget_background, R.drawable.widget_background_80, R.drawable.widget_background_60,
+            val look = WidgetLook(settings.widgetStyle, lightWallpaper)
+            look.setBackground(
+                row, R.drawable.widget_background, R.drawable.widget_background_semi,
+                R.drawable.widget_outline_light, R.drawable.widget_outline_dark,
             )
             row.removeAllViews(android.R.id.background)
             // The launcher counts down by itself. Only the bar needs redrawing.
@@ -171,9 +162,9 @@ class PrayerWidget : AppWidgetProvider() {
                 val countdownHere = here && !bar
                 val layout = when {
                     countdownHere -> R.layout.widget_cell_next_countdown
-                    large == null -> if (here) R.layout.widget_cell_next else R.layout.widget_cell
-                    large.list -> if (here) R.layout.widget_line_next else R.layout.widget_line
-                    else -> if (here) R.layout.widget_cell_next_large else R.layout.widget_cell_large
+                    large == null -> if (here) R.layout.widget_cell_next else look.layout(R.layout.widget_cell, R.layout.widget_cell_clear)
+                    large.list -> if (here) R.layout.widget_line_next else look.layout(R.layout.widget_line, R.layout.widget_line_clear)
+                    else -> if (here) R.layout.widget_cell_next_large else look.layout(R.layout.widget_cell_large, R.layout.widget_cell_large_clear)
                 }
                 val cell = RemoteViews(context.packageName, layout)
                 if (countdownHere) {
@@ -183,6 +174,7 @@ class PrayerWidget : AppWidgetProvider() {
                     cell.setTextViewText(R.id.name, c.name)
                 }
                 cell.setTextViewText(R.id.time, c.time)
+                if (!here) look.colour(cell, listOf(R.id.name, R.id.time))
                 if (large != null) {
                     cell.setTextViewTextSize(R.id.time, TypedValue.COMPLEX_UNIT_DIP, large.time)
                     cell.setTextViewTextSize(R.id.name, TypedValue.COMPLEX_UNIT_DIP, large.name)

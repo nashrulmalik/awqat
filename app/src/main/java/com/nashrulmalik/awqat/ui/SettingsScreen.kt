@@ -19,13 +19,16 @@ import android.provider.Settings.EXTRA_APP_PACKAGE
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -34,6 +37,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -61,8 +66,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -81,12 +90,12 @@ import com.nashrulmalik.awqat.canScheduleExact
 import com.nashrulmalik.awqat.core.Method
 import com.nashrulmalik.awqat.core.Prayer
 import com.nashrulmalik.awqat.data.DeviceLocation
-import com.nashrulmalik.awqat.data.OPACITIES
 import com.nashrulmalik.awqat.data.Place
 import com.nashrulmalik.awqat.data.Places
 import com.nashrulmalik.awqat.data.Settings
 import com.nashrulmalik.awqat.data.SilentMode
 import com.nashrulmalik.awqat.data.ThemeChoice
+import com.nashrulmalik.awqat.data.WidgetStyle
 import com.nashrulmalik.awqat.data.nameIn
 import com.nashrulmalik.awqat.data.sortedFor
 import com.nashrulmalik.awqat.notice.Greeting
@@ -94,11 +103,11 @@ import com.nashrulmalik.awqat.silence.SilenceController
 import com.nashrulmalik.awqat.silence.nameRes
 import com.nashrulmalik.awqat.widget.PrayerWidget
 import com.nashrulmalik.awqat.widget.RingWidget
-import kotlinx.coroutines.launch
 import java.text.Normalizer
 import java.time.Instant
 import java.util.Locale
 import java.util.TimeZone
+import kotlinx.coroutines.launch
 
 private enum class Dialog { LOCATION, METHOD, ADJUST, LANGUAGE, THEME, PRIVACY, NICKNAME }
 
@@ -230,9 +239,9 @@ fun SettingsScreen(settings: Settings, now: Instant, update: ((Settings) -> Sett
         SegmentedListItem(
             shapes = ListItemDefaults.segmentedShapes(0, widgetRows), colors = rowColors(),
             supportingContent = {
-                OpacityPicker(settings.widgetOpacity, formats) { percent -> update { it.copy(widgetOpacity = percent) } }
+                WidgetStylePicker(settings.widgetStyle) { style -> update { it.copy(widgetStyle = style) } }
             },
-        ) { Text(stringResource(R.string.widget_opacity)) }
+        ) { Text(stringResource(R.string.widget_style)) }
         if (canAdd) {
             Row1(stringResource(R.string.add_widget), stringResource(R.string.widget_desc), 1, widgetRows) {
                 widgets.requestPinAppWidget(ComponentName(context, PrayerWidget::class.java), null, null)
@@ -364,20 +373,61 @@ private fun ModePicker(mode: SilentMode, onChange: (SilentMode) -> Unit) {
     }
 }
 
+/** Each style as a small widget on a wallpaper. */
 @Composable
-private fun OpacityPicker(percent: Int, formats: Formats, onChange: (Int) -> Unit) {
-    Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
-        OPACITIES.forEachIndexed { index, value ->
-            ToggleButton(
-                percent == value, { onChange(value) }, Modifier.weight(1f),
-                shapes = when (index) {
-                    0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
-                    OPACITIES.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
-                    else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
-                },
-            ) { Text(formats.percent(value), maxLines = 1) }
+private fun WidgetStylePicker(chosen: WidgetStyle, onChange: (WidgetStyle) -> Unit) {
+    Row(Modifier.padding(top = 8.dp).selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        for (style in WidgetStyle.entries) {
+            val selected = style == chosen
+            Column(
+                Modifier.weight(1f).clip(MaterialTheme.shapes.large)
+                    .selectable(selected, role = Role.RadioButton) { onChange(style) }.padding(4.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                val border = if (selected) MaterialTheme.colorScheme.primary else Color.Transparent
+                Box(
+                    Modifier.fillMaxWidth().height(72.dp).border(3.dp, border, MaterialTheme.shapes.large).padding(5.dp)
+                        .clip(MaterialTheme.shapes.medium).background(PREVIEW_WALLPAPER).padding(horizontal = 6.dp),
+                    Alignment.Center,
+                ) {
+                    val clear = style == WidgetStyle.CLEAR
+                    val background = when (style) {
+                        WidgetStyle.SOLID -> colorResource(R.color.widget_background)
+                        WidgetStyle.SEMI -> colorResource(R.color.widget_background_semi)
+                        WidgetStyle.CLEAR -> Color.Transparent
+                    }
+                    Row(
+                        Modifier.fillMaxWidth().height(32.dp).background(background, CircleShape)
+                            .border(1.dp, if (clear) Color.White.copy(alpha = 0.7f) else Color.Transparent, CircleShape)
+                            .padding(start = 10.dp, end = 5.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        // Lines instead of text, since there is no room for it on a narrow screen.
+                        val line = if (clear) Color.White else colorResource(R.color.widget_time)
+                        Column(Modifier.weight(1f).padding(end = 6.dp), Arrangement.spacedBy(4.dp)) {
+                            Box(Modifier.fillMaxWidth(0.9f).height(6.dp).background(line, CircleShape))
+                            Box(Modifier.fillMaxWidth(0.6f).height(3.dp).background(line.copy(alpha = 0.7f), CircleShape))
+                        }
+                        val ring = if (clear) Color.White else colorResource(R.color.widget_next)
+                        Box(Modifier.size(20.dp).border(3.dp, ring, CircleShape))
+                    }
+                }
+                Text(
+                    stringResource(style.nameRes()), Modifier.padding(top = 4.dp), textAlign = TextAlign.Center,
+                    color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.labelMedium,
+                )
+            }
         }
     }
+}
+
+private val PREVIEW_WALLPAPER = Brush.linearGradient(listOf(Color(0xFF3F7FB8), Color(0xFF2A9D8F), Color(0xFF14506B)))
+
+private fun WidgetStyle.nameRes() = when (this) {
+    WidgetStyle.SOLID -> R.string.style_solid
+    WidgetStyle.SEMI -> R.string.style_semi
+    WidgetStyle.CLEAR -> R.string.style_clear
 }
 
 @Composable

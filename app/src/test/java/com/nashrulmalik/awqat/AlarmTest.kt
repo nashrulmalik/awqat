@@ -23,6 +23,7 @@ import com.nashrulmalik.awqat.core.start
 import com.nashrulmalik.awqat.data.Places
 import com.nashrulmalik.awqat.data.Settings
 import com.nashrulmalik.awqat.data.SettingsStore
+import com.nashrulmalik.awqat.data.WidgetStyle
 import com.nashrulmalik.awqat.data.preferences
 import com.nashrulmalik.awqat.data.storageReady
 import com.nashrulmalik.awqat.ui.Formats
@@ -341,6 +342,19 @@ class AlarmTest {
         assertEquals(35, context.preferences("settings").getInt("silentMinutes", 0))
         user.setUserUnlocked(false)
         assertTrue(storageReady(context))
+    }
+
+    /** Version 2.20 had percentages. */
+    @Test
+    fun readsTheOldOpacityOfWidgetsAsAStyle() {
+        val create = SettingsStore::class.java.getDeclaredConstructor(Context::class.java).apply { isAccessible = true }
+        for ((percent, style) in listOf(100 to WidgetStyle.SOLID, 80 to WidgetStyle.SEMI, 60 to WidgetStyle.SEMI)) {
+            context.preferences("settings").edit().remove("widgetStyle").putInt("widgetOpacity", percent).commit()
+            val store = create.newInstance(context)
+            assertEquals(style, store.flow.value.widgetStyle)
+            store.update { it.copy(widgetStyle = WidgetStyle.CLEAR) }
+            assertEquals(WidgetStyle.CLEAR, create.newInstance(context).flow.value.widgetStyle)
+        }
     }
 
     @Test

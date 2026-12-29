@@ -52,6 +52,7 @@ import com.nashrulmalik.awqat.data.Places
 import com.nashrulmalik.awqat.data.Settings
 import com.nashrulmalik.awqat.data.SettingsStore
 import com.nashrulmalik.awqat.data.SilentMode
+import com.nashrulmalik.awqat.data.WidgetStyle
 import com.nashrulmalik.awqat.data.nameIn
 import com.nashrulmalik.awqat.ui.AwqatRoot
 import com.nashrulmalik.awqat.ui.AwqatTheme
@@ -861,37 +862,61 @@ class ScreenshotTest {
         }
     }
 
-    /** The wallpaper shows through the background of both widgets, but not through their text. */
+    private fun styled(style: WidgetStyle, ring: Boolean, name: String, height: Int = 100, light: Boolean = false): Bitmap {
+        SettingsStore.get(context).update { it.copy(widgetStyle = style) }
+        val now = LocalDate.of(2027, 1, 7).atTime(10, 0).atZone(ZoneId.of("Asia/Jakarta")).toInstant()
+        val size = SizeF(360f, height.toFloat())
+        val views = if (ring) RingWidget.build(context, now, size, light) else PrayerWidget.build(context, now, true, size, light)
+        val view = views.apply(compose.activity, FrameLayout(compose.activity))
+        repeat(2) {
+            view.measure(View.MeasureSpec.makeMeasureSpec(720, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(height * 2, View.MeasureSpec.EXACTLY))
+            view.layout(0, 0, 720, height * 2)
+        }
+        return draw(view).also { save("style_${if (ring) "ring" else "five"}_${style}_$name", it) }
+    }
+
+    /** How opaque the background is, between the texts. */
+    private fun opacity(bitmap: Bitmap, ring: Boolean) = (bitmap.getPixel(if (ring) 480 else 12, 100) ushr 24) / 255f
+
     @Test
-    fun widgetBackgroundCanBeTransparent() {
+    fun widgetStyleIsChosenInTheSettings() {
         settings()
         compose.setContent { AwqatTheme { AwqatRoot(Tab.SETTINGS) } }
-        val now = LocalDate.of(2027, 1, 7).atTime(10, 0).atZone(ZoneId.of("Asia/Jakarta")).toInstant()
-        val size = SizeF(360f, 100f)
-        fun drawn(ring: Boolean): Bitmap {
-            val views = if (ring) RingWidget.build(context, now, size) else PrayerWidget.build(context, now, true, size)
-            val view = views.apply(compose.activity, FrameLayout(compose.activity))
-            repeat(2) {
-                view.measure(View.MeasureSpec.makeMeasureSpec(720, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(200, View.MeasureSpec.EXACTLY))
-                view.layout(0, 0, 720, 200)
-            }
-            return draw(view)
-        }
-        for ((label, percent) in listOf("80%" to 80, "60%" to 60, "100%" to 100)) {
+        for ((label, style, opacity) in listOf(
+            Triple("Semi transparan", WidgetStyle.SEMI, 0.78f), Triple("Transparan", WidgetStyle.CLEAR, 0f), Triple("Solid", WidgetStyle.SOLID, 1f),
+        )) {
             compose.onNodeWithText(label).performScrollTo().performClick()
             compose.waitForIdle()
-            assertEquals(percent, SettingsStore.get(context).flow.value.widgetOpacity)
-            if (percent == 60) save("settings_opacity", draw(compose.activity.window.decorView))
-            for (ring in listOf(true, false)) {
-                val bitmap = drawn(ring)
-                save("opacity_${if (ring) "ring" else "five"}_$percent", bitmap)
-                // Between the texts, where only the background is.
-                val alpha = bitmap.getPixel(if (ring) 480 else 12, 100) ushr 24
-                assertEquals(255 * percent / 100f, alpha.toFloat(), 2f)
-                val opaque = (0 until 720 step 2).any { x -> (60 until 130 step 2).any { y -> bitmap.getPixel(x, y) ushr 24 == 255 } }
-                assertTrue(opaque)
-            }
+            assertEquals(style, SettingsStore.get(context).flow.value.widgetStyle)
+            if (style == WidgetStyle.SEMI) save("settings_style", draw(compose.activity.window.decorView))
+            for (ring in listOf(true, false)) assertEquals(opacity, opacity(styled(style, ring, "light"), ring), 0.01f)
         }
+    }
+
+    @Test
+    @Config(qualifiers = "in-night-xhdpi")
+    fun widgetStylesInTheDark() {
+        settings()
+        compose.setContent { AwqatTheme { AwqatRoot(Tab.SETTINGS) } }
+        compose.onNodeWithText("Semi transparan").performScrollTo()
+        save("settings_style_dark", draw(compose.activity.window.decorView))
+        for ((style, opacity) in listOf(WidgetStyle.SEMI to 0.68f, WidgetStyle.CLEAR to 0f, WidgetStyle.SOLID to 1f)) {
+            for (ring in listOf(true, false)) assertEquals(opacity, opacity(styled(style, ring, "dark"), ring), 0.01f)
+        }
+        styled(WidgetStyle.CLEAR, false, "tall", 220)
+    }
+
+    /** Without a background the text must stand out from the wallpaper, whatever the theme. */
+    @Test
+    @Config(qualifiers = "in-night-xhdpi")
+    fun clearWidgetsAreDarkOnALightWallpaper() {
+        settings()
+        fun darkest(b: Bitmap) = (0 until 720).minOf { x ->
+            (0 until 200).minOf { y -> b.getPixel(x, y).let { if (it ushr 24 == 255) (it shr 8) and 255 else 255 } }
+        }
+        fun texts(ring: Boolean, light: Boolean) = styled(WidgetStyle.CLEAR, ring, if (light) "black" else "white", light = light).let { if (ring) it else Bitmap.createBitmap(it, 0, 45, 130, 100).let { c -> Bitmap.createScaledBitmap(c, 720, 200, false) } }
+        assertTrue(darkest(texts(true, false)) > 200 && darkest(texts(false, false)) > 200)
+        assertTrue(darkest(texts(true, true)) < 60 && darkest(texts(false, true)) < 60)
     }
 
     @Test

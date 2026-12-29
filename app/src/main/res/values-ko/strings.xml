@@ -137,5 +137,8 @@
     <string name="widget_times">위젯에 추가할 시간</string>
     <string name="ring">카운트다운</string>
     <string name="ring_desc">다음 예배 시간과 원형 카운트다운</string>
-    <string name="widget_opacity">위젯 배경 불투명도</string>
+    <string name="widget_style">위젯 배경</string>
+    <string name="style_solid">불투명</string>
+    <string name="style_semi">반투명</string>
+    <string name="style_clear">투명</string>
 </resources>

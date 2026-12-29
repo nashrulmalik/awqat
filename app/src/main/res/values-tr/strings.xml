@@ -137,5 +137,8 @@
     <string name="widget_times">Widget\'ta ek vakitler</string>
     <string name="ring">Geri sayım</string>
     <string name="ring_desc">Sıradaki namaz vakti ve geri sayan bir halka</string>
-    <string name="widget_opacity">Widget arka plan opaklığı</string>
+    <string name="widget_style">Widget arka planı</string>
+    <string name="style_solid">Düz</string>
+    <string name="style_semi">Yarı saydam</string>
+    <string name="style_clear">Saydam</string>
 </resources>

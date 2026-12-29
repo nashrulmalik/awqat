@@ -66,7 +66,8 @@ class RingWidget : AppWidgetProvider() {
         fun update(context: Context, now: Instant) {
             if (!isPlaced(context)) return
             val rings = rings(context, now)
-            updateWidgets(context, RingWidget::class.java, listOf(SMALLEST)) { build(context, now, it, rings) }
+            val light = wallpaperIsLight(context)
+            updateWidgets(context, RingWidget::class.java, listOf(SMALLEST)) { build(context, now, it, rings, light) }
         }
 
         /** The ring behind and the part that is left. The layout colours them, so that they follow the theme. */
@@ -92,10 +93,14 @@ class RingWidget : AppWidgetProvider() {
             return track to part(passed, left)
         }
 
-        fun build(context: Context, now: Instant, size: SizeF): RemoteViews = build(context, now, size, rings(context, now))
+        fun build(
+            context: Context, now: Instant, size: SizeF, lightWallpaper: Boolean = wallpaperIsLight(context),
+        ): RemoteViews = build(context, now, size, rings(context, now), lightWallpaper)
 
         /** [size] is in dp. */
-        private fun build(context: Context, now: Instant, size: SizeF, rings: Pair<Bitmap, Bitmap>): RemoteViews {
+        private fun build(
+            context: Context, now: Instant, size: SizeF, rings: Pair<Bitmap, Bitmap>, lightWallpaper: Boolean,
+        ): RemoteViews {
             val text = ContextCompat.getContextForLanguage(context)
             val formats = Formats(text)
             val settings = SettingsStore.get(context).flow.value
@@ -109,11 +114,16 @@ class RingWidget : AppWidgetProvider() {
                 },
             )
             val time = formats.time(until.atZone(day.zone).toLocalTime())
-            val views = RemoteViews(context.packageName, R.layout.ring)
+            val look = WidgetLook(settings.widgetStyle, lightWallpaper)
+            val views = RemoteViews(context.packageName, look.layout(R.layout.ring, R.layout.ring_clear))
             val density = context.resources.displayMetrics.density
-            views.setOpacity(
-                settings.widgetOpacity,
-                R.drawable.ring_background, R.drawable.ring_background_80, R.drawable.ring_background_60,
+            look.setBackground(
+                views, R.drawable.ring_background, R.drawable.ring_background_semi,
+                R.drawable.ring_outline_light, R.drawable.ring_outline_dark,
+            )
+            look.colour(
+                views, listOf(R.id.name, R.id.time, R.id.place, R.id.date, R.id.left),
+                listOf(R.id.place_icon, R.id.date_icon, R.id.ring_track, R.id.ring_left),
             )
 
             // In a high cell the ring must leave room for the text.

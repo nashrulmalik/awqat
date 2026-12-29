@@ -138,5 +138,8 @@
     <string name="widget_times">Extra times on the widget</string>
     <string name="ring">Countdown</string>
     <string name="ring_desc">The next prayer time, with a ring that counts down</string>
-    <string name="widget_opacity">Widget background opacity</string>
+    <string name="widget_style">Widget background</string>
+    <string name="style_solid">Solid</string>
+    <string name="style_semi">Semi-transparent</string>
+    <string name="style_clear">Transparent</string>
 </resources>

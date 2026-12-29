@@ -137,5 +137,8 @@
     <string name="widget_times">Nyakati za ziada kwenye wijeti</string>
     <string name="ring">Hesabu ya kurudi nyuma</string>
     <string name="ring_desc">Wakati wa sala inayofuata, pamoja na duara linalohesabu</string>
-    <string name="widget_opacity">Uzito wa mandharinyuma ya wijeti</string>
+    <string name="widget_style">Mandharinyuma ya wijeti</string>
+    <string name="style_solid">Nzito</string>
+    <string name="style_semi">Nusu angavu</string>
+    <string name="style_clear">Angavu</string>
 </resources>

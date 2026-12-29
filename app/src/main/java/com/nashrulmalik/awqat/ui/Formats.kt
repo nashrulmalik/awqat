@@ -24,7 +24,6 @@ class Formats(context: Context) {
     val locale: Locale = context.resources.configuration.locales[0]
     private val is24Hour = DateFormat.is24HourFormat(context)
     private val numbers = NumberFormat.getIntegerInstance(locale)
-    private val percents = NumberFormat.getPercentInstance(locale)
 
     // One set of digits everywhere: java.time and ICU disagree for some locales, such as Arabic.
     private val digits = DecimalStyle.of(locale).withZeroDigit(DecimalFormatSymbols.getInstance(locale).zeroDigit)
@@ -71,7 +70,6 @@ class Formats(context: Context) {
     fun hijri(d: LocalDate, shift: Int): String = text(hijriFormat, HijrahDate.from(d.plusDays(shift.toLong())))
 
     fun number(n: Int): String = numbers.format(n)
-    fun percent(n: Int): String = percents.format(n / 100.0)
     fun signed(n: Int): String = if (n > 0) "+" + number(n) else number(n)
 
     fun kilometres(n: Int): String =

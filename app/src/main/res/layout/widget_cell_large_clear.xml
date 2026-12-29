@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/WidgetCell">
+
+    <TextView
+        android:id="@+id/name"
+        style="@style/WidgetName.Large.Clear" />
+
+    <TextView
+        android:id="@+id/time"
+        style="@style/WidgetTime.Large.Clear" />
+</LinearLayout>

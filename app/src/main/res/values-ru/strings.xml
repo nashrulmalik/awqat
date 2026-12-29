@@ -137,5 +137,8 @@
     <string name="widget_times">Дополнительное время в виджете</string>
     <string name="ring">Обратный отсчёт</string>
     <string name="ring_desc">Время следующего намаза и кольцо обратного отсчёта</string>
-    <string name="widget_opacity">Непрозрачность фона виджета</string>
+    <string name="widget_style">Фон виджета</string>
+    <string name="style_solid">Сплошной</string>
+    <string name="style_semi">Полу­прозрачный</string>
+    <string name="style_clear">Прозрачный</string>
 </resources>

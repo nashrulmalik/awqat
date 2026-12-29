@@ -2,5 +2,5 @@
 <!-- Android limits the radius to half the height, so the ends are always round. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
     <corners android:radius="1000dp" />
-    <solid android:color="@color/widget_background_60" />
+    <solid android:color="@color/widget_background_semi" />
 </shape>

@@ -137,5 +137,8 @@
     <string name="widget_times">विजेट पर अतिरिक्त समय</string>
     <string name="ring">उलटी गिनती</string>
     <string name="ring_desc">अगली नमाज़ का समय, गोल उलटी गिनती के साथ</string>
-    <string name="widget_opacity">विजेट बैकग्राउंड की अपारदर्शिता</string>
+    <string name="widget_style">विजेट का बैकग्राउंड</string>
+    <string name="style_solid">ठोस</string>
+    <string name="style_semi">अर्ध-पारदर्शी</string>
+    <string name="style_clear">पारदर्शी</string>
 </resources>

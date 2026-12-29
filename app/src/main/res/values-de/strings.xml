@@ -137,5 +137,8 @@
     <string name="widget_times">Weitere Zeiten im Widget</string>
     <string name="ring">Countdown</string>
     <string name="ring_desc">Die nächste Gebetszeit mit einem Ring als Countdown</string>
-    <string name="widget_opacity">Deckkraft des Widget-Hintergrunds</string>
+    <string name="widget_style">Widget-Hintergrund</string>
+    <string name="style_solid">Deckend</string>
+    <string name="style_semi">Halb­transparent</string>
+    <string name="style_clear">Transparent</string>
 </resources>

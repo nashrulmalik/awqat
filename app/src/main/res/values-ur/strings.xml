@@ -137,5 +137,8 @@
     <string name="widget_times">ویجیٹ پر اضافی اوقات</string>
     <string name="ring">الٹی گنتی</string>
     <string name="ring_desc">اگلی نماز کا وقت، گول الٹی گنتی کے ساتھ</string>
-    <string name="widget_opacity">ویجیٹ کے پس منظر کا گاڑھا پن</string>
+    <string name="widget_style">ویجیٹ کا پس منظر</string>
+    <string name="style_solid">ٹھوس</string>
+    <string name="style_semi">نیم شفاف</string>
+    <string name="style_clear">شفاف</string>
 </resources>

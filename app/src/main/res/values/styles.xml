@@ -263,4 +263,73 @@
         <item name="android:textColor">@color/widget_time</item>
         <item name="android:textSize">12dp</item>
     </style>
+
+    <!-- White on the wallpaper itself, when the widget has no background. -->
+    <style name="WidgetName.Clear">
+        <item name="android:shadowColor">#99000000</item>
+        <item name="android:shadowDy">1</item>
+        <item name="android:shadowRadius">3</item>
+        <item name="android:textColor">@android:color/white</item>
+    </style>
+
+    <style name="WidgetName.Large.Clear">
+        <item name="android:shadowColor">#99000000</item>
+        <item name="android:shadowDy">1</item>
+        <item name="android:shadowRadius">3</item>
+        <item name="android:textColor">@android:color/white</item>
+    </style>
+
+    <style name="WidgetTime.Clear">
+        <item name="android:shadowColor">#99000000</item>
+        <item name="android:shadowDy">1</item>
+        <item name="android:shadowRadius">3</item>
+        <item name="android:textColor">@android:color/white</item>
+    </style>
+
+    <style name="WidgetTime.Large.Clear">
+        <item name="android:shadowColor">#99000000</item>
+        <item name="android:shadowDy">1</item>
+        <item name="android:shadowRadius">3</item>
+        <item name="android:textColor">@android:color/white</item>
+    </style>
+
+    <style name="RingLabel.Clear">
+        <item name="android:shadowColor">#99000000</item>
+        <item name="android:shadowDy">1</item>
+        <item name="android:shadowRadius">3</item>
+        <item name="android:textColor">@android:color/white</item>
+    </style>
+
+    <style name="RingLabel.Name.Clear">
+        <item name="android:shadowColor">#99000000</item>
+        <item name="android:shadowDy">1</item>
+        <item name="android:shadowRadius">3</item>
+        <item name="android:textColor">@android:color/white</item>
+    </style>
+
+    <style name="RingLabel.Time.Clear">
+        <item name="android:shadowColor">#99000000</item>
+        <item name="android:shadowDy">1</item>
+        <item name="android:shadowRadius">3</item>
+        <item name="android:textColor">@android:color/white</item>
+    </style>
+
+    <style name="RingLeft.Clear">
+        <item name="android:shadowColor">#99000000</item>
+        <item name="android:shadowDy">1</item>
+        <item name="android:shadowRadius">3</item>
+        <item name="android:textColor">@android:color/white</item>
+    </style>
+
+    <style name="RingIcon.Clear">
+        <item name="android:tint">@android:color/white</item>
+    </style>
+
+    <style name="RingImage.Clear">
+        <item name="android:tint">@android:color/white</item>
+    </style>
+
+    <style name="RingImage.Track.Clear">
+        <item name="android:tint">@android:color/white</item>
+    </style>
 </resources>

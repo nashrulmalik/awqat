@@ -137,5 +137,8 @@
     <string name="widget_times">উইজেটে বাড়তি সময়</string>
     <string name="ring">কাউন্টডাউন</string>
     <string name="ring_desc">পরের নামাজের সময়, গোল কাউন্টডাউনসহ</string>
-    <string name="widget_opacity">উইজেট পটভূমির অস্বচ্ছতা</string>
+    <string name="widget_style">উইজেটের পটভূমি</string>
+    <string name="style_solid">নিরেট</string>
+    <string name="style_semi">আধা স্বচ্ছ</string>
+    <string name="style_clear">স্বচ্ছ</string>
 </resources>

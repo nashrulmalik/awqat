@@ -137,5 +137,8 @@
     <string name="widget_times">小组件中的额外时间</string>
     <string name="ring">倒计时</string>
     <string name="ring_desc">下一次礼拜时间，配有环形倒计时</string>
-    <string name="widget_opacity">小组件背景不透明度</string>
+    <string name="widget_style">小组件背景</string>
+    <string name="style_solid">不透明</string>
+    <string name="style_semi">半透明</string>
+    <string name="style_clear">透明</string>
 </resources>

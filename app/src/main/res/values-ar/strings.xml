@@ -137,5 +137,8 @@
     <string name="widget_times">أوقات إضافية في الأداة</string>
     <string name="ring">العد التنازلي</string>
     <string name="ring_desc">وقت الصلاة القادمة مع حلقة للعد التنازلي</string>
-    <string name="widget_opacity">عتامة خلفية الأداة</string>
+    <string name="widget_style">خلفية الأداة</string>
+    <string name="style_solid">معتمة</string>
+    <string name="style_semi">شبه شفافة</string>
+    <string name="style_clear">شفافة</string>
 </resources>

@@ -137,5 +137,8 @@
     <string name="widget_times">Horários extras no widget</string>
     <string name="ring">Contagem regressiva</string>
     <string name="ring_desc">A próxima oração, com um anel de contagem regressiva</string>
-    <string name="widget_opacity">Opacidade do fundo do widget</string>
+    <string name="widget_style">Fundo do widget</string>
+    <string name="style_solid">Sólido</string>
+    <string name="style_semi">Semi­transparente</string>
+    <string name="style_clear">Transparente</string>
 </resources>

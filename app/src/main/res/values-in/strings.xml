@@ -137,5 +137,8 @@
     <string name="widget_times">Waktu tambahan di widget</string>
     <string name="ring">Hitung mundur</string>
     <string name="ring_desc">Waktu sholat berikutnya, dengan lingkaran hitung mundur</string>
-    <string name="widget_opacity">Kepekatan latar widget</string>
+    <string name="widget_style">Latar widget</string>
+    <string name="style_solid">Solid</string>
+    <string name="style_semi">Semi transparan</string>
+    <string name="style_clear">Transparan</string>
 </resources>
