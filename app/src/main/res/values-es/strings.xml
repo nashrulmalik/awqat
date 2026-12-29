@@ -132,6 +132,7 @@
     <string name="theme_dark">Oscuro</string>
     <string name="sunrise_short">Salida</string>
     <string name="dhuha">Duha</string>
+    <string name="dhuha_show">Se muestra en la página Hoy.</string>
     <string name="dhuha_desc">Empieza cuando el sol está a 4,5° de altura.</string>
     <string name="widget_times">Horas adicionales en el widget</string>
 </resources>

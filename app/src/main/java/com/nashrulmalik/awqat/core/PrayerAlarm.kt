@@ -8,7 +8,7 @@ import kotlin.math.ceil
 
 /** What an alarm can be tied to. The names are stored, so they must stay. */
 enum class AlarmTime(val prayer: Prayer? = null) {
-    IMSAK, FAJR(Prayer.FAJR), SUNRISE(Prayer.SUNRISE), DHUHR(Prayer.DHUHR), ASR(Prayer.ASR),
+    IMSAK, FAJR(Prayer.FAJR), SUNRISE(Prayer.SUNRISE), DHUHA, DHUHR(Prayer.DHUHR), ASR(Prayer.ASR),
     MAGHRIB(Prayer.MAGHRIB), ISHA(Prayer.ISHA), NIGHT_MIDDLE, NIGHT_LAST_THIRD
 }
 
@@ -38,10 +38,14 @@ data class PrayerAlarm(
     }
 }
 
-/** The start of [time] for [day]; its night is the one that follows, from Maghrib to the next Fajr. */
-fun Schedule.start(time: AlarmTime, day: PrayerDay): Instant {
+/**
+ * The start of [time] for [day]; its night is the one that follows, from Maghrib to the next Fajr.
+ * Null if there is no Dhuha that day.
+ */
+fun Schedule.start(time: AlarmTime, day: PrayerDay): Instant? {
     time.prayer?.let { return effectiveStart(it, day) }
     if (time == AlarmTime.IMSAK) return day.imsak()
+    if (time == AlarmTime.DHUHA) return day.dhuha
     val maghrib = day.instant(Prayer.MAGHRIB)
     val night = Duration.between(maghrib, day(day.date.plusDays(1)).instant(Prayer.FAJR)).seconds
     val passed = if (time == AlarmTime.NIGHT_MIDDLE) night / 2.0 else night * 2 / 3.0
@@ -52,6 +56,6 @@ fun Schedule.start(time: AlarmTime, day: PrayerDay): Instant {
 /** When [alarm] first rings strictly after [after], whether or not it is enabled. It follows a pinned time too. */
 fun Schedule.nextRing(alarm: PrayerAlarm, after: Instant): Instant? = (-1L..8L).firstNotNullOfOrNull { offset ->
     val day = day(today(after).plusDays(offset))
-    start(alarm.time, day).plusSeconds(alarm.offset * 60L)
-        .takeIf { it > after && it.atZone(day.zone).dayOfWeek in alarm.days }
+    start(alarm.time, day)?.plusSeconds(alarm.offset * 60L)
+        ?.takeIf { it > after && it.atZone(day.zone).dayOfWeek in alarm.days }
 }

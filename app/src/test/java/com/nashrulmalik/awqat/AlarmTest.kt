@@ -12,6 +12,9 @@ import android.os.Looper
 import android.os.Vibrator
 import com.nashrulmalik.awqat.alarm.AlarmController
 import com.nashrulmalik.awqat.alarm.AlarmService
+import com.nashrulmalik.awqat.core.Schedule
+import com.nashrulmalik.awqat.core.Method
+import com.nashrulmalik.awqat.core.CalcParams
 import com.nashrulmalik.awqat.core.AlarmTime
 import com.nashrulmalik.awqat.core.Prayer
 import com.nashrulmalik.awqat.core.PrayerAlarm
@@ -103,8 +106,8 @@ class AlarmTest {
             val schedule = Settings(place).schedule
             for (n in 0L until 365 step 7) {
                 val day = schedule.day(LocalDate.of(2027, 1, 1).plusDays(n))
-                val middle = schedule.start(AlarmTime.NIGHT_MIDDLE, day)
-                val last = schedule.start(AlarmTime.NIGHT_LAST_THIRD, day)
+                val middle = schedule.start(AlarmTime.NIGHT_MIDDLE, day)!!
+                val last = schedule.start(AlarmTime.NIGHT_LAST_THIRD, day)!!
                 val fajr = schedule.day(day.date.plusDays(1)).instant(Prayer.FAJR)
                 assertTrue(place.name + day.date, day.instant(Prayer.MAGHRIB) < middle && middle < last && last < fajr)
             }
@@ -115,6 +118,16 @@ class AlarmTest {
     fun imsakIsTenMinutesBeforeFajr() {
         assertEquals(at(3, 55), ring(PrayerAlarm(2, AlarmTime.IMSAK, 0), at(0, 0)))
         assertEquals(at(3, 25), ring(PrayerAlarm(2, AlarmTime.IMSAK, -30), at(0, 0)))
+    }
+
+    @Test
+    fun dhuhaCanRingToo() {
+        assertEquals(at(5, 54), ring(PrayerAlarm(2, AlarmTime.DHUHA, 0), at(0, 0)))
+        assertEquals(at(6, 24), ring(PrayerAlarm(2, AlarmTime.DHUHA, 30), at(5, 54)))
+        // Where the sun stays too low there is nothing to ring for.
+        val north = CalcParams(64.15, -21.94, ZoneId.of("Atlantic/Reykjavik"), Method.MWL)
+        val winter = LocalDate.of(2027, 12, 15).atStartOfDay(north.zone).toInstant()
+        assertEquals(null, Schedule(north).nextRing(PrayerAlarm(2, AlarmTime.DHUHA, 0), winter))
         val s = store.flow.value
         assertTrue(s.hasImsak)
         assertFalse(s.copy(place = Places.all.first { it.country == "TR" }).hasImsak)
@@ -221,6 +234,7 @@ class AlarmTest {
             PrayerAlarm(3, AlarmTime.SUNRISE, 0),
             PrayerAlarm(4, AlarmTime.NIGHT_LAST_THIRD, 0),
             PrayerAlarm(5, AlarmTime.IMSAK, 0),
+            PrayerAlarm(6, AlarmTime.DHUHA, 0),
         )
         // New instances, because the shared one keeps the files of an earlier test.
         val create = SettingsStore::class.java.getDeclaredConstructor(Context::class.java).apply { isAccessible = true }

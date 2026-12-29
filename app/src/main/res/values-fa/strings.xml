@@ -132,6 +132,7 @@
     <string name="theme_dark">تیره</string>
     <string name="sunrise_short">طلوع</string>
     <string name="dhuha">ضحی</string>
+    <string name="dhuha_show">در صفحهٔ امروز نمایش داده می‌شود.</string>
     <string name="dhuha_desc">وقتی خورشید ۴٫۵° بالا بیاید آغاز می‌شود.</string>
     <string name="widget_times">زمان‌های بیشتر در ابزارک</string>
 </resources>

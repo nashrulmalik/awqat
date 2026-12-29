@@ -132,6 +132,7 @@
     <string name="theme_dark">گہری</string>
     <string name="sunrise_short">طلوع</string>
     <string name="dhuha">چاشت</string>
+    <string name="dhuha_show">آج کے صفحے پر دکھایا جاتا ہے۔</string>
     <string name="dhuha_desc">سورج 4.5° بلند ہونے پر شروع ہوتا ہے۔</string>
     <string name="widget_times">ویجیٹ پر اضافی اوقات</string>
 </resources>

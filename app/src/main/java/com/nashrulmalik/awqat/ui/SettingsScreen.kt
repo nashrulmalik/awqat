@@ -175,22 +175,29 @@ fun SettingsScreen(settings: Settings, now: Instant, update: ((Settings) -> Sett
         Header(R.string.alarm_prayer)
         val place = listOf(settings.place.nameIn(formats.locale), country(settings.place))
             .filter { it.isNotEmpty() }.joinToString(" · ")
-        Row1(stringResource(R.string.location), place, 0, 5) { dialog = Dialog.LOCATION }
+        Row1(stringResource(R.string.location), place, 0, 6) { dialog = Dialog.LOCATION }
         val auto = stringResource(R.string.automatic, settings.autoMethod.label)
-        Row1(stringResource(R.string.method), settings.method?.label ?: auto, 1, 5) { dialog = Dialog.METHOD }
+        Row1(stringResource(R.string.method), settings.method?.label ?: auto, 1, 6) { dialog = Dialog.METHOD }
         SegmentedListItem(
             checked = settings.hanafi,
             onCheckedChange = { on -> update { it.copy(hanafi = on) } },
-            shapes = ListItemDefaults.segmentedShapes(2, 5), colors = rowColors(),
+            shapes = ListItemDefaults.segmentedShapes(2, 6), colors = rowColors(),
             supportingContent = {
                 Text(stringResource(if (settings.hanafi) R.string.asr_hanafi else R.string.asr_standard))
             },
             trailingContent = { Switch(settings.hanafi, null) },
         ) { Text(stringResource(R.string.asr_method) + " · " + stringResource(R.string.asr_hanafi)) }
-        Row1(stringResource(R.string.adjustments), null, 3, 5) { dialog = Dialog.ADJUST }
+        Row1(stringResource(R.string.adjustments), null, 3, 6) { dialog = Dialog.ADJUST }
+        SegmentedListItem(
+            checked = settings.showDhuha,
+            onCheckedChange = { on -> update { it.copy(showDhuha = on) } },
+            shapes = ListItemDefaults.segmentedShapes(4, 6), colors = rowColors(),
+            supportingContent = { Text(stringResource(R.string.dhuha_show) + " " + stringResource(R.string.dhuha_desc)) },
+            trailingContent = { Switch(settings.showDhuha, null) },
+        ) { Text(stringResource(R.string.dhuha)) }
         val shift = settings.hijriShift
         SegmentedListItem(
-            shapes = ListItemDefaults.segmentedShapes(4, 5), colors = rowColors(),
+            shapes = ListItemDefaults.segmentedShapes(5, 6), colors = rowColors(),
             verticalAlignment = Alignment.CenterVertically,
             supportingContent = { Text(formats.hijri(now.atZone(settings.place.zone).toLocalDate(), shift)) },
             trailingContent = {
@@ -213,8 +220,8 @@ fun SettingsScreen(settings: Settings, now: Instant, update: ((Settings) -> Sett
             checked = settings.widgetDhuha,
             onCheckedChange = { on -> update { it.copy(widgetDhuha = on) } },
             shapes = ListItemDefaults.segmentedShapes(1, widgetRows), colors = rowColors(),
-            supportingContent = { Text(stringResource(R.string.dhuha_desc)) },
             trailingContent = { Switch(settings.widgetDhuha, null) },
+            verticalAlignment = Alignment.CenterVertically,
         ) { Text(stringResource(R.string.dhuha)) }
         if (canAdd) {
             Row1(stringResource(R.string.add_widget), null, 2, widgetRows) {

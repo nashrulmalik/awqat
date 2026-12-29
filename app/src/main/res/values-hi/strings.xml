@@ -132,6 +132,7 @@
     <string name="theme_dark">गहरी</string>
     <string name="sunrise_short">सूर्योदय</string>
     <string name="dhuha">चाश्त</string>
+    <string name="dhuha_show">आज वाले पेज पर दिखता है।</string>
     <string name="dhuha_desc">सूरज के 4.5° ऊपर आने पर शुरू होता है।</string>
     <string name="widget_times">विजेट पर अतिरिक्त समय</string>
 </resources>

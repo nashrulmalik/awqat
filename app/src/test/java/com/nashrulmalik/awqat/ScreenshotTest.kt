@@ -17,6 +17,8 @@ import android.widget.FrameLayout
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.onLast
+import androidx.compose.runtime.key
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -730,6 +732,28 @@ class ScreenshotTest {
 
     @Test @Config(qualifiers = "fr-xhdpi") fun widgetExtrasFrench() = grown("widget_extra_fr", 360, 320, 1f, 1.3f, extras = true)
 
+    @Test @Config(qualifiers = "in-w392dp-h1000dp-xhdpi")
+    fun todayShowsDhuhaUntilItIsHidden() {
+        settings()
+        val risen = LocalDate.of(2027, 1, 7).atTime(5, 40).atZone(ZoneId.of("Asia/Jakarta")).toInstant()
+        val tab = mutableStateOf(Tab.TODAY)
+        compose.setContent { AwqatTheme { key(tab.value) { AwqatRoot(tab.value, clock = { risen }) } } }
+        val dhuha = hasText("Dhuha")
+        assertEquals(2, compose.onAllNodes(dhuha).fetchSemanticsNodes().size) // the card and the list
+        compose.onNodeWithText("14 mnt").assertExists()
+        save("today_dhuha", draw(compose.activity.window.decorView))
+        tab.value = Tab.SETTINGS
+        compose.waitForIdle()
+        compose.onAllNodes(dhuha).onFirst().performScrollTo()
+        compose.waitForIdle()
+        save("settings_dhuha", draw(compose.activity.window.decorView))
+        compose.onAllNodes(dhuha).onFirst().performClick()
+        tab.value = Tab.TODAY
+        compose.waitForIdle()
+        compose.onNodeWithText("Dhuha").assertDoesNotExist()
+        assertEquals(2, compose.onAllNodes(hasText("Dzuhur")).fetchSemanticsNodes().size)
+    }
+
     /** The bar and the highlight stop at each time that the widget shows. */
     @Test
     fun widgetCountsDownToTheExtrasItShows() {
@@ -767,7 +791,7 @@ class ScreenshotTest {
         settings()
         compose.setContent { AwqatTheme { AwqatRoot(Tab.SETTINGS) } }
         compose.onNodeWithText(context.getString(R.string.sunrise)).performScrollTo().performClick()
-        compose.onNodeWithText(context.getString(R.string.dhuha)).performScrollTo().performClick()
+        compose.onAllNodes(hasText(context.getString(R.string.dhuha))).onLast().performScrollTo().performClick()
         compose.waitForIdle()
         val s = SettingsStore.get(context).flow.value
         assertTrue(s.widgetSunrise && s.widgetDhuha)

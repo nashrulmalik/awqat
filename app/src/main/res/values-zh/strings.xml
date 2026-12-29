@@ -132,6 +132,7 @@
     <string name="theme_dark">深色</string>
     <string name="sunrise_short">日出</string>
     <string name="dhuha">都哈</string>
+    <string name="dhuha_show">显示在“今天”页面。</string>
     <string name="dhuha_desc">太阳高度达到 4.5° 时开始。</string>
     <string name="widget_times">小组件中的额外时间</string>
 </resources>

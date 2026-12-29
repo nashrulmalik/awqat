@@ -132,6 +132,7 @@
     <string name="theme_dark">Dunkel</string>
     <string name="sunrise_short">Aufgang</string>
     <string name="dhuha">Duha</string>
+    <string name="dhuha_show">Wird auf der Seite „Heute“ angezeigt.</string>
     <string name="dhuha_desc">Beginnt, wenn die Sonne 4,5° hoch steht.</string>
     <string name="widget_times">Weitere Zeiten im Widget</string>
 </resources>

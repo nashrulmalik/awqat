@@ -132,6 +132,7 @@
     <string name="theme_dark">Giza</string>
     <string name="sunrise_short">Macheo</string>
     <string name="dhuha">Dhuha</string>
+    <string name="dhuha_show">Huonyeshwa kwenye ukurasa wa Leo.</string>
     <string name="dhuha_desc">Huanza jua likifika nyuzi 4.5° juu.</string>
     <string name="widget_times">Nyakati za ziada kwenye wijeti</string>
 </resources>

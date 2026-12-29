@@ -132,6 +132,7 @@
     <string name="theme_dark">Escuro</string>
     <string name="sunrise_short">Nascer</string>
     <string name="dhuha">Duha</string>
+    <string name="dhuha_show">Aparece na página Hoje.</string>
     <string name="dhuha_desc">Começa quando o sol está a 4,5° de altura.</string>
     <string name="widget_times">Horários extras no widget</string>
 </resources>

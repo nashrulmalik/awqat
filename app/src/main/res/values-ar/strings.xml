@@ -132,6 +132,7 @@
     <string name="theme_dark">داكن</string>
     <string name="sunrise_short">الشروق</string>
     <string name="dhuha">الضحى</string>
+    <string name="dhuha_show">يظهر في صفحة اليوم.</string>
     <string name="dhuha_desc">يبدأ عندما ترتفع الشمس 4.5°.</string>
     <string name="widget_times">أوقات إضافية في الأداة</string>
 </resources>

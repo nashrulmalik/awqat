@@ -29,7 +29,7 @@ No ads, accounts or servers.
   Where the clocks change, daylight saving time and standard time each get a pin of their own.
 - **Notifications** when a prayer begins, for the prayers you choose. In English and Indonesian it greets you
   by name, with wording that changes.
-- **Alarms** that follow a prayer, sunrise, imsak, the middle or the last third of the night, such as 30 minutes before
+- **Alarms** that follow a prayer, sunrise, Dhuha, imsak, the middle or the last third of the night, such as 30 minutes before
   Fajr, with chosen days and sound.
 - **Qibla**: a compass to the Kaaba from the chosen place, corrected to true north.
 - **4×1 widget**: place, date, five prayer times and a countdown bar that shrinks until the next prayer. Make it larger and the text grows with it. Sunrise and Dhuha can be added in the settings.

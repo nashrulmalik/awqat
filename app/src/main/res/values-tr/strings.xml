@@ -132,6 +132,7 @@
     <string name="theme_dark">Koyu</string>
     <string name="sunrise_short">Güneş</string>
     <string name="dhuha">Kuşluk</string>
+    <string name="dhuha_show">Bugün sayfasında gösterilir.</string>
     <string name="dhuha_desc">Güneş 4,5° yükselince başlar.</string>
     <string name="widget_times">Widget\'ta ek vakitler</string>
 </resources>

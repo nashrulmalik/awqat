@@ -132,6 +132,7 @@
     <string name="theme_dark">深色</string>
     <string name="sunrise_short">日出</string>
     <string name="dhuha">都哈</string>
+    <string name="dhuha_show">顯示在「今天」頁面。</string>
     <string name="dhuha_desc">太陽高度達到 4.5° 時開始。</string>
     <string name="widget_times">小工具中的額外時間</string>
 </resources>

@@ -112,6 +112,7 @@ class AlarmController(private val context: Context) {
 
 fun AlarmTime.nameRes(): Int = prayer?.nameRes() ?: when (this) {
     AlarmTime.IMSAK -> R.string.imsak
+    AlarmTime.DHUHA -> R.string.dhuha
     AlarmTime.NIGHT_MIDDLE -> R.string.night_middle
     else -> R.string.night_last_third
 }

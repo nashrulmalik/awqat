@@ -132,6 +132,7 @@
     <string name="theme_dark">Scuro</string>
     <string name="sunrise_short">Alba</string>
     <string name="dhuha">Duha</string>
+    <string name="dhuha_show">Appare nella pagina Oggi.</string>
     <string name="dhuha_desc">Inizia quando il sole è alto 4,5°.</string>
     <string name="widget_times">Altri orari nel widget</string>
 </resources>

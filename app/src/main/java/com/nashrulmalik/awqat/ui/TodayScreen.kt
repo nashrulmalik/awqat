@@ -69,8 +69,7 @@ fun TodayScreen(
     val zone = settings.place.zone
     val date = now.atZone(zone).toLocalDate()
     val day = remember(schedule, date) { schedule.day(date) }
-    val next = remember(schedule, now) { schedule.next(now) }
-    val previous = remember(schedule, now) { schedule.previous(now) }
+    val next = remember(settings, now) { schedule.countdown(now, settings.showDhuha) }
 
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
@@ -102,11 +101,15 @@ fun TodayScreen(
             )
         }
 
-        val total = Duration.between(previous.at, next.at).toMinutes().coerceAtLeast(1)
-        val passed = Duration.between(previous.at, now).toMinutes()
+        val total = Duration.between(next.from, next.until).toMinutes().coerceAtLeast(1)
+        val passed = Duration.between(next.from, now).toMinutes()
         // Round up, so that "1 min" shows until the time has really started.
-        val left = ((Duration.between(now, next.at).seconds + 59) / 60).toInt()
-        val nextName = if (schedule.isJumuah(next.prayer, next.day.date)) R.string.jumuah else next.prayer.nameRes()
+        val left = ((Duration.between(now, next.until).seconds + 59) / 60).toInt()
+        val nextName = when {
+            next.prayer == null -> R.string.dhuha
+            schedule.isJumuah(next.prayer, next.day.date) -> R.string.jumuah
+            else -> next.prayer.nameRes()
+        }
         Surface(
             color = MaterialTheme.colorScheme.primaryContainer,
             shape = MaterialTheme.shapes.extraLargeIncreased,
@@ -119,7 +122,7 @@ fun TodayScreen(
                             style = MaterialTheme.typography.headlineMediumEmphasized,
                         )
                         Text(
-                            formats.time(next.at.atZone(zone).toLocalTime()),
+                            formats.time(next.until.atZone(zone).toLocalTime()),
                             style = MaterialTheme.typography.displayMediumEmphasized,
                             maxLines = 1,
                         )
@@ -169,26 +172,17 @@ fun TodayScreen(
 
         Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
             val imsak = settings.hasImsak && settings.isRamadan(date)
-            val rows = Prayer.entries.size + if (imsak) 1 else 0
+            val dhuha = day.dhuha.takeIf { settings.showDhuha }
+            val rows = Prayer.entries.size + listOf(imsak, dhuha != null).count { it }
+            var row = 0
             if (imsak) {
-                SegmentedListItem(
-                    onClick = { openYear(Prayer.FAJR) },
-                    shapes = ListItemDefaults.segmentedShapes(0, rows), colors = rowColors(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    trailingContent = {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                formats.time(day.imsak().atZone(zone).toLocalTime()),
-                                style = MaterialTheme.typography.titleLargeEmphasized.evenDigits,
-                            )
-                            // As wide as the icons of the other rows, to keep the times in one column.
-                            val icons = listOf(settings.notice, settings.autoSilent).count { it }
-                            Spacer(Modifier.width(4.dp + 48.dp * icons))
-                        }
-                    },
-                ) { Text(stringResource(R.string.imsak), style = MaterialTheme.typography.titleMediumEmphasized) }
+                TimeRow(R.string.imsak, day.imsak(), row++, rows, false, settings, formats) { openYear(Prayer.FAJR) }
             }
-            Prayer.entries.forEachIndexed { index, prayer ->
+            Prayer.entries.forEach { prayer ->
+                if (prayer == Prayer.DHUHR && dhuha != null) {
+                    val isNext = next.prayer == null && next.day.date == date
+                    TimeRow(R.string.dhuha, dhuha, row++, rows, isNext, settings, formats) { openYear(null) }
+                }
                 val isNext = prayer == next.prayer && next.day.date == date
                 val jumuah = schedule.isJumuah(prayer, date)
                 val name = stringResource(if (jumuah) R.string.jumuah else prayer.nameRes())
@@ -196,7 +190,7 @@ fun TodayScreen(
                 SegmentedListItem(
                     selected = isNext,
                     onClick = { openYear(prayer.takeIf { it != Prayer.SUNRISE }) },
-                    shapes = ListItemDefaults.segmentedShapes(index + rows - Prayer.entries.size, rows), colors = rowColors(),
+                    shapes = ListItemDefaults.segmentedShapes(row++, rows), colors = rowColors(),
                     verticalAlignment = Alignment.CenterVertically,
                     supportingContent = if (pin != null && !jumuah) {
                         { Text(stringResource(R.string.pinned_at, formats.time(pin))) }
@@ -237,6 +231,37 @@ fun TodayScreen(
             }
         }
     }
+}
+
+/** A time that is not one of the five prayers, so it has no icons. */
+@Composable
+private fun TimeRow(
+    name: Int,
+    at: Instant,
+    index: Int,
+    count: Int,
+    isNext: Boolean,
+    settings: Settings,
+    formats: Formats,
+    onClick: () -> Unit,
+) {
+    SegmentedListItem(
+        selected = isNext,
+        onClick = onClick,
+        shapes = ListItemDefaults.segmentedShapes(index, count), colors = rowColors(),
+        verticalAlignment = Alignment.CenterVertically,
+        trailingContent = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    formats.time(at.atZone(settings.place.zone).toLocalTime()),
+                    style = MaterialTheme.typography.titleLargeEmphasized.evenDigits,
+                )
+                // As large as the icons of the other rows, to keep the times in one column and the rows equally high.
+                val icons = listOf(settings.notice, settings.autoSilent).count { it }
+                Spacer(Modifier.size(4.dp + 48.dp * icons, if (icons > 0) 48.dp else 0.dp))
+            }
+        },
+    ) { Text(stringResource(name), style = MaterialTheme.typography.titleMedium) }
 }
 
 /** Keeps its space when it is not [visible], so that the times stay in one column. */

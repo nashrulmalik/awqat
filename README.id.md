@@ -27,7 +27,7 @@ Tanpa iklan, akun, atau server.
   dan lihat apakah jam itu selalu masuk waktu.
   Di kota dengan daylight saving, tiap musim jam punya pin sendiri.
 - **Notifikasi** saat masuk waktu sholat, bisa dipilih per sholat. Kalimatnya berganti-ganti dan bisa menyebut nama panggilan Anda.
-- **Alarm** yang mengikuti waktu sholat, imsak, terbit, pertengahan malam, atau sepertiga malam terakhir, misalnya 30 menit sebelum Subuh, dengan hari dan suara pilihan.
+- **Alarm** yang mengikuti waktu sholat, imsak, terbit, Dhuha, pertengahan malam, atau sepertiga malam terakhir, misalnya 30 menit sebelum Subuh, dengan hari dan suara pilihan.
 - **Kiblat**: kompas ke arah Ka'bah dari lokasi yang dipilih, terhadap utara sejati.
 - **Widget 4×1**: lokasi dan tanggal, kotak lima waktu, dan bar hitung mundur yang menyusut sampai sholat berikutnya. Kalau diperbesar, tulisannya ikut membesar. Terbit dan Dhuha bisa ditambahkan dari setelan.
 - **Senyap otomatis** saat masuk waktu, atau pada jam yang disematkan, lalu suara dikembalikan.

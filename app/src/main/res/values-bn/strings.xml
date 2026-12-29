@@ -132,6 +132,7 @@
     <string name="theme_dark">গাঢ়</string>
     <string name="sunrise_short">সূর্যোদয়</string>
     <string name="dhuha">চাশত</string>
+    <string name="dhuha_show">আজ পাতায় দেখানো হয়।</string>
     <string name="dhuha_desc">সূর্য ৪.৫° উঁচুতে উঠলে শুরু হয়।</string>
     <string name="widget_times">উইজেটে বাড়তি সময়</string>
 </resources>

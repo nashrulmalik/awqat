@@ -80,22 +80,10 @@ class PrayerWidget : AppWidgetProvider() {
         fun nextChange(settings: Settings, now: Instant): Instant {
             val schedule = settings.schedule
             val midnight = schedule.today(now).plusDays(1).atStartOfDay(settings.place.zone).toInstant()
-            val (from, next) = span(settings, now)
+            val (from, next) = schedule.countdown(now, settings.widgetDhuha)
             val step = (Duration.between(from, next).seconds / BAR_STEPS).coerceAtLeast(60)
             val tick = from.plusSeconds((Duration.between(from, now).seconds / step + 1) * step)
             return minOf(tick, next, midnight)
-        }
-
-        /** What the bar runs from and to. Dhuha counts only if the widget shows it. */
-        private fun span(settings: Settings, now: Instant): Pair<Instant, Instant> {
-            val from = settings.schedule.previous(now).at
-            val next = settings.schedule.next(now)
-            val dhuha = next.day.dhuha.takeIf { settings.widgetDhuha && next.prayer == Prayer.DHUHR }
-            return when {
-                dhuha == null -> from to next.at
-                now < dhuha -> from to dhuha
-                else -> dhuha to next.at
-            }
         }
 
         private class Cell(val name: String, val time: String, val at: Instant)
@@ -169,8 +157,7 @@ class PrayerWidget : AppWidgetProvider() {
             val settings = SettingsStore.get(context).flow.value
             val schedule = settings.schedule
             // After Isha this is already tomorrow's day.
-            val day = schedule.next(now).day
-            val (from, until) = span(settings, now)
+            val (from, until, _, day) = schedule.countdown(now, settings.widgetDhuha)
             fun cell(name: Int, at: Instant) =
                 Cell(text.getString(name), formats.shortTime(at.atZone(day.zone).toLocalTime()), at)
             fun cell(prayer: Prayer) =

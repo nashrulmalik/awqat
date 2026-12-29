@@ -56,6 +56,8 @@ data class Settings(
     /** The phone's time zone when the place was chosen; another one now means the user has travelled. */
     val phoneZone: String? = null,
     val theme: ThemeChoice = ThemeChoice.SYSTEM,
+    /** Whether the first page shows Dhuha. */
+    val showDhuha: Boolean = true,
     /** Which times the widget shows besides the five prayers. */
     val widgetSunrise: Boolean = false,
     val widgetDhuha: Boolean = false,
@@ -135,6 +137,7 @@ class SettingsStore private constructor(context: Context) {
                 legend = p.getBoolean("legend", true),
                 phoneZone = p.getString("phoneZone", null),
                 theme = p.enum<ThemeChoice>("theme") ?: ThemeChoice.SYSTEM,
+                showDhuha = p.getBoolean("showDhuha", true),
                 widgetSunrise = p.getBoolean("widgetSunrise", false),
                 widgetDhuha = p.getBoolean("widgetDhuha", false),
             )
@@ -163,6 +166,7 @@ class SettingsStore private constructor(context: Context) {
             putBoolean("legend", s.legend)
             putString("phoneZone", s.phoneZone)
             putString("theme", s.theme.name)
+            putBoolean("showDhuha", s.showDhuha)
             putBoolean("widgetSunrise", s.widgetSunrise)
             putBoolean("widgetDhuha", s.widgetDhuha)
             putBoolean("autoSilent", s.autoSilent)

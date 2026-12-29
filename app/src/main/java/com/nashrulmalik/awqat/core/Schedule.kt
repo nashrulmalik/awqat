@@ -9,6 +9,9 @@ data class SilenceWindow(val prayer: Prayer, val jumuah: Boolean, val start: Ins
 
 data class Upcoming(val prayer: Prayer, val at: Instant, val day: PrayerDay)
 
+/** The stretch of time that a countdown covers. [prayer] is null when it leads to Dhuha. */
+data class Countdown(val from: Instant, val until: Instant, val prayer: Prayer?, val day: PrayerDay)
+
 class Schedule(
     private val params: CalcParams,
     private val pins: Map<Prayer, Int> = emptyMap(),
@@ -23,6 +26,18 @@ class Schedule(
 
     /** Where that countdown started: the latest prayer or sunrise that is not after [now]. */
     fun previous(now: Instant): Upcoming = around(now).last { it.at <= now }
+
+    /** From [previous] to [next], with a stop at Dhuha if [dhuha] is shown. */
+    fun countdown(now: Instant, dhuha: Boolean): Countdown {
+        val from = previous(now).at
+        val next = next(now)
+        val stop = next.day.dhuha.takeIf { dhuha && next.prayer == Prayer.DHUHR }
+        return when {
+            stop == null -> Countdown(from, next.at, next.prayer, next.day)
+            now < stop -> Countdown(from, stop, null, next.day)
+            else -> Countdown(stop, next.at, next.prayer, next.day)
+        }
+    }
 
     private fun around(now: Instant): List<Upcoming> = (-1L..1L).flatMap { offset ->
         val day = day(today(now).plusDays(offset))
