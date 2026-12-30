@@ -81,48 +81,50 @@ fun AwqatRoot(
     var yearPrayer by rememberSaveable { mutableStateOf(startPrayer) }
     var locating by rememberSaveable { mutableStateOf(false) }
     val update: ((Settings) -> Settings) -> Unit = { change -> store.updateAndRefresh(context, change) }
-    if (locating) LocationDialog({ locating = false }, update)
-
     BackHandler(enabled = tab != Tab.TODAY) { tab = Tab.TODAY }
     val rail = windowSize().isLarge && editing == null
-    val background = MaterialTheme.colorScheme.background
-    val sky = if (settings.sky) remember(settings, now) { Sky.at(now, settings.schedule) }.colors() else null
-    Row(if (sky == null) Modifier else Modifier.skyPage(sky, background)) {
-        val container = if (sky == null) background else Color.Transparent
-        if (rail) NavigationAtSide(tab, container) { tab = it }
-        // The rail has already stayed clear of the edge it lies at.
-        val edge = if (rail) WindowInsets.safeDrawing.only(WindowInsetsSides.Start) else WindowInsets()
-        Scaffold(
-            Modifier.weight(1f).consumeWindowInsets(edge),
-            containerColor = container, contentColor = MaterialTheme.colorScheme.onBackground,
-            bottomBar = {
-                if (editing == null && !rail) ShortNavigationBar {
-                    Tab.entries.forEach {
-                        ShortNavigationBarItem(
-                            selected = tab == it,
-                            onClick = { tab = it },
-                            icon = { Icon(painterResource(if (tab == it) it.selected else it.icon), null) },
-                            label = { NavLabel(stringResource(it.label)) },
-                        )
+    val phase = if (settings.sky) remember(settings, now) { Sky.at(now, settings.schedule) } else null
+    SkyTheme(phase) {
+        if (locating) LocationDialog({ locating = false }, update)
+        val background = MaterialTheme.colorScheme.background
+        val sky = phase?.colors()
+        Row(if (sky == null) Modifier else Modifier.skyPage(sky, background)) {
+            val container = if (sky == null) background else Color.Transparent
+            if (rail) NavigationAtSide(tab, container) { tab = it }
+            // The rail has already stayed clear of the edge it lies at.
+            val edge = if (rail) WindowInsets.safeDrawing.only(WindowInsetsSides.Start) else WindowInsets()
+            Scaffold(
+                Modifier.weight(1f).consumeWindowInsets(edge),
+                containerColor = container, contentColor = MaterialTheme.colorScheme.onBackground,
+                bottomBar = {
+                    if (editing == null && !rail) ShortNavigationBar {
+                        Tab.entries.forEach {
+                            ShortNavigationBarItem(
+                                selected = tab == it,
+                                onClick = { tab = it },
+                                icon = { Icon(painterResource(if (tab == it) it.selected else it.icon), null) },
+                                label = { NavLabel(stringResource(it.label)) },
+                            )
+                        }
                     }
-                }
-            },
-        ) { padding ->
-            Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
-                editing?.let {
-                    AlarmEditor(settings, now, it, update) { editing = null }
-                    return@Box
-                }
-                when (tab) {
-                    Tab.TODAY -> TodayScreen(
-                        settings, now, update,
-                        openLocation = { locating = true },
-                        openYear = { yearPrayer = it; tab = Tab.YEAR },
-                    )
-                    Tab.YEAR -> YearScreen(settings, now, yearPrayer, { yearPrayer = it }, update)
-                    Tab.ALARM -> AlarmScreen(settings, now, update) { editing = it }
-                    Tab.QIBLA -> QiblaScreen(settings) { locating = true }
-                    Tab.SETTINGS -> SettingsScreen(settings, now, update)
+                },
+            ) { padding ->
+                Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
+                    editing?.let {
+                        AlarmEditor(settings, now, it, update) { editing = null }
+                        return@Box
+                    }
+                    when (tab) {
+                        Tab.TODAY -> TodayScreen(
+                            settings, now, update,
+                            openLocation = { locating = true },
+                            openYear = { yearPrayer = it; tab = Tab.YEAR },
+                        )
+                        Tab.YEAR -> YearScreen(settings, now, yearPrayer, { yearPrayer = it }, update)
+                        Tab.ALARM -> AlarmScreen(settings, now, update) { editing = it }
+                        Tab.QIBLA -> QiblaScreen(settings) { locating = true }
+                        Tab.SETTINGS -> SettingsScreen(settings, now, update)
+                    }
                 }
             }
         }

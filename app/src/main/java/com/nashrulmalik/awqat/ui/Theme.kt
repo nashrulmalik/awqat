@@ -127,3 +127,12 @@ fun AwqatTheme(content: @Composable () -> Unit) {
     val typography = remember(language) { typographyFor(language) }
     MaterialExpressiveTheme(colors, MotionScheme.expressive(), typography = typography, content = content)
 }
+
+/** The colours of [sky] in place of the phone's, if there is one. */
+@Composable
+fun SkyTheme(sky: Sky?, content: @Composable () -> Unit) {
+    val plain = MaterialTheme.colorScheme
+    val dark = isSystemInDarkTheme()
+    val colors = remember(sky, plain, dark) { sky?.scheme(plain, dark) ?: plain }
+    MaterialExpressiveTheme(colors, MaterialTheme.motionScheme, typography = MaterialTheme.typography, content = content)
+}

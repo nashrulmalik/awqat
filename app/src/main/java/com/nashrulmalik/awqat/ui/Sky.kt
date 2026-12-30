@@ -1,6 +1,7 @@
 package com.nashrulmalik.awqat.ui
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -16,6 +17,7 @@ import androidx.compose.ui.graphics.PathOperation
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.LayoutDirection
 import com.nashrulmalik.awqat.core.Prayer
 import com.nashrulmalik.awqat.core.Schedule
@@ -69,6 +71,33 @@ fun Sky.colors(dark: Boolean): SkyColors {
             listOf(0xFF0C1433, 0xFF1F2C5C, 0xFF3A4A80), Color.White, 0xFF070C22, 0xFFFFE9B0,
             if (dark) listOf(0xFF10173A, 0xFF161B33) else listOf(0xFFCDD4EE, 0xFFE4E7F7),
         )
+    }
+}
+
+/** [plain] with rows, buttons and the navigation in the colours of the sky. The background stays, since the sky fades into it. */
+fun Sky.scheme(plain: ColorScheme, dark: Boolean): ColorScheme {
+    fun scheme(accent: Long, onAccent: Long, row: Long, strong: Long) = plain.copy(
+        primary = Color(accent), onPrimary = Color(onAccent), secondary = Color(accent), onSecondary = Color(onAccent),
+        primaryContainer = Color(strong), onPrimaryContainer = plain.onSurface,
+        secondaryContainer = Color(strong), onSecondaryContainer = plain.onSurface,
+        // Notices and the pin are as yellow as the sun, which suits every sky.
+        tertiary = Color(if (dark) 0xFFE8C650 else 0xFF765A00), onTertiary = Color(if (dark) 0xFF3A2D00 else 0xFFFFFFFF),
+        tertiaryContainer = Color(if (dark) 0xFF4F4010 else 0xFFFFF0B8), onTertiaryContainer = Color(if (dark) 0xFFF8E7B0 else 0xFF3A2D00),
+        surfaceContainerLow = Color(row), surfaceContainer = Color(row), surfaceContainerHigh = Color(row),
+        surfaceContainerHighest = lerp(Color(row), Color(strong), 0.4f),
+    )
+    return if (dark) when (this) {
+        Sky.FAJR -> scheme(0xFFCDBDFF, 0xFF1B172B, 0xFF2C2645, 0xFF4B3F78)
+        Sky.DAY -> scheme(0xFF9CCAFF, 0xFF0E2133, 0xFF17324A, 0xFF1F4F7A)
+        Sky.ASR -> scheme(0xFFFFB87C, 0xFF241A12, 0xFF3D2C20, 0xFF6B4522)
+        Sky.MAGHRIB -> scheme(0xFFFFB4A3, 0xFF2A1712, 0xFF402823, 0xFF743D31)
+        Sky.NIGHT -> scheme(0xFFB7C4FF, 0xFF11162C, 0xFF1D2547, 0xFF36437F)
+    } else when (this) {
+        Sky.FAJR -> scheme(0xFF5B4B93, 0xFFFFFFFF, 0xFFE9E2F8, 0xFFCFC0F0)
+        Sky.DAY -> scheme(0xFF1F5FA8, 0xFFFFFFFF, 0xFFDCEBFC, 0xFFAFD3FA)
+        Sky.ASR -> scheme(0xFF8F4C18, 0xFFFFFFFF, 0xFFFBE8D6, 0xFFF6CB9F)
+        Sky.MAGHRIB -> scheme(0xFF9E4034, 0xFFFFFFFF, 0xFFFBE1DA, 0xFFF6BBAA)
+        Sky.NIGHT -> scheme(0xFF35468A, 0xFFFFFFFF, 0xFFDFE4F6, 0xFFBAC6EE)
     }
 }
 

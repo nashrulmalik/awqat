@@ -6,6 +6,8 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.key
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
@@ -23,6 +25,7 @@ import com.nashrulmalik.awqat.ui.AwqatTheme
 import com.nashrulmalik.awqat.ui.Sky
 import com.nashrulmalik.awqat.ui.Tab
 import com.nashrulmalik.awqat.ui.colors
+import com.nashrulmalik.awqat.ui.scheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -84,10 +87,11 @@ class SkyTest {
         assertEquals(Sky.NIGHT, Sky.at(date.atStartOfDay(s.day(date).zone).toInstant(), s))
     }
 
+    private fun contrast(a: Color, b: Color) = listOf(a.luminance(), b.luminance()).let { (it.max() + 0.05f) / (it.min() + 0.05f) }
+
     /** All text on the picture, also where the mosque stands behind it. */
     @Test
     fun textsStandOut() {
-        fun contrast(a: Color, b: Color) = listOf(a.luminance(), b.luminance()).let { (it.max() + 0.05f) / (it.min() + 0.05f) }
         for (sky in Sky.entries) for (dark in listOf(false, true)) {
             val c = sky.colors(dark)
             for (back in c.card) assertTrue("$sky $dark $back ${contrast(c.content, back)}", contrast(c.content, back) >= 4.5f)
@@ -95,6 +99,25 @@ class SkyTest {
             assertTrue("$sky $dark mosque ${contrast(c.content, behind)}", contrast(c.content, behind) >= 3.5f)
             // The darkest and the lightest secondary text of Material's own schemes.
             for (back in c.page) assertTrue("$sky $dark $back", contrast(if (dark) Color(0xFFC4C6D0) else Color(0xFF44474F), back) >= 4.5f)
+        }
+    }
+
+    @Test
+    fun rowsAndButtonsStandOut() {
+        for (sky in Sky.entries) for (dark in listOf(false, true)) {
+            val plain = if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+            val c = sky.scheme(plain, dark)
+            fun check(name: String, a: Color, b: Color) = assertTrue("$sky $dark $name ${contrast(a, b)}", contrast(a, b) >= 4.5f)
+            check("button", c.onPrimary, c.primary)
+            check("pin", c.onTertiary, c.tertiary)
+            check("pin line", c.tertiary, c.surfaceContainer)
+            check("notice", c.onTertiaryContainer, c.tertiaryContainer)
+            for (back in listOf(c.surfaceContainer, c.surfaceContainerHighest, c.secondaryContainer, c.background)) {
+                check("text", c.onSurface, back)
+                check("small text", c.onSurfaceVariant, back)
+            }
+            for (back in listOf(c.surfaceContainer, c.background) + sky.colors(dark).page) check("accent", c.primary, back)
+            assertEquals(plain.background, c.background)
         }
     }
 
