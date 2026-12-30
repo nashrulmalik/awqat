@@ -118,6 +118,8 @@
     <string name="perm_alarm_notice">Autorisez les alarmes exactes pour que les notifications arrivent à l\'heure.</string>
     <string name="perm_notif_notice">Autorisez les notifications pour savoir quand une prière commence.</string>
     <string name="toggles_hint">Touchez une icône pour l\'activer ou non à chaque prière.</string>
+    <string name="home_toggles">Boutons sur la page Aujourd\'hui</string>
+    <string name="home_toggles_desc">Notification et silence de chaque prière. Si désactivé, les boutons sont ici.</string>
     <string name="starts_in">Commence dans</string>
     <string name="alarm_time">Moment</string>
     <string name="night_middle">Milieu de la nuit</string>

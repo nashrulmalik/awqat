@@ -118,6 +118,8 @@
     <string name="perm_alarm_notice">Erlaube exakte Wecker, damit Benachrichtigungen pünktlich kommen.</string>
     <string name="perm_notif_notice">Erlaube Benachrichtigungen, um zu erfahren, wann ein Gebet beginnt.</string>
     <string name="toggles_hint">Tippe auf ein Symbol, um es je Gebet ein- oder auszuschalten.</string>
+    <string name="home_toggles">Tasten auf der Seite „Heute“</string>
+    <string name="home_toggles_desc">Benachrichtigung und Stummschaltung je Gebet. Ausgeschaltet stehen die Tasten hier.</string>
     <string name="starts_in">Beginnt in</string>
     <string name="alarm_time">Zeitpunkt</string>
     <string name="night_middle">Mitte der Nacht</string>

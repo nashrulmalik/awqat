@@ -118,6 +118,8 @@
     <string name="perm_alarm_notice">Permite las alarmas exactas para que los avisos lleguen a tiempo.</string>
     <string name="perm_notif_notice">Permite las notificaciones para saber cuándo empieza una oración.</string>
     <string name="toggles_hint">Toca un icono para activarlo o desactivarlo en cada oración.</string>
+    <string name="home_toggles">Botones en la página Hoy</string>
+    <string name="home_toggles_desc">Notificación y silencio de cada oración. Si se desactiva, los botones aparecen aquí.</string>
     <string name="starts_in">Empieza en</string>
     <string name="alarm_time">Momento</string>
     <string name="night_middle">Mitad de la noche</string>

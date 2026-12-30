@@ -119,6 +119,8 @@
     <string name="perm_alarm_notice">Allow exact alarms so notifications arrive on time.</string>
     <string name="perm_notif_notice">Allow notifications to know when a prayer begins.</string>
     <string name="toggles_hint">Tap an icon to turn it on or off for each prayer.</string>
+    <string name="home_toggles">Buttons on the Today page</string>
+    <string name="home_toggles_desc">Notification and silence for each prayer. When off, the buttons are here instead.</string>
     <string name="starts_in">Starts in</string>
     <string name="alarm_time">Time</string>
     <string name="night_middle">Middle of the night</string>

@@ -118,6 +118,8 @@
     <string name="perm_alarm_notice">Gba ìtaníjí tó péye láàyè kí ìfitónilétí lè dé ní àsìkò.</string>
     <string name="perm_notif_notice">Gba ìfitónilétí láàyè láti mọ ìgbà tí ìrun bẹ̀rẹ̀.</string>
     <string name="toggles_hint">Tẹ àmì láti tàn án tàbí pa á fún ìrun kọ̀ọ̀kan.</string>
+    <string name="home_toggles">Àwọn bọ́tìnnì ní ojú ìwé Òní</string>
+    <string name="home_toggles_desc">Ìfitónilétí àti ìdákẹ́jẹ́ fún ìrun kọ̀ọ̀kan. Tí a bá pa á, àwọn bọ́tìnnì yóò wà níbí.</string>
     <string name="starts_in">Yóò bẹ̀rẹ̀ ní</string>
     <string name="alarm_time">Àkókò</string>
     <string name="night_middle">Àárín òru</string>

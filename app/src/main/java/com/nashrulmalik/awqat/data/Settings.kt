@@ -61,6 +61,8 @@ data class Settings(
     val theme: ThemeChoice = ThemeChoice.SYSTEM,
     /** Whether the first page shows Dhuha. */
     val showDhuha: Boolean = true,
+    /** Whether the icons for each prayer are on the Today page. Otherwise they are in the settings. */
+    val homeToggles: Boolean = true,
     /** A sky behind the pages, which changes with the prayer times. */
     val sky: Boolean = true,
     /** Which times the widget shows besides the five prayers. */
@@ -144,6 +146,7 @@ class SettingsStore private constructor(context: Context) {
                 phoneZone = p.getString("phoneZone", null),
                 theme = p.enum<ThemeChoice>("theme") ?: ThemeChoice.SYSTEM,
                 showDhuha = p.getBoolean("showDhuha", true),
+                homeToggles = p.getBoolean("homeToggles", true),
                 // 2.38 saved "sky", which was off until turned on.
                 sky = p.getBoolean("skyOn", true),
                 widgetSunrise = p.getBoolean("widgetSunrise", false),
@@ -178,6 +181,7 @@ class SettingsStore private constructor(context: Context) {
             putString("phoneZone", s.phoneZone)
             putString("theme", s.theme.name)
             putBoolean("showDhuha", s.showDhuha)
+            putBoolean("homeToggles", s.homeToggles)
             putBoolean("skyOn", s.sky)
             putBoolean("widgetSunrise", s.widgetSunrise)
             putBoolean("widgetDhuha", s.widgetDhuha)

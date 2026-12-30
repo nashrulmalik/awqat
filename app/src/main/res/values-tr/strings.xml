@@ -118,6 +118,8 @@
     <string name="perm_alarm_notice">Bildirimlerin zamanında gelmesi için tam zamanlı alarmlara izin verin.</string>
     <string name="perm_notif_notice">Namaz vaktinin girdiğini bilmek için bildirimlere izin verin.</string>
     <string name="toggles_hint">Her namaz için açıp kapatmak üzere simgeye dokunun.</string>
+    <string name="home_toggles">Bugün sayfasındaki düğmeler</string>
+    <string name="home_toggles_desc">Her namaz için bildirim ve sessiz mod. Kapatılırsa düğmeler burada görünür.</string>
     <string name="starts_in">Başlamasına kalan</string>
     <string name="alarm_time">Vakit</string>
     <string name="night_middle">Gece yarısı</string>

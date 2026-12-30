@@ -118,6 +118,8 @@
     <string name="perm_alarm_notice">Разрешите точные будильники, чтобы уведомления приходили вовремя.</string>
     <string name="perm_notif_notice">Разрешите уведомления, чтобы знать о наступлении времени молитвы.</string>
     <string name="toggles_hint">Нажмите на значок, чтобы включить или выключить его для каждой молитвы.</string>
+    <string name="home_toggles">Кнопки на странице «Сегодня»</string>
+    <string name="home_toggles_desc">Уведомление и беззвучный режим для каждой молитвы. Если выключить, кнопки будут здесь.</string>
     <string name="starts_in">Начнётся через</string>
     <string name="alarm_time">Время</string>
     <string name="night_middle">Середина ночи</string>

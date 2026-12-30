@@ -118,6 +118,8 @@
     <string name="perm_alarm_notice">Consenti le sveglie esatte perché gli avvisi arrivino in orario.</string>
     <string name="perm_notif_notice">Consenti le notifiche per sapere quando inizia una preghiera.</string>
     <string name="toggles_hint">Tocca un\'icona per attivarla o disattivarla per ogni preghiera.</string>
+    <string name="home_toggles">Pulsanti nella pagina Oggi</string>
+    <string name="home_toggles_desc">Notifica e silenzioso per ogni preghiera. Se disattivato, i pulsanti sono qui.</string>
     <string name="starts_in">Inizia tra</string>
     <string name="alarm_time">Momento</string>
     <string name="night_middle">Metà della notte</string>

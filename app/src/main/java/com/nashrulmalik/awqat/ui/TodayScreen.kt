@@ -177,7 +177,7 @@ fun TodayScreen(
             SilenceStatus(now, zone, formats, update)
             if (settings.noticePrayers.isNotEmpty()) NoticePermissionCard()
             if (settings.autoSilent && settings.silentPrayers.isNotEmpty()) FullSilenceCard(settings)
-            if (settings.legend && (settings.notice || settings.autoSilent)) {
+            if (settings.homeToggles && settings.legend && (settings.notice || settings.autoSilent)) {
                 ToggleLegend(settings.notice, settings.autoSilent) { update { it.copy(legend = false) } }
             }
         }, {
@@ -210,31 +210,16 @@ fun TodayScreen(
                         },
                         trailingContent = {
                             Row(verticalAlignment = Alignment.CenterVertically) {
+                                if (!settings.homeToggles) TurnedOff(prayer, name, settings)
                                 Text(
                                     formats.time(day.instant(prayer).atZone(zone).toLocalTime()),
                                     style = MaterialTheme.typography.titleLargeEmphasized.evenDigits,
                                 )
                                 Spacer(Modifier.width(4.dp))
-                                if (settings.notice) {
-                                    PrayerToggle(
-                                        R.drawable.ic_bell, R.drawable.ic_bell_off,
-                                        stringResource(R.string.notice) + " · " + name,
-                                        prayer in settings.noticeChoice, visible = prayer != Prayer.SUNRISE,
-                                    ) { on ->
-                                        update {
-                                            it.copy(noticeChoice = if (on) it.noticeChoice + prayer else it.noticeChoice - prayer)
-                                        }
-                                    }
-                                }
-                                if (settings.autoSilent) {
-                                    PrayerToggle(
-                                        R.drawable.ic_dnd, R.drawable.ic_dnd_off, stringResource(R.string.silence_during, name),
-                                        prayer in settings.silentPrayers, visible = prayer != Prayer.SUNRISE,
-                                    ) { on ->
-                                        update {
-                                            it.copy(silentPrayers = if (on) it.silentPrayers + prayer else it.silentPrayers - prayer)
-                                        }
-                                    }
+                                if (settings.homeToggles && prayer != Prayer.SUNRISE) {
+                                    PrayerToggles(prayer, name, settings, update)
+                                } else {
+                                    ToggleSpace(settings)
                                 }
                             }
                         },
@@ -268,28 +253,56 @@ private fun TimeRow(
                     formats.time(at.atZone(settings.place.zone).toLocalTime()),
                     style = MaterialTheme.typography.titleLargeEmphasized.evenDigits,
                 )
-                // As large as the icons of the other rows, to keep the times in one column and the rows equally high.
-                val icons = listOf(settings.notice, settings.autoSilent).count { it }
-                Spacer(Modifier.size(4.dp + 48.dp * icons, if (icons > 0) 48.dp else 0.dp))
+                Spacer(Modifier.width(4.dp))
+                ToggleSpace(settings)
             }
         },
     ) { Text(stringResource(name), style = MaterialTheme.typography.titleMedium) }
 }
 
-/** Keeps its space when it is not [visible], so that the times stay in one column. */
+/** As large as the icons of the other rows, to keep the times in one column and the rows equally high. */
 @Composable
-private fun PrayerToggle(
-    iconOn: Int,
-    iconOff: Int,
-    description: String,
-    on: Boolean,
-    visible: Boolean,
-    onChange: (Boolean) -> Unit,
-) {
+private fun ToggleSpace(settings: Settings) {
+    val icons = if (settings.homeToggles) listOf(settings.notice, settings.autoSilent).count { it } else 0
+    if (icons > 0) Spacer(Modifier.size(48.dp * icons, 48.dp))
+}
+
+/** The notification and the silence of one prayer, as far as these are in use. */
+@Composable
+internal fun PrayerToggles(prayer: Prayer, name: String, settings: Settings, update: ((Settings) -> Settings) -> Unit) {
+    if (settings.notice) {
+        PrayerToggle(
+            R.drawable.ic_bell, R.drawable.ic_bell_off, stringResource(R.string.notice) + " · " + name,
+            prayer in settings.noticeChoice,
+        ) { on -> update { it.copy(noticeChoice = if (on) it.noticeChoice + prayer else it.noticeChoice - prayer) } }
+    }
+    if (settings.autoSilent) {
+        PrayerToggle(
+            R.drawable.ic_dnd, R.drawable.ic_dnd_off, stringResource(R.string.silence_during, name),
+            prayer in settings.silentPrayers,
+        ) { on -> update { it.copy(silentPrayers = if (on) it.silentPrayers + prayer else it.silentPrayers - prayer) } }
+    }
+}
+
+@Composable
+private fun PrayerToggle(iconOn: Int, iconOff: Int, description: String, on: Boolean, onChange: (Boolean) -> Unit) {
     Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
-        if (visible) {
-            FilledIconToggleButton(on, onChange) { Icon(painterResource(if (on) iconOn else iconOff), description) }
-        }
+        FilledIconToggleButton(on, onChange) { Icon(painterResource(if (on) iconOn else iconOff), description) }
+    }
+}
+
+/** What is off for a prayer, so that this is not forgotten while its icons are in the settings. */
+@Composable
+private fun TurnedOff(prayer: Prayer, name: String, settings: Settings) {
+    if (prayer == Prayer.SUNRISE) return
+    listOfNotNull(
+        (R.drawable.ic_bell_off to stringResource(R.string.notice) + " · " + name)
+            .takeIf { settings.notice && prayer !in settings.noticeChoice },
+        (R.drawable.ic_dnd_off to stringResource(R.string.silence_during, name))
+            .takeIf { settings.autoSilent && prayer !in settings.silentPrayers },
+    ).forEach { (icon, text) ->
+        Icon(painterResource(icon), text, Modifier.size(18.dp), MaterialTheme.colorScheme.onSurfaceVariant)
+        Spacer(Modifier.width(8.dp))
     }
 }
 

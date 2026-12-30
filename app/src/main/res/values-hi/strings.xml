@@ -118,6 +118,8 @@
     <string name="perm_alarm_notice">सूचनाएँ समय पर मिलें, इसके लिए सटीक अलार्म की अनुमति दें।</string>
     <string name="perm_notif_notice">नमाज़ कब शुरू होती है यह जानने के लिए सूचनाओं की अनुमति दें।</string>
     <string name="toggles_hint">हर नमाज़ के लिए चालू या बंद करने को आइकन पर टैप करें।</string>
+    <string name="home_toggles">‘आज’ पेज पर बटन</string>
+    <string name="home_toggles_desc">हर नमाज़ की सूचना और साइलेंट। बंद करने पर बटन यहाँ दिखते हैं।</string>
     <string name="starts_in">शुरू होने में</string>
     <string name="alarm_time">समय</string>
     <string name="night_middle">आधी रात</string>

@@ -118,6 +118,8 @@
     <string name="perm_alarm_notice">সময়মতো বিজ্ঞপ্তি পেতে সঠিক সময়ের অ্যালার্মের অনুমতি দিন।</string>
     <string name="perm_notif_notice">নামাজ কখন শুরু হয় জানতে বিজ্ঞপ্তির অনুমতি দিন।</string>
     <string name="toggles_hint">প্রতিটি নামাজের জন্য চালু বা বন্ধ করতে আইকনে ট্যাপ করুন।</string>
+    <string name="home_toggles">‘আজ’ পাতায় বোতাম</string>
+    <string name="home_toggles_desc">প্রতিটি নামাজের বিজ্ঞপ্তি ও নীরবতা। বন্ধ থাকলে বোতামগুলো এখানে দেখা যায়।</string>
     <string name="starts_in">শুরু হতে বাকি</string>
     <string name="alarm_time">সময়</string>
     <string name="night_middle">মধ্যরাত</string>

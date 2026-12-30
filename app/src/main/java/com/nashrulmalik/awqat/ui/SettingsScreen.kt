@@ -184,6 +184,26 @@ fun SettingsScreen(settings: Settings, now: Instant, update: ((Settings) -> Sett
             PermissionCards(settings)
         }
 
+        if (settings.notice || settings.autoSilent) {
+            Spacer(Modifier.height(16.dp))
+            val rows = if (settings.homeToggles) 1 else 1 + Prayer.obligatory.size
+            SegmentedListItem(
+                checked = settings.homeToggles,
+                onCheckedChange = { on -> update { it.copy(homeToggles = on) } },
+                shapes = ListItemDefaults.segmentedShapes(0, rows), colors = rowColors(),
+                supportingContent = { Text(stringResource(R.string.home_toggles_desc)) },
+                trailingContent = { Switch(settings.homeToggles, null) },
+            ) { Text(stringResource(R.string.home_toggles)) }
+            if (!settings.homeToggles) Prayer.obligatory.forEachIndexed { index, prayer ->
+                val name = stringResource(prayer.nameRes())
+                SegmentedListItem(
+                    shapes = ListItemDefaults.segmentedShapes(index + 1, rows), colors = rowColors(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    trailingContent = { Row { PrayerToggles(prayer, name, settings, update) } },
+                ) { Text(name) }
+            }
+        }
+
         Header(R.string.alarm_prayer)
         val place = listOf(settings.place.nameIn(formats.locale), country(settings.place))
             .filter { it.isNotEmpty() }.joinToString(" · ")

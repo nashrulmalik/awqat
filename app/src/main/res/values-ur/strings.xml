@@ -118,6 +118,8 @@
     <string name="perm_alarm_notice">اطلاعات وقت پر ملنے کے لیے درست الارم کی اجازت دیں۔</string>
     <string name="perm_notif_notice">نماز کب شروع ہوتی ہے یہ جاننے کے لیے اطلاعات کی اجازت دیں۔</string>
     <string name="toggles_hint">ہر نماز کے لیے آن یا آف کرنے کو آئیکن پر ٹیپ کریں۔</string>
+    <string name="home_toggles">’آج‘ کے صفحے پر بٹن</string>
+    <string name="home_toggles_desc">ہر نماز کی اطلاع اور خاموشی۔ بند کرنے پر بٹن یہاں نظر آتے ہیں۔</string>
     <string name="starts_in">شروع ہونے میں</string>
     <string name="alarm_time">وقت</string>
     <string name="night_middle">آدھی رات</string>

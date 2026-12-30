@@ -118,6 +118,8 @@
     <string name="perm_alarm_notice">Ruhusu kengele sahihi ili arifa zifike kwa wakati.</string>
     <string name="perm_notif_notice">Ruhusu arifa ili ujue swala inapoanza.</string>
     <string name="toggles_hint">Gusa aikoni kuiwasha au kuizima kwa kila swala.</string>
+    <string name="home_toggles">Vitufe kwenye ukurasa wa Leo</string>
+    <string name="home_toggles_desc">Arifa na ukimya kwa kila swala. Ikizimwa, vitufe huonekana hapa.</string>
     <string name="starts_in">Inaanza baada ya</string>
     <string name="alarm_time">Wakati</string>
     <string name="night_middle">Nusu ya usiku</string>
