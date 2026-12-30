@@ -23,8 +23,8 @@ android {
         // Do not raise to 37 without re-testing vibrate mode: Android 17 then ignores setRingerMode()
         // from a foreground service that was started by an alarm.
         targetSdk = 36
-        versionCode = 77
-        versionName = "2.41"
+        versionCode = 78
+        versionName = "2.42"
     }
 
     signingConfigs {
@@ -37,6 +37,11 @@ android {
             }
         }
     }
+
+    // After an update some launchers go on using the views of a widget from the version before, and look for the parts of
+    // the new drawing in them by number. So what widgets use keeps its number for ever. Both layouts that a widget can
+    // start with have numbers that no version before 2.42 had, which makes launchers let go of those older views.
+    androidResources { additionalParameters += listOf("--stable-ids", file("stable-ids.txt").path) }
 
     // Play would otherwise deliver only the phone's languages, and the in-app choice could not switch.
     bundle {
