@@ -131,6 +131,8 @@
     <string name="theme">Theme</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
+    <string name="sky">Sky background</string>
+    <string name="sky_desc">Changes with the prayer times.</string>
     <string name="sunrise_short">Sunrise</string>
     <string name="dhuha">Dhuha</string>
     <string name="dhuha_show">Shown on the Today page.</string>

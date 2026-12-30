@@ -130,6 +130,8 @@
     <string name="theme">Tema</string>
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Oscuro</string>
+    <string name="sky">Fondo de cielo</string>
+    <string name="sky_desc">Cambia con las horas de oración.</string>
     <string name="sunrise_short">Salida</string>
     <string name="dhuha">Duha</string>
     <string name="dhuha_show">Se muestra en la página Hoy.</string>

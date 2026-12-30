@@ -130,6 +130,8 @@
     <string name="theme">Tema</string>
     <string name="theme_light">Açık</string>
     <string name="theme_dark">Koyu</string>
+    <string name="sky">Gökyüzü arka planı</string>
+    <string name="sky_desc">Namaz vakitlerine göre değişir.</string>
     <string name="sunrise_short">Güneş</string>
     <string name="dhuha">Kuşluk</string>
     <string name="dhuha_show">Bugün sayfasında gösterilir.</string>

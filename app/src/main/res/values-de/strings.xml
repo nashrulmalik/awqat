@@ -130,6 +130,8 @@
     <string name="theme">Design</string>
     <string name="theme_light">Hell</string>
     <string name="theme_dark">Dunkel</string>
+    <string name="sky">Himmel als Hintergrund</string>
+    <string name="sky_desc">Ändert sich mit den Gebetszeiten.</string>
     <string name="sunrise_short">Aufgang</string>
     <string name="dhuha">Duha</string>
     <string name="dhuha_show">Wird auf der Seite „Heute“ angezeigt.</string>

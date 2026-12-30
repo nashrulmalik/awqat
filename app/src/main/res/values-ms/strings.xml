@@ -130,6 +130,8 @@
     <string name="theme">Tema</string>
     <string name="theme_light">Cerah</string>
     <string name="theme_dark">Gelap</string>
+    <string name="sky">Latar langit</string>
+    <string name="sky_desc">Berubah mengikut waktu solat.</string>
     <string name="sunrise_short">Syuruk</string>
     <string name="dhuha">Dhuha</string>
     <string name="dhuha_show">Dipaparkan pada halaman Hari ini.</string>

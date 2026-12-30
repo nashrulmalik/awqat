@@ -130,6 +130,8 @@
     <string name="theme">Mandhari</string>
     <string name="theme_light">Mwanga</string>
     <string name="theme_dark">Giza</string>
+    <string name="sky">Mandhari ya anga</string>
+    <string name="sky_desc">Hubadilika kulingana na nyakati za swala.</string>
     <string name="sunrise_short">Macheo</string>
     <string name="dhuha">Dhuha</string>
     <string name="dhuha_show">Huonyeshwa kwenye ukurasa wa Leo.</string>

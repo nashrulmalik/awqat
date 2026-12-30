@@ -130,6 +130,8 @@
     <string name="theme">主题</string>
     <string name="theme_light">浅色</string>
     <string name="theme_dark">深色</string>
+    <string name="sky">天空背景</string>
+    <string name="sky_desc">随礼拜时间变化。</string>
     <string name="sunrise_short">日出</string>
     <string name="dhuha">都哈</string>
     <string name="dhuha_show">显示在“今天”页面。</string>

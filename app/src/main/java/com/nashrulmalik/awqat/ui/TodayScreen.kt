@@ -113,11 +113,16 @@ fun TodayScreen(
             else -> next.prayer.nameRes()
         }
         Panes(panes, {
+            val sky = if (settings.sky) remember(schedule, now) { Sky.at(now, schedule) } else null
+            val skyColors = sky?.colors()
+            val content = skyColors?.content ?: MaterialTheme.colorScheme.onPrimaryContainer
+            val accent = skyColors?.content ?: MaterialTheme.colorScheme.primary
             Surface(
-                color = MaterialTheme.colorScheme.primaryContainer,
+                color = MaterialTheme.colorScheme.primaryContainer, contentColor = content,
                 shape = MaterialTheme.shapes.extraLargeIncreased,
             ) {
-                Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 18.dp)) {
+                val picture = if (sky == null) Modifier else Modifier.skyCard(sky, skyColors!!, remember(schedule, now) { sunHeight(now, schedule) })
+                Column(picture.fillMaxWidth().padding(horizontal = 24.dp, vertical = 18.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
                             Text(
@@ -130,22 +135,25 @@ fun TodayScreen(
                                 maxLines = 1,
                             )
                         }
-                        Box(
-                            Modifier.size(56.dp)
-                                .background(MaterialTheme.colorScheme.primary, MaterialShapes.Cookie9Sided.toShape()),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(
-                                painterResource(R.drawable.ic_mosque), null, Modifier.size(28.dp),
-                                MaterialTheme.colorScheme.onPrimary,
-                            )
+                        // The sky has a mosque of its own.
+                        if (sky == null) {
+                            Box(
+                                Modifier.size(56.dp)
+                                    .background(MaterialTheme.colorScheme.primary, MaterialShapes.Cookie9Sided.toShape()),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Icon(
+                                    painterResource(R.drawable.ic_mosque), null, Modifier.size(28.dp),
+                                    MaterialTheme.colorScheme.onPrimary,
+                                )
+                            }
                         }
                     }
                     Spacer(Modifier.height(10.dp))
                     LinearWavyProgressIndicator(
                         progress = { passed.toFloat() / total },
                         modifier = Modifier.fillMaxWidth(),
-                        trackColor = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.16f),
+                        color = accent, trackColor = content.copy(alpha = 0.16f),
                     )
                     Spacer(Modifier.height(8.dp))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

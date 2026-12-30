@@ -130,6 +130,8 @@
     <string name="theme">テーマ</string>
     <string name="theme_light">ライト</string>
     <string name="theme_dark">ダーク</string>
+    <string name="sky">空の背景</string>
+    <string name="sky_desc">礼拝の時刻に合わせて変わります。</string>
     <string name="sunrise_short">日の出</string>
     <string name="dhuha">ドゥハー</string>
     <string name="dhuha_show">「今日」のページに表示します。</string>

@@ -20,11 +20,13 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ShortNavigationBar
 import androidx.compose.material3.ShortNavigationBarItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.WideNavigationRail
+import androidx.compose.material3.WideNavigationRailDefaults
 import androidx.compose.material3.WideNavigationRailItem
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -34,6 +36,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -82,12 +85,16 @@ fun AwqatRoot(
 
     BackHandler(enabled = tab != Tab.TODAY) { tab = Tab.TODAY }
     val rail = windowSize().isLarge && editing == null
-    Row {
-        if (rail) NavigationAtSide(tab) { tab = it }
+    val background = MaterialTheme.colorScheme.background
+    val sky = if (settings.sky) remember(settings, now) { Sky.at(now, settings.schedule) }.colors() else null
+    Row(if (sky == null) Modifier else Modifier.skyPage(sky, background)) {
+        val container = if (sky == null) background else Color.Transparent
+        if (rail) NavigationAtSide(tab, container) { tab = it }
         // The rail has already stayed clear of the edge it lies at.
         val edge = if (rail) WindowInsets.safeDrawing.only(WindowInsetsSides.Start) else WindowInsets()
         Scaffold(
             Modifier.weight(1f).consumeWindowInsets(edge),
+            containerColor = container, contentColor = MaterialTheme.colorScheme.onBackground,
             bottomBar = {
                 if (editing == null && !rail) ShortNavigationBar {
                     Tab.entries.forEach {
@@ -150,8 +157,8 @@ fun rememberNow(clock: () -> Instant) = LocalLifecycleOwner.current.let { owner 
 }
 
 @Composable
-private fun NavigationAtSide(tab: Tab, open: (Tab) -> Unit) = WideNavigationRail(
-    arrangement = Arrangement.Center, contentPadding = PaddingValues(),
+private fun NavigationAtSide(tab: Tab, container: Color, open: (Tab) -> Unit) = WideNavigationRail(
+    colors = WideNavigationRailDefaults.colors(containerColor = container), arrangement = Arrangement.Center, contentPadding = PaddingValues(),
 ) {
     Tab.entries.forEach {
         WideNavigationRailItem(

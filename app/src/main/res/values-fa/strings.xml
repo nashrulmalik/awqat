@@ -130,6 +130,8 @@
     <string name="theme">پوسته</string>
     <string name="theme_light">روشن</string>
     <string name="theme_dark">تیره</string>
+    <string name="sky">پس‌زمینهٔ آسمان</string>
+    <string name="sky_desc">با اوقات نماز تغییر می‌کند.</string>
     <string name="sunrise_short">طلوع</string>
     <string name="dhuha">ضحی</string>
     <string name="dhuha_show">در صفحهٔ امروز نمایش داده می‌شود.</string>

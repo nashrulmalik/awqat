@@ -130,6 +130,8 @@
     <string name="theme">المظهر</string>
     <string name="theme_light">فاتح</string>
     <string name="theme_dark">داكن</string>
+    <string name="sky">خلفية السماء</string>
+    <string name="sky_desc">تتغير مع أوقات الصلاة.</string>
     <string name="sunrise_short">الشروق</string>
     <string name="dhuha">الضحى</string>
     <string name="dhuha_show">يظهر في صفحة اليوم.</string>

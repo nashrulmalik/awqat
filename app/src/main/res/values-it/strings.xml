@@ -130,6 +130,8 @@
     <string name="theme">Tema</string>
     <string name="theme_light">Chiaro</string>
     <string name="theme_dark">Scuro</string>
+    <string name="sky">Sfondo cielo</string>
+    <string name="sky_desc">Cambia con gli orari di preghiera.</string>
     <string name="sunrise_short">Alba</string>
     <string name="dhuha">Duha</string>
     <string name="dhuha_show">Appare nella pagina Oggi.</string>

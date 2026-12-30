@@ -130,6 +130,8 @@
     <string name="theme">Àwọ̀ ìrísí</string>
     <string name="theme_light">Mímọ́lẹ̀</string>
     <string name="theme_dark">Dúdú</string>
+    <string name="sky">Àwòrán ojú ọ̀run</string>
+    <string name="sky_desc">Ó ń yí padà pẹ̀lú àwọn àkókò ìrun.</string>
     <string name="sunrise_short">Ìlà</string>
     <string name="dhuha">Dúhà</string>
     <string name="dhuha_show">Ó máa hàn ní ojú ìwé Òní.</string>

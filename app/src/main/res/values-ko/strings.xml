@@ -130,6 +130,8 @@
     <string name="theme">테마</string>
     <string name="theme_light">라이트</string>
     <string name="theme_dark">다크</string>
+    <string name="sky">하늘 배경</string>
+    <string name="sky_desc">예배 시간에 따라 바뀝니다.</string>
     <string name="sunrise_short">일출</string>
     <string name="dhuha">두하</string>
     <string name="dhuha_show">오늘 화면에 표시됩니다.</string>

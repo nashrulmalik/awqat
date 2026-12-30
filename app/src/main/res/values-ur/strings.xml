@@ -130,6 +130,8 @@
     <string name="theme">تھیم</string>
     <string name="theme_light">ہلکی</string>
     <string name="theme_dark">گہری</string>
+    <string name="sky">آسمان کا پس منظر</string>
+    <string name="sky_desc">نماز کے اوقات کے ساتھ بدلتا ہے۔</string>
     <string name="sunrise_short">طلوع</string>
     <string name="dhuha">چاشت</string>
     <string name="dhuha_show">آج کے صفحے پر دکھایا جاتا ہے۔</string>

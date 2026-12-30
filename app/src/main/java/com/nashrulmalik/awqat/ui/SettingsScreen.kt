@@ -263,10 +263,17 @@ fun SettingsScreen(settings: Settings, now: Instant, update: ((Settings) -> Sett
         Row1(
             stringResource(R.string.language),
             if (tag.isEmpty()) stringResource(R.string.system_default) else nativeName(formats.locale.toLanguageTag()),
-            0, 3,
+            0, 4,
         ) { dialog = Dialog.LANGUAGE }
-        Row1(stringResource(R.string.theme), stringResource(settings.theme.nameRes()), 1, 3) { dialog = Dialog.THEME }
-        Row1(stringResource(R.string.privacy_policy), null, 2, 3) { dialog = Dialog.PRIVACY }
+        Row1(stringResource(R.string.theme), stringResource(settings.theme.nameRes()), 1, 4) { dialog = Dialog.THEME }
+        SegmentedListItem(
+            checked = settings.sky,
+            onCheckedChange = { on -> update { it.copy(sky = on) } },
+            shapes = ListItemDefaults.segmentedShapes(2, 4), colors = rowColors(),
+            supportingContent = { Text(stringResource(R.string.sky_desc)) },
+            trailingContent = { Switch(settings.sky, null) },
+        ) { Text(stringResource(R.string.sky)) }
+        Row1(stringResource(R.string.privacy_policy), null, 3, 4) { dialog = Dialog.PRIVACY }
     }
 
     val close = { dialog = null }

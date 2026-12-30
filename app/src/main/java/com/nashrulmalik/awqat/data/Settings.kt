@@ -61,6 +61,8 @@ data class Settings(
     val theme: ThemeChoice = ThemeChoice.SYSTEM,
     /** Whether the first page shows Dhuha. */
     val showDhuha: Boolean = true,
+    /** A sky behind the pages, which changes with the prayer times. */
+    val sky: Boolean = false,
     /** Which times the widget shows besides the five prayers. */
     val widgetSunrise: Boolean = false,
     val widgetDhuha: Boolean = false,
@@ -142,6 +144,7 @@ class SettingsStore private constructor(context: Context) {
                 phoneZone = p.getString("phoneZone", null),
                 theme = p.enum<ThemeChoice>("theme") ?: ThemeChoice.SYSTEM,
                 showDhuha = p.getBoolean("showDhuha", true),
+                sky = p.getBoolean("sky", false),
                 widgetSunrise = p.getBoolean("widgetSunrise", false),
                 widgetDhuha = p.getBoolean("widgetDhuha", false),
                 // 2.20 saved a percentage.
@@ -174,6 +177,7 @@ class SettingsStore private constructor(context: Context) {
             putString("phoneZone", s.phoneZone)
             putString("theme", s.theme.name)
             putBoolean("showDhuha", s.showDhuha)
+            putBoolean("sky", s.sky)
             putBoolean("widgetSunrise", s.widgetSunrise)
             putBoolean("widgetDhuha", s.widgetDhuha)
             putString("widgetStyle", s.widgetStyle.name)

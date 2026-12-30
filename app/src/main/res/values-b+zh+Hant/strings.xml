@@ -130,6 +130,8 @@
     <string name="theme">主題</string>
     <string name="theme_light">淺色</string>
     <string name="theme_dark">深色</string>
+    <string name="sky">天空背景</string>
+    <string name="sky_desc">隨禮拜時間變化。</string>
     <string name="sunrise_short">日出</string>
     <string name="dhuha">都哈</string>
     <string name="dhuha_show">顯示在「今天」頁面。</string>
