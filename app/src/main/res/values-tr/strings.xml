@@ -91,6 +91,10 @@
     <string name="alarm_snoozed">Ertelendi: %s</string>
     <string name="alarm_snooze">Ertele</string>
     <string name="alarm_stop">Kapat</string>
+    <string name="alarm_upcoming">Yaklaşan alarm</string>
+    <string name="alarm_skip">Bu seferlik atla</string>
+    <string name="alarm_skipped">Bir kez atlandı</string>
+    <string name="alarm_unskip">Geri al</string>
     <string name="alarm_slide">Kapatmak için kaydır</string>
     <string name="alarm_sound">Ses</string>
     <string name="alarm_default_sound">Varsayılan alarm sesi</string>

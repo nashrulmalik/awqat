@@ -30,7 +30,7 @@ No ads, accounts or servers.
 - **Notifications** when a prayer begins, for the prayers you choose. In English and Indonesian it greets you
   by name, with wording that changes.
 - **Alarms** that follow a prayer, sunrise, Dhuha, imsak, the middle or the last third of the night, such as 30 minutes before
-  Fajr, with chosen days and sound.
+  Fajr, with chosen days and sound. Each can be skipped once before it rings.
 - **Qibla**: a compass to the Kaaba from the chosen place, corrected to true north.
 - **4×1 widget**: place, date, five prayer times and a countdown bar that shrinks until the next prayer. Sunrise and Dhuha can be added in the settings.
 - **Countdown widget**: a capsule with only the next prayer, place and date, beside a ring that shrinks during the last hour.

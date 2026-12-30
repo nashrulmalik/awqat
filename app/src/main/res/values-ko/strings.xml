@@ -91,6 +91,10 @@
     <string name="alarm_snoozed">%s까지 다시 알림</string>
     <string name="alarm_snooze">다시 알림</string>
     <string name="alarm_stop">중지</string>
+    <string name="alarm_upcoming">곧 울릴 알람</string>
+    <string name="alarm_skip">이번만 건너뛰기</string>
+    <string name="alarm_skipped">한 번 건너뜀</string>
+    <string name="alarm_unskip">실행 취소</string>
     <string name="alarm_slide">밀어서 중지</string>
     <string name="alarm_sound">소리</string>
     <string name="alarm_default_sound">기본 알람음</string>

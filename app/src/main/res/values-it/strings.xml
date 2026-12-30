@@ -91,6 +91,10 @@
     <string name="alarm_snoozed">Posticipata alle %s</string>
     <string name="alarm_snooze">Posticipa</string>
     <string name="alarm_stop">Ferma</string>
+    <string name="alarm_upcoming">Sveglia in arrivo</string>
+    <string name="alarm_skip">Salta questa volta</string>
+    <string name="alarm_skipped">Saltata una volta</string>
+    <string name="alarm_unskip">Annulla</string>
     <string name="alarm_slide">Scorri per fermare</string>
     <string name="alarm_sound">Suono</string>
     <string name="alarm_default_sound">Suono sveglia predefinito</string>

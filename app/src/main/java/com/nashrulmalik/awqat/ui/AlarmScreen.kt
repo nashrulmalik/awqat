@@ -31,6 +31,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -131,7 +132,16 @@ fun AlarmScreen(
             // In the order of the day.
             val rows = settings.alarms.map { it to schedule.nextRing(it, now) }
                 .sortedBy { (_, at) -> at?.atZone(zone)?.toLocalTime() }
+            val controller = remember { AlarmController(context) }
+            val nearest = remember(now, settings, version) { controller.next(now) }
+                ?.takeIf { it != snoozed && it.at > now && it.at <= now.plusSeconds(DAY) }
+            val change = { edit: () -> Unit ->
+                edit()
+                update { it } // reschedules
+                version++
+            }
             rows.forEachIndexed { index, (alarm, at) ->
+                val skipped = remember(now, settings, version) { controller.skipped(alarm) }?.takeIf { alarm.enabled && it == at }
                 val description = AlarmController.describe(context, formats, alarm)
                 SegmentedListItem(
                     onClick = { edit(alarm) },
@@ -148,7 +158,22 @@ fun AlarmScreen(
                             Text(description)
                         }
                     },
-                    supportingContent = { Text(formats.days(alarm.days, stringResource(R.string.alarm_every_day))) },
+                    supportingContent = {
+                        Column {
+                            Text(formats.days(alarm.days, stringResource(R.string.alarm_every_day)))
+                            if (skipped != null) {
+                                val again = schedule.nextRing(alarm, skipped)?.let { formats.weekday(it.atZone(zone).toLocalDate()) }
+                                Text(
+                                    listOfNotNull(stringResource(R.string.alarm_skipped), again?.let { stringResource(R.string.alarm_next, it) })
+                                        .joinToString(" · "),
+                                    color = MaterialTheme.colorScheme.primary,
+                                )
+                                SmallButton(R.string.alarm_unskip) { change { controller.unskip(alarm) } }
+                            } else if (nearest?.alarm == alarm) {
+                                SmallButton(R.string.alarm_skip) { change { controller.skip(nearest) } }
+                            }
+                        }
+                    },
                     trailingContent = {
                         Switch(
                             alarm.enabled,
@@ -160,7 +185,7 @@ fun AlarmScreen(
                     Text(
                         at?.let { formats.time(it.atZone(zone).toLocalTime()) }.orEmpty(),
                         fontWeight = FontWeight.Medium, style = MaterialTheme.typography.headlineMediumEmphasized,
-                        color = if (alarm.enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline,
+                        color = if (alarm.enabled && skipped == null) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline,
                     )
                 }
             }
@@ -178,6 +203,13 @@ fun AlarmScreen(
         }
     }
 }
+
+private const val DAY = 24 * 60 * 60L
+
+@Composable
+private fun SmallButton(text: Int, onClick: () -> Unit) = FilledTonalButton(
+    onClick, Modifier.padding(top = 4.dp).heightIn(min = 40.dp), contentPadding = PaddingValues(horizontal = 16.dp),
+) { Text(stringResource(text)) }
 
 private fun Settings.withAlarm(alarm: PrayerAlarm) =
     copy(alarms = if (alarms.any { it.id == alarm.id }) alarms.map { if (it.id == alarm.id) alarm else it } else alarms + alarm)

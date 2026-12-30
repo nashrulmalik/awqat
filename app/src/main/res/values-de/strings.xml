@@ -91,6 +91,10 @@
     <string name="alarm_snoozed">Schlummert bis %s</string>
     <string name="alarm_snooze">Schlummern</string>
     <string name="alarm_stop">Stopp</string>
+    <string name="alarm_upcoming">Bevorstehender Wecker</string>
+    <string name="alarm_skip">Diesmal auslassen</string>
+    <string name="alarm_skipped">Einmal ausgelassen</string>
+    <string name="alarm_unskip">Rückgängig</string>
     <string name="alarm_slide">Zum Stoppen schieben</string>
     <string name="alarm_sound">Ton</string>
     <string name="alarm_default_sound">Standard-Weckton</string>

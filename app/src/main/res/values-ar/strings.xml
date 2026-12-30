@@ -91,6 +91,10 @@
     <string name="alarm_snoozed">مؤجل حتى %s</string>
     <string name="alarm_snooze">غفوة</string>
     <string name="alarm_stop">إيقاف</string>
+    <string name="alarm_upcoming">منبّه قادم</string>
+    <string name="alarm_skip">تخطي هذه المرة</string>
+    <string name="alarm_skipped">تم التخطي مرة واحدة</string>
+    <string name="alarm_unskip">تراجع</string>
     <string name="alarm_slide">اسحب للإيقاف</string>
     <string name="alarm_sound">الصوت</string>
     <string name="alarm_default_sound">صوت المنبه الافتراضي</string>

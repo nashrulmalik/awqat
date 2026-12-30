@@ -91,6 +91,10 @@
     <string name="alarm_snoozed">A sún un di %s</string>
     <string name="alarm_snooze">Sún síwájú</string>
     <string name="alarm_stop">Dá dúró</string>
+    <string name="alarm_upcoming">Ìdágìrì tó ń bọ̀</string>
+    <string name="alarm_skip">Fo ti ìsinsìnyí</string>
+    <string name="alarm_skipped">A ti fo ó lẹ́ẹ̀kan</string>
+    <string name="alarm_unskip">Dá a padà</string>
     <string name="alarm_slide">Fà á láti dá a dúró</string>
     <string name="alarm_sound">Ohùn</string>
     <string name="alarm_default_sound">Ohùn ìtaníjí àtilẹ̀wá</string>

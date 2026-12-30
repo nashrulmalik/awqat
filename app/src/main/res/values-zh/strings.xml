@@ -91,6 +91,10 @@
     <string name="alarm_snoozed">已推迟到 %s</string>
     <string name="alarm_snooze">稍后提醒</string>
     <string name="alarm_stop">停止</string>
+    <string name="alarm_upcoming">即将响铃的闹钟</string>
+    <string name="alarm_skip">跳过这次</string>
+    <string name="alarm_skipped">已跳过一次</string>
+    <string name="alarm_unskip">撤销</string>
     <string name="alarm_slide">滑动以停止</string>
     <string name="alarm_sound">声音</string>
     <string name="alarm_default_sound">默认闹钟铃声</string>

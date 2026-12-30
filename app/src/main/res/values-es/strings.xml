@@ -91,6 +91,10 @@
     <string name="alarm_snoozed">Pospuesta hasta las %s</string>
     <string name="alarm_snooze">Posponer</string>
     <string name="alarm_stop">Detener</string>
+    <string name="alarm_upcoming">Próxima alarma</string>
+    <string name="alarm_skip">Omitir esta vez</string>
+    <string name="alarm_skipped">Omitida una vez</string>
+    <string name="alarm_unskip">Deshacer</string>
     <string name="alarm_slide">Desliza para detener</string>
     <string name="alarm_sound">Sonido</string>
     <string name="alarm_default_sound">Sonido de alarma predeterminado</string>

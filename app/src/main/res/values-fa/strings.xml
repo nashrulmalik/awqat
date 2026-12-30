@@ -91,6 +91,10 @@
     <string name="alarm_snoozed">به تعویق افتاد تا %s</string>
     <string name="alarm_snooze">تعویق</string>
     <string name="alarm_stop">توقف</string>
+    <string name="alarm_upcoming">زنگ هشدار پیش رو</string>
+    <string name="alarm_skip">این بار رد شود</string>
+    <string name="alarm_skipped">یک بار رد شد</string>
+    <string name="alarm_unskip">واگرد</string>
     <string name="alarm_slide">برای توقف بکشید</string>
     <string name="alarm_sound">صدا</string>
     <string name="alarm_default_sound">صدای پیش‌فرض هشدار</string>

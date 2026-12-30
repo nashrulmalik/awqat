@@ -91,6 +91,10 @@
     <string name="alarm_snoozed">Ditunda sampai %s</string>
     <string name="alarm_snooze">Tunda</string>
     <string name="alarm_stop">Matikan</string>
+    <string name="alarm_upcoming">Alarm sebentar lagi</string>
+    <string name="alarm_skip">Lewati kali ini</string>
+    <string name="alarm_skipped">Dilewati sekali</string>
+    <string name="alarm_unskip">Batalkan</string>
     <string name="alarm_slide">Geser untuk mematikan</string>
     <string name="alarm_sound">Suara</string>
     <string name="alarm_default_sound">Suara alarm bawaan</string>

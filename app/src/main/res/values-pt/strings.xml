@@ -91,6 +91,10 @@
     <string name="alarm_snoozed">Adiado até %s</string>
     <string name="alarm_snooze">Adiar</string>
     <string name="alarm_stop">Parar</string>
+    <string name="alarm_upcoming">Próximo alarme</string>
+    <string name="alarm_skip">Pular desta vez</string>
+    <string name="alarm_skipped">Pulado uma vez</string>
+    <string name="alarm_unskip">Desfazer</string>
     <string name="alarm_slide">Deslize para parar</string>
     <string name="alarm_sound">Som</string>
     <string name="alarm_default_sound">Som de alarme padrão</string>

@@ -92,6 +92,10 @@
     <string name="alarm_snoozed">Snoozed until %s</string>
     <string name="alarm_snooze">Snooze</string>
     <string name="alarm_stop">Stop</string>
+    <string name="alarm_upcoming">Upcoming alarm</string>
+    <string name="alarm_skip">Skip this time</string>
+    <string name="alarm_skipped">Skipped once</string>
+    <string name="alarm_unskip">Undo</string>
     <string name="alarm_slide">Slide to stop</string>
     <string name="alarm_sound">Sound</string>
     <string name="alarm_default_sound">Default alarm sound</string>

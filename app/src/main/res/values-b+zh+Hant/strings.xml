@@ -91,6 +91,10 @@
     <string name="alarm_snoozed">已延後到 %s</string>
     <string name="alarm_snooze">稍後提醒</string>
     <string name="alarm_stop">停止</string>
+    <string name="alarm_upcoming">即將響鈴的鬧鐘</string>
+    <string name="alarm_skip">略過這次</string>
+    <string name="alarm_skipped">已略過一次</string>
+    <string name="alarm_unskip">復原</string>
     <string name="alarm_slide">滑動以停止</string>
     <string name="alarm_sound">聲音</string>
     <string name="alarm_default_sound">預設鬧鐘鈴聲</string>

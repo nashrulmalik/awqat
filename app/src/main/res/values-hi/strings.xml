@@ -91,6 +91,10 @@
     <string name="alarm_snoozed">%s तक स्नूज़</string>
     <string name="alarm_snooze">स्नूज़</string>
     <string name="alarm_stop">बंद करें</string>
+    <string name="alarm_upcoming">आने वाला अलार्म</string>
+    <string name="alarm_skip">इस बार छोड़ें</string>
+    <string name="alarm_skipped">एक बार छोड़ा गया</string>
+    <string name="alarm_unskip">वापस लाएँ</string>
     <string name="alarm_slide">बंद करने के लिए स्लाइड करें</string>
     <string name="alarm_sound">आवाज़</string>
     <string name="alarm_default_sound">डिफ़ॉल्ट अलार्म की आवाज़</string>

@@ -44,8 +44,29 @@ class AlarmController(private val context: Context) {
         val handled = Instant.ofEpochMilli(prefs.getLong(HANDLED, 0))
         val from = if (handled > now) now else maxOf(handled, now - GRACE)
         val schedule = settings.schedule
-        val rings = settings.alarms.filter { it.enabled }.mapNotNull { a -> schedule.nextRing(a, from)?.let { Ring(it, a) } }
+        val rings = settings.alarms.filter { it.enabled }.mapNotNull { a ->
+            val at = schedule.nextRing(a, from)
+            // Only that very time is skipped, so an alarm that the user moves rings.
+            (if (at != null && at == skipped(a)) schedule.nextRing(a, at) else at)?.let { Ring(it, a) }
+        }
         return (rings + listOfNotNull(snoozed)).minByOrNull { it.at }
+    }
+
+    /** The one time at which [alarm] will not ring, if the user chose so. */
+    fun skipped(alarm: PrayerAlarm): Instant? = prefs.getLong(SKIPPED + alarm.id, 0).takeIf { it > 0 }?.let(Instant::ofEpochMilli)
+
+    /** Leaves out [ring] alone; the alarm stays on. */
+    fun skip(ring: Ring) {
+        if (ring == snoozed) cancelSnooze() else prefs.edit { putLong(SKIPPED + ring.alarm.id, ring.at.toEpochMilli()) }
+    }
+
+    fun unskip(alarm: PrayerAlarm) = prefs.edit { remove(SKIPPED + alarm.id) }
+
+    /** An alarm that was turned off, or deleted, rings as usual once it is back. */
+    private fun forgetSkipped(now: Instant) {
+        val valid = settings.alarms.filter { a -> a.enabled && skipped(a)?.let { it > now - GRACE } == true }.map { SKIPPED + it.id }
+        val old = prefs.all.keys.filter { it.startsWith(SKIPPED) && it !in valid }
+        if (old.isNotEmpty()) prefs.edit { old.forEach(::remove) }
     }
 
     /** After the user edits alarms or times, nothing in the past may ring. */
@@ -71,6 +92,7 @@ class AlarmController(private val context: Context) {
     fun cancelSnooze() = prefs.edit { remove(SNOOZE_ID); remove(SNOOZE_AT); remove(MISSED_AT) }
 
     fun schedule(now: Instant) {
+        forgetSkipped(now)
         val alarms = context.getSystemService(AlarmManager::class.java)
         val fire = EventReceiver.intent(context, EventReceiver.ACTION_ALARM)
         val at = next(now)?.at?.toEpochMilli() ?: return alarms.cancel(fire)
@@ -89,6 +111,7 @@ class AlarmController(private val context: Context) {
         const val SNOOZE_MINUTES = 10
         private val GRACE = Duration.ofMinutes(5)
         private const val HANDLED = "handled"
+        private const val SKIPPED = "skipped_"
         private const val SNOOZE_ID = "snoozeId"
         private const val SNOOZE_AT = "snoozeAt"
         private const val MISSED_AT = "missedAt"

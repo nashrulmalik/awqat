@@ -11,6 +11,7 @@ import android.os.Handler
 import android.os.Looper
 import androidx.appcompat.app.AppCompatDelegate
 import com.nashrulmalik.awqat.alarm.AlarmController
+import com.nashrulmalik.awqat.alarm.AlarmNotice
 import com.nashrulmalik.awqat.alarm.AlarmService
 import com.nashrulmalik.awqat.core.Prayer
 import com.nashrulmalik.awqat.data.Settings
@@ -62,6 +63,11 @@ class EventReceiver : BroadcastReceiver() {
         when (intent.action) {
             ACTION_RESTORE -> SilenceController(context).dismiss(now)
             ACTION_ALARM -> AlarmController(context).takeDue(now)?.let { AlarmService.start(context, it) }
+            ACTION_ALARM_SKIP -> {
+                val alarms = AlarmController(context)
+                alarms.next(now)?.takeIf { it.at.toEpochMilli() == intent.getLongExtra(AlarmNotice.AT, 0) }?.let(alarms::skip)
+            }
+            Intent.ACTION_LOCKED_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED -> AlarmNotice(context).forget()
             ACTION_ALARM_STOP -> AlarmService.stop(context)
             ACTION_ALARM_SNOOZE -> {
                 AlarmService.ringing.value?.let { AlarmController(context).snooze(it, now) }
@@ -89,6 +95,7 @@ class EventReceiver : BroadcastReceiver() {
         const val ACTION_RESTORE = "com.nashrulmalik.awqat.RESTORE"
         const val ACTION_ALARM = "com.nashrulmalik.awqat.ALARM"
         const val ACTION_ALARM_STOP = "com.nashrulmalik.awqat.ALARM_STOP"
+        const val ACTION_ALARM_SKIP = "com.nashrulmalik.awqat.ALARM_SKIP"
         const val ACTION_ALARM_SNOOZE = "com.nashrulmalik.awqat.ALARM_SNOOZE"
 
         fun intent(context: Context, action: String): PendingIntent = PendingIntent.getBroadcast(
@@ -110,7 +117,9 @@ fun refresh(context: Context, now: Instant = Instant.now(), foreground: Boolean 
     if (foreground || !silence.needsService(now) || !SilenceService.start(app)) silence.sync(now)
 
     AlarmController(app).schedule(now)
-    schedule(app, EventReceiver.ACTION_NOTICE, listOfNotNull(notice.next(now), pins.next(now)).minOrNull(), wake = true)
+    val upcoming = AlarmNotice(app)
+    upcoming.sync(now)
+    schedule(app, EventReceiver.ACTION_NOTICE, listOfNotNull(notice.next(now), pins.next(now), upcoming.next(now)).minOrNull(), wake = true)
     schedule(app, EventReceiver.ACTION_SILENCE, silence.nextChange(now), wake = true)
     // The others also tell the minutes in words, which only a new drawing can change.
     val next = when {

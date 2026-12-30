@@ -91,6 +91,10 @@
     <string name="alarm_snoozed">Отложен до %s</string>
     <string name="alarm_snooze">Отложить</string>
     <string name="alarm_stop">Выключить</string>
+    <string name="alarm_upcoming">Скоро будильник</string>
+    <string name="alarm_skip">Пропустить в этот раз</string>
+    <string name="alarm_skipped">Пропущен один раз</string>
+    <string name="alarm_unskip">Отменить</string>
     <string name="alarm_slide">Сдвиньте, чтобы выключить</string>
     <string name="alarm_sound">Звук</string>
     <string name="alarm_default_sound">Стандартный звук будильника</string>

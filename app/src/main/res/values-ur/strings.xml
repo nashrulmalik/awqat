@@ -91,6 +91,10 @@
     <string name="alarm_snoozed">%s تک مؤخر</string>
     <string name="alarm_snooze">مؤخر کریں</string>
     <string name="alarm_stop">بند کریں</string>
+    <string name="alarm_upcoming">آنے والا الارم</string>
+    <string name="alarm_skip">اس بار چھوڑیں</string>
+    <string name="alarm_skipped">ایک بار چھوڑا گیا</string>
+    <string name="alarm_unskip">واپس لائیں</string>
     <string name="alarm_slide">بند کرنے کے لیے سلائیڈ کریں</string>
     <string name="alarm_sound">آواز</string>
     <string name="alarm_default_sound">ڈیفالٹ الارم آواز</string>
