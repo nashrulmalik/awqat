@@ -13,6 +13,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.nashrulmalik.awqat.applyTheme
 import com.nashrulmalik.awqat.data.SettingsStore
 import com.nashrulmalik.awqat.data.WidgetOptions
 import com.nashrulmalik.awqat.data.WidgetOptionsStore
@@ -25,6 +26,7 @@ import java.time.Instant
 /** Edits one widget. The launcher opens it from the widget's own menu, and our settings do too. */
 class WidgetEditActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        applyTheme()
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         val id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID)

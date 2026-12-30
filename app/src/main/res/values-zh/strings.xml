@@ -130,6 +130,7 @@
     <string name="imsak">封斋（Imsak）</string>
     <string name="zone_changed">手机时区已更改。如果您到了别处，请更新位置，以确保时间准确。</string>
     <string name="theme">主题</string>
+    <string name="theme_sun">白天浅色，夜晚深色</string>
     <string name="theme_light">浅色</string>
     <string name="theme_dark">深色</string>
     <string name="sky">天空背景</string>

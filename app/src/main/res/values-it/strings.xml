@@ -130,6 +130,7 @@
     <string name="imsak">Imsak</string>
     <string name="zone_changed">Il fuso orario del telefono è cambiato. Se ti sei spostato, aggiorna la posizione per avere orari corretti.</string>
     <string name="theme">Tema</string>
+    <string name="theme_sun">Chiaro di giorno, scuro di notte</string>
     <string name="theme_light">Chiaro</string>
     <string name="theme_dark">Scuro</string>
     <string name="sky">Sfondo cielo</string>

@@ -130,6 +130,7 @@
     <string name="imsak">इमसाक</string>
     <string name="zone_changed">फ़ोन का समय क्षेत्र बदल गया है। अगर आप कहीं और आ गए हैं, तो सही समय के लिए स्थान अपडेट करें।</string>
     <string name="theme">थीम</string>
+    <string name="theme_sun">दिन में हल्की, रात में गहरी</string>
     <string name="theme_light">हल्की</string>
     <string name="theme_dark">गहरी</string>
     <string name="sky">आसमान की पृष्ठभूमि</string>

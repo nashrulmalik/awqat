@@ -12,6 +12,8 @@ import android.os.Looper
 import androidx.appcompat.app.AppCompatDelegate
 import com.nashrulmalik.awqat.alarm.AlarmController
 import com.nashrulmalik.awqat.alarm.AlarmService
+import com.nashrulmalik.awqat.core.Prayer
+import com.nashrulmalik.awqat.data.Settings
 import com.nashrulmalik.awqat.data.SettingsStore
 import com.nashrulmalik.awqat.data.ThemeChoice
 import com.nashrulmalik.awqat.data.storageReady
@@ -29,18 +31,28 @@ import java.time.Instant
 class AwqatApp : Application() {
     override fun onCreate() {
         super.onCreate()
-        if (storageReady(this)) SettingsStore.get(this).flow.value.theme.apply()
+        applyTheme()
     }
 }
 
-/** Sets the night mode of our activities. The widget keeps following the phone, like the rest of the home screen. */
-fun ThemeChoice.apply() = AppCompatDelegate.setDefaultNightMode(
-    when (this) {
-        ThemeChoice.SYSTEM -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
-        ThemeChoice.LIGHT -> AppCompatDelegate.MODE_NIGHT_NO
-        ThemeChoice.DARK -> AppCompatDelegate.MODE_NIGHT_YES
-    },
-)
+/** The night mode of our activities. The widgets keep following the phone, like the rest of the home screen. */
+fun Settings.nightMode(now: Instant): Int = when (theme) {
+    ThemeChoice.SYSTEM -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+    ThemeChoice.LIGHT -> AppCompatDelegate.MODE_NIGHT_NO
+    ThemeChoice.DARK -> AppCompatDelegate.MODE_NIGHT_YES
+    ThemeChoice.SUN -> {
+        // In the far north the sun can set after midnight, so yesterday counts too.
+        val today = schedule.today(now)
+        val isDay = listOf(today, today.minusDays(1)).map(schedule::day)
+            .any { now >= it.instant(Prayer.SUNRISE) && now < it.instant(Prayer.MAGHRIB) }
+        if (isDay) AppCompatDelegate.MODE_NIGHT_NO else AppCompatDelegate.MODE_NIGHT_YES
+    }
+}
+
+/** For an activity before it is created, so that it need not be made anew at once. */
+fun Context.applyTheme() {
+    if (storageReady(this)) AppCompatDelegate.setDefaultNightMode(SettingsStore.get(this).flow.value.nightMode(Instant.now()))
+}
 
 /** Alarms, boot, clock and locale changes all lead to the same idempotent [refresh]. */
 class EventReceiver : BroadcastReceiver() {

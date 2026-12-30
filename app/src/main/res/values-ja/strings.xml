@@ -130,6 +130,7 @@
     <string name="imsak">イムサーク</string>
     <string name="zone_changed">スマートフォンのタイムゾーンが変わりました。移動した場合は、正しい時刻のために位置情報を更新してください。</string>
     <string name="theme">テーマ</string>
+    <string name="theme_sun">昼はライト、夜はダーク</string>
     <string name="theme_light">ライト</string>
     <string name="theme_dark">ダーク</string>
     <string name="sky">空の背景</string>

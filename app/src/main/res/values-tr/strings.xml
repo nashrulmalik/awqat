@@ -130,6 +130,7 @@
     <string name="imsak">İmsak (10 dk önce)</string>
     <string name="zone_changed">Telefonun saat dilimi değişti. Başka bir yere gittiyseniz vakitlerin doğru olması için konumu güncelleyin.</string>
     <string name="theme">Tema</string>
+    <string name="theme_sun">Gündüz açık, gece koyu</string>
     <string name="theme_light">Açık</string>
     <string name="theme_dark">Koyu</string>
     <string name="sky">Gökyüzü arka planı</string>

@@ -130,6 +130,7 @@
     <string name="imsak">ইমসাক</string>
     <string name="zone_changed">ফোনের টাইম জোন বদলেছে। আপনি অন্য জায়গায় গেলে সঠিক সময়ের জন্য অবস্থান আপডেট করুন।</string>
     <string name="theme">থিম</string>
+    <string name="theme_sun">দিনে হালকা, রাতে গাঢ়</string>
     <string name="theme_light">হালকা</string>
     <string name="theme_dark">গাঢ়</string>
     <string name="sky">আকাশের পটভূমি</string>

@@ -130,6 +130,7 @@
     <string name="imsak">Imsak</string>
     <string name="zone_changed">Zon waktu telefon telah berubah. Jika anda berpindah tempat, kemas kini lokasi supaya waktunya tepat.</string>
     <string name="theme">Tema</string>
+    <string name="theme_sun">Siang cerah, malam gelap</string>
     <string name="theme_light">Cerah</string>
     <string name="theme_dark">Gelap</string>
     <string name="sky">Latar langit</string>

@@ -131,6 +131,7 @@
     <string name="imsak">Imsak</string>
     <string name="zone_changed">The phone\'s time zone has changed. If you have moved, update your location so that the times are right.</string>
     <string name="theme">Theme</string>
+    <string name="theme_sun">Light by day, dark by night</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="sky">Sky background</string>

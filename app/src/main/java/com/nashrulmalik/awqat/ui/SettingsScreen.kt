@@ -86,7 +86,6 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.nashrulmalik.awqat.R
-import com.nashrulmalik.awqat.apply
 import com.nashrulmalik.awqat.canScheduleExact
 import com.nashrulmalik.awqat.core.Method
 import com.nashrulmalik.awqat.core.Prayer
@@ -310,10 +309,7 @@ fun SettingsScreen(settings: Settings, now: Instant, update: ((Settings) -> Sett
         Dialog.NICKNAME -> NicknameDialog(settings.nickname, close) { name -> update { it.copy(nickname = name) } }
         Dialog.THEME -> ChoiceDialog(
             R.string.theme, ThemeChoice.entries.map { it to stringResource(it.nameRes()) }, settings.theme, close,
-        ) { theme ->
-            update { it.copy(theme = theme) }
-            theme.apply()
-        }
+        ) { theme -> update { it.copy(theme = theme) } }
         Dialog.ADJUST -> AdjustDialog(settings, formats, close, update)
         Dialog.LANGUAGE -> {
             val current = AppCompatDelegate.getApplicationLocales()[0]?.let { l -> LANGUAGES.firstOrNull { matches(it, l) } }
@@ -351,6 +347,7 @@ private fun NicknameDialog(current: String, close: () -> Unit, onSave: (String) 
 
 private fun ThemeChoice.nameRes() = when (this) {
     ThemeChoice.SYSTEM -> R.string.system_default
+    ThemeChoice.SUN -> R.string.theme_sun
     ThemeChoice.LIGHT -> R.string.theme_light
     ThemeChoice.DARK -> R.string.theme_dark
 }

@@ -43,6 +43,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.nashrulmalik.awqat.applyTheme
 import com.nashrulmalik.awqat.EventReceiver
 import com.nashrulmalik.awqat.R
 import com.nashrulmalik.awqat.core.PrayerAlarm
@@ -55,6 +56,7 @@ import java.time.Instant
 /** The ringing alarm, also over the lock screen. */
 class AlarmActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        applyTheme()
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setShowWhenLocked(true)

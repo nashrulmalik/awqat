@@ -6,6 +6,7 @@ import android.content.Context
 import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -29,6 +30,7 @@ import androidx.compose.material3.WideNavigationRail
 import androidx.compose.material3.WideNavigationRailDefaults
 import androidx.compose.material3.WideNavigationRailItem
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -52,6 +54,7 @@ import com.nashrulmalik.awqat.core.Prayer
 import com.nashrulmalik.awqat.core.PrayerAlarm
 import com.nashrulmalik.awqat.data.Settings
 import com.nashrulmalik.awqat.data.SettingsStore
+import com.nashrulmalik.awqat.nightMode
 import com.nashrulmalik.awqat.notice.PinNotice
 import com.nashrulmalik.awqat.notice.PrayerNotice
 import com.nashrulmalik.awqat.refresh
@@ -83,6 +86,8 @@ fun AwqatRoot(
     val update: ((Settings) -> Settings) -> Unit = { change -> store.updateAndRefresh(context, change) }
     BackHandler(enabled = tab != Tab.TODAY) { tab = Tab.TODAY }
     val rail = windowSize().isLarge && editing == null
+    val nightMode = remember(settings, now) { settings.nightMode(now) }
+    LaunchedEffect(nightMode) { AppCompatDelegate.setDefaultNightMode(nightMode) }
     val phase = if (settings.sky) remember(settings, now) { Sky.at(now, settings.schedule) } else null
     SkyTheme(phase) {
         if (locating) LocationDialog({ locating = false }, update)

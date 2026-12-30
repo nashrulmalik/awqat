@@ -130,6 +130,7 @@
     <string name="imsak">امساک</string>
     <string name="zone_changed">منطقهٔ زمانی گوشی تغییر کرده است. اگر جابه‌جا شده‌اید، مکان را به‌روز کنید تا وقت‌ها درست باشند.</string>
     <string name="theme">پوسته</string>
+    <string name="theme_sun">روز روشن، شب تیره</string>
     <string name="theme_light">روشن</string>
     <string name="theme_dark">تیره</string>
     <string name="sky">پس‌زمینهٔ آسمان</string>

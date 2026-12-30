@@ -22,7 +22,8 @@ import java.util.TimeZone
 
 enum class SilentMode { VIBRATE, SILENT }
 
-enum class ThemeChoice { SYSTEM, LIGHT, DARK }
+/** [SUN] is light from sunrise until Maghrib, and dark in the night. */
+enum class ThemeChoice { SYSTEM, SUN, LIGHT, DARK }
 
 /** The background of the widgets. */
 enum class WidgetStyle { SOLID, SEMI, CLEAR }

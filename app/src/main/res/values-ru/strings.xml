@@ -130,6 +130,7 @@
     <string name="imsak">Имсак</string>
     <string name="zone_changed">Часовой пояс телефона изменился. Если вы переехали, обновите местоположение, чтобы время было верным.</string>
     <string name="theme">Тема</string>
+    <string name="theme_sun">Днём светлая, ночью тёмная</string>
     <string name="theme_light">Светлая</string>
     <string name="theme_dark">Тёмная</string>
     <string name="sky">Фон с небом</string>

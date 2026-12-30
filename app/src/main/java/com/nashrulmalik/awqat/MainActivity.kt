@@ -13,6 +13,7 @@ import com.nashrulmalik.awqat.ui.AwqatTheme
 // AppCompatActivity, because it applies the in-app language below Android 13.
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        applyTheme()
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContent { AwqatTheme { AwqatRoot() } }

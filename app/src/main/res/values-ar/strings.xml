@@ -60,7 +60,7 @@
     <string name="perm_notif">اسمح بالإشعارات لتعرف متى يكون الهاتف مكتومًا.</string>
     <string name="allow">سماح</string>
     <string name="language">اللغة</string>
-    <string name="system_default">لغة النظام</string>
+    <string name="system_default">الافتراضي للنظام</string>
     <string name="add_widget">إضافة الأداة إلى الشاشة الرئيسية</string>
     <string name="notif_channel">حالة الكتم التلقائي</string>
     <string name="silenced_title">الهاتف مكتوم: %s</string>
@@ -130,6 +130,7 @@
     <string name="imsak">الإمساك</string>
     <string name="zone_changed">تغيرت المنطقة الزمنية للهاتف. إذا انتقلت إلى مكان آخر فحدّث الموقع لتكون الأوقات صحيحة.</string>
     <string name="theme">المظهر</string>
+    <string name="theme_sun">فاتح نهارًا وداكن ليلًا</string>
     <string name="theme_light">فاتح</string>
     <string name="theme_dark">داكن</string>
     <string name="sky">خلفية السماء</string>

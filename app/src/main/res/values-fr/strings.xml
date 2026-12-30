@@ -60,7 +60,7 @@
     <string name="perm_notif">Autorisez les notifications pour savoir quand le téléphone est en silencieux.</string>
     <string name="allow">Autoriser</string>
     <string name="language">Langue</string>
-    <string name="system_default">Langue du système</string>
+    <string name="system_default">Par défaut du système</string>
     <string name="add_widget">Ajouter le widget à l\'écran d\'accueil</string>
     <string name="notif_channel">État du silence automatique</string>
     <string name="silenced_title">En silencieux pour %s</string>
@@ -130,6 +130,7 @@
     <string name="imsak">Imsak</string>
     <string name="zone_changed">Le fuseau horaire du téléphone a changé. Si vous avez voyagé, mettez à jour la position pour avoir les bons horaires.</string>
     <string name="theme">Thème</string>
+    <string name="theme_sun">Clair le jour, sombre la nuit</string>
     <string name="theme_light">Clair</string>
     <string name="theme_dark">Sombre</string>
     <string name="sky">Fond ciel</string>

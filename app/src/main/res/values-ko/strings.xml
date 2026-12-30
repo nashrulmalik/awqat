@@ -130,6 +130,7 @@
     <string name="imsak">임삭</string>
     <string name="zone_changed">휴대전화의 시간대가 바뀌었습니다. 이동했다면 시간이 정확하도록 위치를 업데이트하세요.</string>
     <string name="theme">테마</string>
+    <string name="theme_sun">낮에는 라이트, 밤에는 다크</string>
     <string name="theme_light">라이트</string>
     <string name="theme_dark">다크</string>
     <string name="sky">하늘 배경</string>
