@@ -1,6 +1,7 @@
 package com.nashrulmalik.awqat
 
 import android.app.Application
+import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.activity.compose.setContent
@@ -16,6 +17,7 @@ import com.nashrulmalik.awqat.core.Prayer
 import com.nashrulmalik.awqat.data.Places
 import com.nashrulmalik.awqat.data.Settings
 import com.nashrulmalik.awqat.data.SettingsStore
+import com.nashrulmalik.awqat.data.preferences
 import com.nashrulmalik.awqat.ui.AwqatRoot
 import com.nashrulmalik.awqat.ui.AwqatTheme
 import com.nashrulmalik.awqat.ui.Sky
@@ -35,7 +37,7 @@ import java.io.File
 import java.time.Instant
 import java.time.LocalDate
 
-/** The sky behind the pages, which the user can turn on. */
+/** The sky behind the pages, which the user can turn off. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [36], qualifiers = "in-w392dp-h850dp-port-xhdpi")
@@ -116,16 +118,25 @@ class SkyTest {
     }
 
     @Test
-    fun plainUntilTurnedOn() {
-        assertFalse(Settings(Places.all.first(), placeIsGuess = false).sky)
-        settings(sky = false)
-        val now = at(Prayer.MAGHRIB, 15)
-        val plain = show("off", now, Tab.SETTINGS)
-        assertEquals(plain.getPixel(5, 5), plain.getPixel(5, 600))
+    fun plainOnceTurnedOff() {
+        assertTrue(Settings(Places.all.first(), placeIsGuess = false).sky)
+        settings()
+        val sky = show("on", at(Prayer.MAGHRIB, 15), Tab.SETTINGS)
+        assertTrue(sky.getPixel(5, 5) != sky.getPixel(5, 900))
         compose.onNode(hasText("Latar langit")).performScrollTo().performClick()
         compose.waitForIdle()
-        assertTrue(SettingsStore.get(context).flow.value.sky)
-        val on = draw("on")
-        assertTrue(on.getPixel(5, 5) != plain.getPixel(5, 5))
+        assertFalse(SettingsStore.get(context).flow.value.sky)
+        val plain = draw("off")
+        assertEquals(plain.getPixel(5, 5), plain.getPixel(5, 900))
+    }
+
+    /** Also for those who had 2.38, which saved that it was off with any other setting. */
+    @Test
+    fun onAfterAnUpdateAndRemembered() {
+        fun stored() = SettingsStore::class.java.getDeclaredConstructor(Context::class.java).apply { isAccessible = true }.newInstance(context)
+        context.preferences("settings").edit().remove("skyOn").putBoolean("sky", false).commit()
+        assertTrue(stored().flow.value.sky)
+        stored().update { it.copy(sky = false) }
+        assertFalse(stored().flow.value.sky)
     }
 }
