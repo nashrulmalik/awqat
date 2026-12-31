@@ -125,7 +125,7 @@ fun refresh(context: Context, now: Instant = Instant.now(), foreground: Boolean 
     // The others also tell the minutes in words, which only a new drawing can change.
     val next = when {
         RingWidget.isPlaced(app) || SunWidget.isPlaced(app) || DialWidget.isPlaced(app) -> RingWidget.nextChange(now)
-        else -> PrayerWidget.nextChange(app, settings, now)
+        else -> listOfNotNull(PrayerWidget.nextChange(app, settings, now), CardWidget.nextChange(app, settings, now)).minOrNull()
     }
     schedule(app, EventReceiver.ACTION_WIDGET, next, wake = false)
     PrayerWidget.update(app, now)

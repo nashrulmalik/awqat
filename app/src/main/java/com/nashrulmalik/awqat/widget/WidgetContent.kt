@@ -175,9 +175,8 @@ internal fun RemoteViews.openApp(context: Context, id: Int) = setOnClickPendingI
     id, PendingIntent.getActivity(context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE),
 )
 
-/** The ring's bitmap, in pixels: enough for a row on a sharp screen. Its stroke is a twelfth of it. */
+/** The ring's bitmap, in pixels: enough for a row on a sharp screen. */
 private const val PIXELS = 336
-private const val STROKE = PIXELS / 12f
 
 /** The units beside the numbers in the ring are this much smaller. */
 internal const val UNIT = 0.62f
@@ -196,20 +195,20 @@ private const val TURN = 3600f
  * The whole ring behind, and on it the part that is left: whole too until the last hour, which it then counts down.
  * The layout colours them, so that they follow the theme.
  */
-internal fun rings(until: Instant, now: Instant): Pair<Bitmap, Bitmap> {
+internal fun rings(until: Instant, now: Instant, pixels: Int = PIXELS, stroke: Float = pixels / 12f): Pair<Bitmap, Bitmap> {
     val left = 360 * (Duration.between(now, until).seconds / TURN).coerceAtMost(1f)
-    fun arc(start: Float, sweep: Float) = createBitmap(PIXELS, PIXELS, Bitmap.Config.ALPHA_8).also {
+    fun arc(start: Float, sweep: Float) = createBitmap(pixels, pixels, Bitmap.Config.ALPHA_8).also {
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
-            strokeWidth = STROKE
+            strokeWidth = stroke
             strokeCap = Paint.Cap.ROUND
         }
-        val edge = STROKE / 2
-        Canvas(it).drawArc(edge, edge, PIXELS - edge, PIXELS - edge, start - 90, sweep, false, paint)
+        val edge = stroke / 2
+        Canvas(it).drawArc(edge, edge, pixels - edge, pixels - edge, start - 90, sweep, false, paint)
     }
     if (left == 360f) return arc(0f, 360f).let { it to it }
     // The round ends stick out by half a stroke each, so the arc itself is shorter. It ends at the top.
-    val end = Math.toDegrees(STROKE / (PIXELS - STROKE).toDouble()).toFloat()
+    val end = Math.toDegrees(stroke / (pixels - stroke).toDouble()).toFloat()
     val sweep = (left - 2 * end).coerceAtLeast(0.1f)
     return arc(0f, 360f) to arc(360 - end - sweep, sweep)
 }

@@ -3,7 +3,6 @@ package com.nashrulmalik.awqat.widget
 import android.app.WallpaperColors
 import android.app.WallpaperManager
 import android.content.Context
-import android.content.res.ColorStateList
 import android.graphics.Color
 import android.os.Build
 import android.widget.RemoteViews
@@ -18,26 +17,19 @@ internal class WidgetLook(private val style: WidgetStyle, private val lightWallp
 
     fun layout(normal: Int, clear: Int) = if (style == WidgetStyle.CLEAR && !lightWallpaper) clear else normal
 
-    fun setBackground(views: RemoteViews, solid: Int, semi: Int, light: Int, dark: Int) {
+    fun setBackground(views: RemoteViews, solid: Int, semi: Int, light: Int, dark: Int, id: Int = android.R.id.background) {
         val background = when (style) {
             WidgetStyle.SOLID -> solid
             WidgetStyle.SEMI -> semi
             WidgetStyle.CLEAR -> if (lightWallpaper) dark else light
         }
-        views.setInt(android.R.id.background, "setBackgroundResource", background)
+        views.setInt(id, "setBackgroundResource", background)
     }
 
     fun colour(views: RemoteViews, texts: List<Int>, images: List<Int> = emptyList()) {
         if (!dark) return
         for (id in texts) views.setTextColor(id, DARK)
         for (id in images) views.setInt(id, "setColorFilter", DARK)
-    }
-
-    /** Only a light wallpaper asks for this, which is not known before Android 12. */
-    fun colourBar(views: RemoteViews, id: Int) {
-        if (!dark || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
-        views.setColorStateList(id, "setProgressTintList", ColorStateList.valueOf(DARK))
-        views.setColorStateList(id, "setProgressBackgroundTintList", ColorStateList.valueOf(DARK and 0xFFFFFF or (0x40 shl 24)))
     }
 
     private companion object {

@@ -50,6 +50,8 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.createBitmap
+import androidx.core.graphics.get
 import androidx.core.view.isVisible
 import androidx.test.core.app.ActivityScenario
 import com.nashrulmalik.awqat.alarm.RingingScreen
@@ -1194,6 +1196,10 @@ class ScreenshotTest {
         val footer = view.findViewById<ViewGroup>(R.id.footer)
         val last = footer.getChildAt(footer.childCount - 1)
         assertTrue(name, last.left >= footer.paddingLeft && last.right <= footer.width - footer.paddingRight)
+        assertEquals(name, view.height, footer.bottom)
+        for (i in 0 until footer.childCount) footer.getChildAt(i).takeIf { it.isVisible && it.id != R.id.space }?.let {
+            assertEquals("$name $i", footer.height / 2f, (it.top + it.bottom) / 2f, 1f)
+        }
         return view
     }
 
@@ -1201,9 +1207,9 @@ class ScreenshotTest {
     fun cardShowsAllInOneBox() {
         val view = card("day")
         fun text(id: Int) = view.findViewById<TextView>(id).text.toString()
-        assertEquals(listOf("Yogyakarta", "· Jum, 8 Jan", "Menuju Jumat"), listOf(R.id.place, R.id.date, R.id.target).map(::text))
+        assertEquals(listOf("Yogyakarta", "• Jum, 8 Jan", "Menuju Jumat"), listOf(R.id.place, R.id.date, R.id.target).map(::text))
         assertEquals("14800", text(R.id.countdown).filter(Char::isDigit))
-        assertTrue(view.findViewById<View>(R.id.remaining).isShownIn())
+        assertFalse(view.findViewById<View>(R.id.ring).isShownIn())
         assertEquals("Menuju Terbit", card("fajr", hour = 4, minute = 30).findViewById<TextView>(R.id.target).text.toString())
         card("night", hour = 22)
         card("noon", hour = 12, minute = 30)
@@ -1215,7 +1221,8 @@ class ScreenshotTest {
 
     @Test
     fun cardInOtherSizes() {
-        assertFalse(card("low", h = 55f, least = 8f).findViewById<View>(R.id.remaining).isShownIn())
+        card("low", h = 55f, least = 8f)
+        card("low_hour", h = 55f, hour = 11, minute = 20, least = 8f)
         card("lowest", h = 48f, least = 7f)
         card("smallest", w = 180f, h = 48f, least = 5f)
         card("smallest_fajr", w = 180f, h = 48f, hour = 4, minute = 30, least = 5f)
@@ -1224,7 +1231,29 @@ class ScreenshotTest {
         card("tablet", w = 700f, h = 200f)
     }
 
-    @Test @Config(qualifiers = "in-night-xhdpi") fun cardAtNight() { card("dark") }
+    /** The ring comes with the last hour and then tells the minutes, like the part of a clock's face before the twelve. */
+    @Test
+    fun cardShowsARingInTheLastHour() {
+        fun ring(name: String, hour: Int, minute: Int) = card(name, hour = hour, minute = minute).findViewById<View>(R.id.ring)
+        assertFalse(ring("hour_61", 10, 47).isShownIn())
+        assertTrue(ring("hour_60", 10, 48).isShownIn())
+        for (left in listOf(45, 30, 15, 5)) {
+            val image = ring("hour_$left", 11, 48 - left).findViewById<ImageView>(R.id.ring_left)
+            assertEquals(image.width, image.height)
+            val picture = createBitmap(image.width, image.height).also { image.draw(Canvas(it)) }
+            val middle = image.width / 2
+            val edge = image.width / 10
+            // At a quarter past, half past and a quarter to, but only where some of the time is left.
+            val right = Color.alpha(picture[image.width - 1 - edge, middle - edge * 2]) > 100
+            val leftSide = Color.alpha(picture[edge, middle - edge * 2]) > 100
+            assertEquals("$left", listOf(left > 45, left >= 15), listOf(right, leftSide))
+        }
+        card("hour_semi", hour = 11, minute = 20, style = WidgetStyle.SEMI)
+        card("hour_clear", hour = 11, minute = 20, style = WidgetStyle.CLEAR)
+        card("hour_clear_light", hour = 11, minute = 20, style = WidgetStyle.CLEAR, light = true)
+    }
+
+    @Test @Config(qualifiers = "in-night-xhdpi") fun cardAtNight() { card("dark"); card("hour_dark", hour = 11, minute = 20) }
     @Test @Config(qualifiers = "ar-ldrtl-night-xhdpi") fun cardInArabic() { card("ar"); card("ar_fajr", hour = 4, minute = 30) }
     @Test @Config(sdk = [29]) fun cardOnAndroid10() { card("29"); card("29_clear", style = WidgetStyle.CLEAR) }
 
@@ -1252,7 +1281,8 @@ class ScreenshotTest {
         val dhuhr = s.schedule.day(LocalDate.of(2027, 1, 7)).instant(Prayer.DHUHR)
         val shadow = shadowOf(AppWidgetManager.getInstance(context))
         val id = shadow.createWidget(CardWidget::class.java, R.layout.card)
-        assertEquals(PrayerWidget.nextChange(s, dhuhr.minusSeconds(100)), PrayerWidget.nextChange(context, s, dhuhr.minusSeconds(100)))
+        fun next(before: Long) = Duration.between(CardWidget.nextChange(context, s, dhuhr.minusSeconds(before)), dhuhr).seconds
+        assertEquals(listOf(3600L, 3540L, 60L, 0L), listOf(3 * 3600L, 3600L, 100L, 1L).map(::next))
         fun target() = shadow.getViewFor(id).findViewById<TextView>(R.id.target).text.toString()
         refresh(context, dhuhr.minusSeconds(130))
         assertEquals("Menuju Dzuhur", target())

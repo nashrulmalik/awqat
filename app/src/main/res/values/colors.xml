@@ -8,4 +8,5 @@
     <color name="widget_name">#43524C</color>
     <color name="widget_time">#171D1A</color>
     <color name="widget_sun">#F59E0B</color>
+    <color name="card_lower">#CFE0D6</color>
 </resources>

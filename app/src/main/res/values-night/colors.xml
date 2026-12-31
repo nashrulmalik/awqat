@@ -7,4 +7,5 @@
     <color name="widget_name">#BFC9C3</color>
     <color name="widget_time">#DEE4DF</color>
     <color name="widget_sun">#FFD36E</color>
+    <color name="card_lower">#0C110F</color>
 </resources>

@@ -56,10 +56,10 @@ class PrayerWidget : AwqatWidget() {
 
         fun isPlaced(context: Context) = widgetIds(context, PrayerWidget::class.java).isNotEmpty()
 
-        /** When the first of the widgets with a bar needs redrawing; null if none is placed. */
+        /** When the first of the widgets needs redrawing; null if none is placed. */
         fun nextChange(context: Context, settings: Settings, now: Instant): Instant? {
             val edited = WidgetOptionsStore(context)
-            return (widgetIds(context, PrayerWidget::class.java) + widgetIds(context, CardWidget::class.java))
+            return widgetIds(context, PrayerWidget::class.java)
                 .map { edited[it]?.dhuha ?: settings.widgetDhuha }.distinct().minOfOrNull { nextChange(settings, now, it) }
         }
 

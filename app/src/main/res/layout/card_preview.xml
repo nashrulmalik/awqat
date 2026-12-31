@@ -77,18 +77,13 @@
         </LinearLayout>
     </LinearLayout>
 
-    <ProgressBar
-        android:id="@+id/remaining"
-        style="@style/CardBar"
-        android:progress="640" />
-
     <LinearLayout style="@style/CardFooter">
 
         <TextView
             style="@style/RingLabel"
             android:layout_width="0dp"
             android:layout_weight="1"
-            android:text="Yogyakarta · 12/26" />
+            android:text="Yogyakarta • 12/26" />
 
         <TextView
             style="@style/RingLeft"
