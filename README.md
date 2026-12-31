@@ -38,7 +38,7 @@ No ads, accounts or servers.
 - **Large countdown widget** (4×2): a large ring that shrinks during the last hour, beside a short list of the five times.
 - **Edit each widget**: touch and hold it, then tap the pencil, to choose its background, the extra times, and whether it shows the place and date and the countdown.
 - **Tablets and foldables**: navigation at the side, and two panes when the window is wide enough.
-- **Sky background**: a sky with a mosque, whose colours change with the prayer times throughout the app. It can be turned off in the settings.
+- **Sky background**: a sky with a mosque that changes from dawn to night, with colours throughout the app to match. It can be turned off in the settings.
 - **Auto silent** when a prayer starts, or at the pinned time, with the sound restored afterwards.
 - **21 languages**, including right-to-left layouts.
 

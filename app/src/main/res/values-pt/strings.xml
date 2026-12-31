@@ -124,6 +124,7 @@
     <string name="toggles_hint">Toque em um ícone para ativar ou desativar em cada oração.</string>
     <string name="home_toggles">Botões na página Hoje</string>
     <string name="home_toggles_desc">Notificação e silêncio de cada oração. Se desativado, os botões ficam aqui.</string>
+    <string name="time_now">Agora: %s</string>
     <string name="starts_in">Começa em</string>
     <string name="alarm_time">Momento</string>
     <string name="night_middle">Meio da noite</string>

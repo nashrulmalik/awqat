@@ -114,26 +114,32 @@ fun TodayScreen(
         }
         Panes(panes, {
             val sky = if (settings.sky) remember(schedule, now) { Sky.at(now, schedule) } else null
-            val skyColors = sky?.colors()
+            val late = remember(schedule, now) { Sky.late(now, schedule) }
+            val skyColors = sky?.colors(late)
             val content = skyColors?.content ?: MaterialTheme.colorScheme.onPrimaryContainer
             val accent = skyColors?.content ?: MaterialTheme.colorScheme.primary
             Surface(
                 color = MaterialTheme.colorScheme.primaryContainer, contentColor = content,
                 shape = MaterialTheme.shapes.extraLargeIncreased,
             ) {
-                val picture = if (sky == null) Modifier else Modifier.skyCard(sky, skyColors!!, remember(schedule, now) { sunHeight(now, schedule) })
+                val picture = if (sky == null) Modifier else Modifier.skyCard(sky, skyColors!!, remember(schedule, now) { sunHeight(now, schedule) }, late)
                 Column(picture.fillMaxWidth().padding(horizontal = 24.dp, vertical = 18.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Column(Modifier.weight(1f)) {
-                            Text(
-                                stringResource(nextName), fontWeight = FontWeight.Medium,
-                                style = MaterialTheme.typography.headlineMediumEmphasized,
-                            )
-                            Text(
-                                formats.time(next.until.atZone(zone).toLocalTime()),
-                                style = MaterialTheme.typography.displayMediumEmphasized,
-                                maxLines = 1,
-                            )
+                        Column(Modifier.weight(1f), Arrangement.spacedBy(4.dp)) {
+                            // What the sky shows is the present, not the prayer to come.
+                            remember(schedule, now) { Sky.prayerNow(now, schedule, settings.showDhuha) }?.let {
+                                Text(stringResource(R.string.time_now, stringResource(it)), style = MaterialTheme.typography.titleMedium)
+                            }
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                Text(
+                                    stringResource(nextName), Modifier.alignByBaseline(), fontWeight = FontWeight.Medium,
+                                    style = with(MaterialTheme.typography) { if (sky == null) headlineMediumEmphasized else headlineLargeEmphasized },
+                                )
+                                Text(
+                                    formats.time(next.until.atZone(zone).toLocalTime()), Modifier.alignByBaseline(),
+                                    style = MaterialTheme.typography.displayMediumEmphasized, maxLines = 1,
+                                )
+                            }
                         }
                         // The sky has a mosque of its own.
                         if (sky == null) {

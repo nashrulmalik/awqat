@@ -124,6 +124,7 @@
     <string name="toggles_hint">Ketuk ikon untuk mengatur tiap waktu sholat.</string>
     <string name="home_toggles">Tombol di halaman Hari ini</string>
     <string name="home_toggles_desc">Notifikasi dan senyap tiap waktu sholat. Kalau dimatikan, tombolnya pindah ke sini.</string>
+    <string name="time_now">Sekarang waktu %s</string>
     <string name="starts_in">Tiba dalam</string>
     <string name="alarm_time">Waktu</string>
     <string name="night_middle">Pertengahan malam</string>

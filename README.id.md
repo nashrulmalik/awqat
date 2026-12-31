@@ -35,7 +35,7 @@ Tanpa iklan, akun, atau server.
 - **Widget hitung mundur besar** (4×2): lingkaran besar yang menyusut selama satu jam terakhir, di samping daftar ringkas lima waktu.
 - **Edit tiap widget**: tahan widgetnya, lalu ketuk ikon pensil, untuk memilih latar, waktu tambahan, serta tampil tidaknya lokasi, tanggal, dan hitung mundur.
 - **Tablet dan foldable**: menu di samping, dan dua kolom kalau layarnya cukup lebar.
-- **Latar langit**: langit dengan siluet masjid, dan warna seluruh aplikasi berganti mengikuti waktu sholat. Bisa dimatikan dari setelan.
+- **Latar langit**: langit dengan siluet masjid yang berubah dari fajar sampai malam, dan warna seluruh aplikasi ikut berganti. Bisa dimatikan dari setelan.
 - **Senyap otomatis** saat masuk waktu, atau pada jam yang disematkan, lalu suara dikembalikan.
 - **21 bahasa**, termasuk tata letak kanan ke kiri.
 

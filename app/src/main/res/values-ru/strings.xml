@@ -124,6 +124,7 @@
     <string name="toggles_hint">Нажмите на значок, чтобы включить или выключить его для каждой молитвы.</string>
     <string name="home_toggles">Кнопки на странице «Сегодня»</string>
     <string name="home_toggles_desc">Уведомление и беззвучный режим для каждой молитвы. Если выключить, кнопки будут здесь.</string>
+    <string name="time_now">Сейчас: %s</string>
     <string name="starts_in">Начнётся через</string>
     <string name="alarm_time">Время</string>
     <string name="night_middle">Середина ночи</string>

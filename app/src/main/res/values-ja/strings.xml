@@ -124,6 +124,7 @@
     <string name="toggles_hint">アイコンをタップすると礼拝ごとにオン・オフできます。</string>
     <string name="home_toggles">「今日」のページにボタンを表示</string>
     <string name="home_toggles_desc">礼拝ごとの通知と消音。オフにすると、ボタンはここに表示されます。</string>
+    <string name="time_now">現在：%s</string>
     <string name="starts_in">開始まで</string>
     <string name="alarm_time">時刻</string>
     <string name="night_middle">夜の半ば</string>

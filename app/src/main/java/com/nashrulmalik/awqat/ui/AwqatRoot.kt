@@ -92,7 +92,7 @@ fun AwqatRoot(
     SkyTheme(phase) {
         if (locating) LocationDialog({ locating = false }, update)
         val background = MaterialTheme.colorScheme.background
-        val sky = phase?.colors()
+        val sky = phase?.colors(remember(settings, now) { Sky.late(now, settings.schedule) })
         Row(if (sky == null) Modifier else Modifier.skyPage(sky, background)) {
             val container = if (sky == null) background else Color.Transparent
             if (rail) NavigationAtSide(tab, container) { tab = it }
