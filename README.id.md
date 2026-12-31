@@ -18,7 +18,7 @@ Tanpa iklan, akun, atau server.
 
 <p align="center"><img src="play/graphics/readme-widget.png" width="60%" alt="Widget 4×1 dengan lima waktu sholat dan bar hitung mundur"></p>
 
-> **Status:** sedang disiapkan untuk pengujian tertutup di Google Play. Cocokkan waktunya dengan jadwal resmi atau masjid setempat.
+> **Status:** sedang dalam pengujian tertutup di Google Play. Cocokkan waktunya dengan jadwal resmi atau masjid setempat.
 
 ## Fitur
 

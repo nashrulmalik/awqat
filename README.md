@@ -18,7 +18,7 @@ No ads, accounts or servers.
 
 <p align="center"><img src="play/graphics/readme-widget-en.png" width="60%" alt="4×1 widget with the five prayer times and a countdown bar"></p>
 
-> **Status:** being prepared for closed testing on Google Play. Check the times against your official timetable or local mosque.
+> **Status:** in closed testing on Google Play. Check the times against your official timetable or local mosque.
 
 ## Features
 
