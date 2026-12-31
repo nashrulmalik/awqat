@@ -23,8 +23,8 @@ android {
         // Do not raise to 37 without re-testing vibrate mode: Android 17 then ignores setRingerMode()
         // from a foreground service that was started by an alarm.
         targetSdk = 36
-        versionCode = 86
-        versionName = "2.50"
+        versionCode = 87
+        versionName = "2.51"
     }
 
     signingConfigs {

@@ -158,6 +158,8 @@
     <string name="sun_desc">오늘 태양의 움직임과 다섯 번의 예배 시간</string>
     <string name="dial">큰 카운트다운</string>
     <string name="dial_desc">큰 원형 카운트다운과 다섯 번의 예배 시간</string>
+    <string name="card">예배 시간 카드</string>
+    <string name="card_desc">다섯 예배 시간, 위치, 카운트다운을 한 카드에</string>
     <string name="widget_edit">위젯 수정</string>
     <string name="widget_edit_desc">변경사항은 이 위젯에만 적용됩니다.</string>
     <string name="widget_place">위치와 날짜</string>

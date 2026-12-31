@@ -158,6 +158,8 @@
     <string name="sun_desc">آج سورج کا سفر، پانچ نمازوں کے اوقات کے ساتھ</string>
     <string name="dial">بڑی الٹی گنتی</string>
     <string name="dial_desc">پانچ نمازوں کے اوقات کے ساتھ بڑی گول الٹی گنتی</string>
+    <string name="card">نمازوں کا کارڈ</string>
+    <string name="card_desc">پانچ نمازوں کے اوقات، جگہ اور الٹی گنتی ایک کارڈ میں</string>
     <string name="widget_edit">ویجیٹ میں ترمیم کریں</string>
     <string name="widget_edit_desc">تبدیلیاں صرف اس ویجیٹ پر لاگو ہوں گی۔</string>
     <string name="widget_place">مقام اور تاریخ</string>

@@ -158,6 +158,8 @@
     <string name="sun_desc">今天太阳的轨迹与五次礼拜时间</string>
     <string name="dial">大倒计时</string>
     <string name="dial_desc">大环形倒计时与五次礼拜时间</string>
+    <string name="card">礼拜时间卡片</string>
+    <string name="card_desc">五次礼拜时间、地点与倒计时，集中在一张卡片</string>
     <string name="widget_edit">编辑小组件</string>
     <string name="widget_edit_desc">更改仅应用于此小组件。</string>
     <string name="widget_place">位置和日期</string>

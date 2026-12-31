@@ -158,6 +158,8 @@
     <string name="sun_desc">Der Lauf der Sonne heute mit den fünf Gebetszeiten</string>
     <string name="dial">Großer Countdown</string>
     <string name="dial_desc">Ein großer Countdown-Ring neben den fünf Gebetszeiten</string>
+    <string name="card">Gebetszeiten-Karte</string>
+    <string name="card_desc">Die fünf Gebetszeiten, Ort und Countdown in einer Karte</string>
     <string name="widget_edit">Widget bearbeiten</string>
     <string name="widget_edit_desc">Änderungen gelten nur für dieses Widget.</string>
     <string name="widget_place">Ort und Datum</string>

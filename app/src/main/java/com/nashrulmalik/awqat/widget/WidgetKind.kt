@@ -34,7 +34,8 @@ enum class WidgetKind(val provider: Class<out AwqatWidget>, @param:StringRes val
     TIMES(PrayerWidget::class.java, R.string.widget_desc, SizeF(340f, 90f)),
     RING(RingWidget::class.java, R.string.ring_desc, SizeF(340f, 90f)),
     SUN(SunWidget::class.java, R.string.sun_desc, SizeF(340f, 290f)),
-    DIAL(DialWidget::class.java, R.string.dial_desc, SizeF(340f, 190f));
+    DIAL(DialWidget::class.java, R.string.dial_desc, SizeF(340f, 190f)),
+    CARD(CardWidget::class.java, R.string.card_desc, SizeF(340f, 90f));
 
     /** The capsule shows one time only, and always counts down to sunrise. */
     val canShowSunrise get() = this != RING
@@ -53,6 +54,7 @@ enum class WidgetKind(val provider: Class<out AwqatWidget>, @param:StringRes val
         RING -> RingWidget.build(context, now, size, false, options)
         SUN -> SunWidget.build(context, now, size, false, options)
         DIAL -> DialWidget.build(context, now, size, false, options)
+        CARD -> CardWidget.build(context, now, size, false, options)
     }
 
     companion object {

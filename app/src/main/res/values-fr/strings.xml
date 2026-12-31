@@ -158,6 +158,8 @@
     <string name="sun_desc">La course du soleil aujourd\'hui, avec les cinq prières</string>
     <string name="dial">Grand compte à rebours</string>
     <string name="dial_desc">Un grand anneau de compte à rebours à côté des cinq prières</string>
+    <string name="card">Carte des prières</string>
+    <string name="card_desc">Les cinq prières, le lieu et le compte à rebours dans une carte</string>
     <string name="widget_edit">Modifier le widget</string>
     <string name="widget_edit_desc">Les modifications ne concernent que ce widget.</string>
     <string name="widget_place">Lieu et date</string>

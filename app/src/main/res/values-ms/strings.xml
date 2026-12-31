@@ -158,6 +158,8 @@
     <string name="sun_desc">Perjalanan matahari hari ini, dengan lima waktu solat</string>
     <string name="dial">Kiraan detik besar</string>
     <string name="dial_desc">Bulatan kiraan detik besar di sebelah lima waktu solat</string>
+    <string name="card">Kad waktu solat</string>
+    <string name="card_desc">Lima waktu solat, lokasi dan kiraan detik dalam satu kad</string>
     <string name="widget_edit">Edit widget</string>
     <string name="widget_edit_desc">Perubahan hanya untuk widget ini.</string>
     <string name="widget_place">Lokasi dan tarikh</string>

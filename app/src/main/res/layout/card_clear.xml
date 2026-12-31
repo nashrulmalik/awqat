@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This id with clipToOutline tells launchers that the widget rounds its own corners. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@android:id/background"
+    style="@style/CardBox"
+    android:clipToOutline="true"
+    tools:targetApi="31">
+
+    <LinearLayout
+        android:id="@+id/cells"
+        style="@style/CardCells" />
+
+    <ProgressBar
+        android:id="@+id/remaining"
+        style="@style/CardBar.Clear" />
+
+    <LinearLayout
+        android:id="@+id/footer"
+        style="@style/CardFooter">
+
+        <TextView
+            android:id="@+id/place"
+            style="@style/RingLabel.Clear"
+            android:layout_marginEnd="3dp" />
+
+        <TextView
+            android:id="@+id/date"
+            style="@style/RingLabel.Clear" />
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/target"
+            style="@style/RingLabel.Clear"
+            android:layout_marginEnd="4dp" />
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <Chronometer
+                android:id="@+id/countdown"
+                style="@style/RingLeft.Clear"
+                android:layout_gravity="end" />
+
+            <!-- Lies on the view above, to write its separators as colons: see WidgetContent.colons. -->
+            <TextView
+                android:id="@+id/colons"
+                style="@style/RingLeft.Clear"
+                android:layout_gravity="end"
+                android:importantForAccessibility="no"
+                android:shadowColor="@android:color/transparent" />
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

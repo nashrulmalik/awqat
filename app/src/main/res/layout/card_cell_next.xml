@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/CardCell.Next">
+
+    <TextView
+        android:id="@+id/name"
+        style="@style/DialText"
+        android:textColor="@color/widget_on_next" />
+
+    <TextView
+        android:id="@+id/time"
+        style="@style/DialText.Time"
+        android:textColor="@color/widget_on_next" />
+</LinearLayout>

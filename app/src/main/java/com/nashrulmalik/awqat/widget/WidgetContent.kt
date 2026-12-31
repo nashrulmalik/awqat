@@ -98,8 +98,14 @@ internal class WidgetContent(context: Context, now: Instant, options: WidgetOpti
         views.setTextViewText(R.id.colons, line)
     }
 
+    /** The part that is left, of 1000. */
+    val part = (remaining.seconds * 1000 / Duration.between(countdown.from, countdown.until).seconds).toInt()
+
     /** As wide as the minutes and seconds can be. */
     val widestSeconds = formats.number(0).repeat(4) + ":"
+
+    /** As wide as the hours, minutes and seconds that are left. */
+    val widestCountdown get() = if (lastHour) widestSeconds else formats.number(0).repeat(if (remaining.toHours() < 10) 5 else 6) + "::"
 
     /** The hours and the minutes that are left, without those that are zero. */
     val left = listOfNotNull(
@@ -117,6 +123,12 @@ internal class WidgetContent(context: Context, now: Instant, options: WidgetOpti
 
     /** The next one, or Fajr until a sunrise that is not shown. */
     val highlighted = cells.firstOrNull { it.at == countdown.until } ?: cells.first()
+
+    /** Says what the countdown leads to. In full, as there is room for it. */
+    val target: String = text.getString(
+        R.string.countdown_to,
+        cells.firstOrNull { it.at == countdown.until && it.at != day.instant(Prayer.SUNRISE) }?.name ?: text.getString(R.string.sunrise),
+    )
 
     private fun name(prayer: Prayer) =
         text.getString(if (schedule.isJumuah(prayer, day.date)) R.string.jumuah else prayer.nameRes())

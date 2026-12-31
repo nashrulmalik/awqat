@@ -75,6 +75,7 @@ import com.nashrulmalik.awqat.ui.QiblaContent
 import com.nashrulmalik.awqat.ui.Tab
 import com.nashrulmalik.awqat.ui.TodayScreen
 import com.nashrulmalik.awqat.ui.languagesByName
+import com.nashrulmalik.awqat.widget.CardWidget
 import com.nashrulmalik.awqat.widget.DialWidget
 import com.nashrulmalik.awqat.widget.PrayerWidget
 import com.nashrulmalik.awqat.widget.RingWidget
@@ -1165,6 +1166,100 @@ class ScreenshotTest {
         }
     }
 
+    /** Draws the card and checks that all its text fits. Only the place's name may be cut off. */
+    private fun card(
+        name: String, w: Float = 340f, h: Float = 90f, hour: Int = 10, minute: Int = 0, style: WidgetStyle = WidgetStyle.SOLID,
+        light: Boolean = false, extras: Boolean = false, least: Float = 9f, date: LocalDate = LocalDate.of(2027, 1, 8),
+    ): View {
+        settings()
+        val now = date.atTime(hour, minute).atZone(SettingsStore.get(context).flow.value.place.zone).toInstant()
+        val density = context.resources.displayMetrics.density
+        val parent = FrameLayout(compose.activity)
+        val view = CardWidget.build(context, now, SizeF(w, h), light, WidgetOptions(style, extras, extras)).apply(context, parent)
+        parent.addView(view)
+        parent.setBackgroundColor(if (light) 0xFFEBEBE6.toInt() else 0xFF5B7F95.toInt())
+        parent.measure(View.MeasureSpec.makeMeasureSpec((w * density).toInt(), View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec((h * density).toInt(), View.MeasureSpec.EXACTLY))
+        parent.layout(0, 0, parent.measuredWidth, parent.measuredHeight)
+        save("card_$name", draw(parent))
+        val cells = view.findViewById<ViewGroup>(R.id.cells)
+        for (t in view.texts().filter { it.isShownIn() }) {
+            val about = "$name ${t.text} ${t.textSize / density} ${t.layout.height} ${t.height}"
+            assertTrue(about, t.layout.height <= t.height && t.textSize / density >= least)
+            if (t.id != R.id.place) assertTrue(about, t.layout.getEllipsisCount(0) == 0 && t.layout.getLineWidth(0) <= t.width + 1)
+        }
+        for (i in 0 until cells.childCount) {
+            val cell = cells.getChildAt(i) as ViewGroup
+            assertTrue("$name $i", cell.getChildAt(0).top >= 0 && cell.getChildAt(1).bottom <= cell.height)
+        }
+        val footer = view.findViewById<ViewGroup>(R.id.footer)
+        val last = footer.getChildAt(footer.childCount - 1)
+        assertTrue(name, last.left >= footer.paddingLeft && last.right <= footer.width - footer.paddingRight)
+        return view
+    }
+
+    @Test
+    fun cardShowsAllInOneBox() {
+        val view = card("day")
+        fun text(id: Int) = view.findViewById<TextView>(id).text.toString()
+        assertEquals(listOf("Yogyakarta", "· Jum, 8 Jan", "Menuju Jumat"), listOf(R.id.place, R.id.date, R.id.target).map(::text))
+        assertEquals("14800", text(R.id.countdown).filter(Char::isDigit))
+        assertTrue(view.findViewById<View>(R.id.remaining).isShownIn())
+        assertEquals("Menuju Terbit", card("fajr", hour = 4, minute = 30).findViewById<TextView>(R.id.target).text.toString())
+        card("night", hour = 22)
+        card("noon", hour = 12, minute = 30)
+        card("extras", extras = true)
+        card("semi", style = WidgetStyle.SEMI)
+        card("clear", style = WidgetStyle.CLEAR)
+        card("clear_light", style = WidgetStyle.CLEAR, light = true)
+    }
+
+    @Test
+    fun cardInOtherSizes() {
+        assertFalse(card("low", h = 55f, least = 8f).findViewById<View>(R.id.remaining).isShownIn())
+        card("lowest", h = 48f, least = 7f)
+        card("smallest", w = 180f, h = 48f, least = 5f)
+        card("smallest_fajr", w = 180f, h = 48f, hour = 4, minute = 30, least = 5f)
+        card("narrow", w = 250f)
+        card("high", w = 391f, h = 111f)
+        card("tablet", w = 700f, h = 200f)
+    }
+
+    @Test @Config(qualifiers = "in-night-xhdpi") fun cardAtNight() { card("dark") }
+    @Test @Config(qualifiers = "ar-ldrtl-night-xhdpi") fun cardInArabic() { card("ar"); card("ar_fajr", hour = 4, minute = 30) }
+    @Test @Config(sdk = [29]) fun cardOnAndroid10() { card("29"); card("29_clear", style = WidgetStyle.CLEAR) }
+
+    @Test
+    fun cardFitsInAllLanguages() {
+        for (tag in LANGUAGES) {
+            RuntimeEnvironment.setQualifiers("+b+" + tag.replace('-', '+'))
+            card("lang_$tag", w = 316f, least = 7f)
+            card("lang_fajr_$tag", w = 316f, hour = 4, minute = 30, least = 7f)
+        }
+    }
+
+    @Test
+    fun cardPreviewInPicker() {
+        val view = compose.activity.layoutInflater.inflate(R.layout.card_preview, FrameLayout(compose.activity), false)
+        view.measure(View.MeasureSpec.makeMeasureSpec(680, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(180, View.MeasureSpec.EXACTLY))
+        view.layout(0, 0, 680, 180)
+        save("card_preview", draw(view))
+    }
+
+    @Test
+    fun cardIsKeptUpToDate() {
+        settings()
+        val s = SettingsStore.get(context).flow.value
+        val dhuhr = s.schedule.day(LocalDate.of(2027, 1, 7)).instant(Prayer.DHUHR)
+        val shadow = shadowOf(AppWidgetManager.getInstance(context))
+        val id = shadow.createWidget(CardWidget::class.java, R.layout.card)
+        assertEquals(PrayerWidget.nextChange(s, dhuhr.minusSeconds(100)), PrayerWidget.nextChange(context, s, dhuhr.minusSeconds(100)))
+        fun target() = shadow.getViewFor(id).findViewById<TextView>(R.id.target).text.toString()
+        refresh(context, dhuhr.minusSeconds(130))
+        assertEquals("Menuju Dzuhur", target())
+        refresh(context, dhuhr)
+        assertEquals("Menuju Ashar", target())
+    }
+
     /** Placed on their own they are redrawn too, as the clock moves on. */
     @Test
     fun largeWidgetsAreKeptUpToDate() {
@@ -1251,6 +1346,7 @@ class ScreenshotTest {
             Triple("times", WidgetKind.TIMES, SizeF(340f, 90f)), Triple("times_low", WidgetKind.TIMES, SizeF(340f, 55f)),
             Triple("times_tall", WidgetKind.TIMES, SizeF(340f, 200f)), Triple("ring", WidgetKind.RING, SizeF(340f, 90f)),
             Triple("ring_low", WidgetKind.RING, SizeF(250f, 50f)), Triple("sun", WidgetKind.SUN, SizeF(340f, 290f)),
+            Triple("card", WidgetKind.CARD, SizeF(340f, 90f)), Triple("card_low", WidgetKind.CARD, SizeF(250f, 50f)),
         )) {
             val view = kind.preview(context, now, size, options).apply(context, FrameLayout(context))
             view.measure(View.MeasureSpec.makeMeasureSpec((size.width * 2).toInt(), View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec((size.height * 2).toInt(), View.MeasureSpec.EXACTLY))
@@ -1278,6 +1374,7 @@ class ScreenshotTest {
             Triple("ring", WidgetKind.RING, SizeF(340f, 90f)), Triple("ring_low", WidgetKind.RING, SizeF(250f, 50f)),
             Triple("sun", WidgetKind.SUN, SizeF(340f, 290f)), Triple("dial", WidgetKind.DIAL, SizeF(340f, 190f)),
             Triple("dial_small", WidgetKind.DIAL, SizeF(220f, 130f)),
+            Triple("card", WidgetKind.CARD, SizeF(340f, 90f)), Triple("card_low", WidgetKind.CARD, SizeF(250f, 50f)),
         )) for (place in listOf(true, false)) for (hour in listOf(10, 11)) {
             val now = LocalDate.of(2027, 1, 7).atTime(hour, 20).atZone(zone).toInstant()
             val options = WidgetOptions(WidgetStyle.SOLID, sunrise = false, dhuha = false, place = place, countdown = false)

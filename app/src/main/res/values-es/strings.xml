@@ -158,6 +158,8 @@
     <string name="sun_desc">El recorrido del sol hoy, con las cinco oraciones</string>
     <string name="dial">Cuenta atrás grande</string>
     <string name="dial_desc">Un gran anillo de cuenta atrás junto a las cinco oraciones</string>
+    <string name="card">Tarjeta de oraciones</string>
+    <string name="card_desc">Las cinco oraciones, el lugar y la cuenta atrás en una tarjeta</string>
     <string name="widget_edit">Editar widget</string>
     <string name="widget_edit_desc">Los cambios solo se aplican a este widget.</string>
     <string name="widget_place">Lugar y fecha</string>

@@ -3,6 +3,7 @@ package com.nashrulmalik.awqat.widget
 import android.app.WallpaperColors
 import android.app.WallpaperManager
 import android.content.Context
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.os.Build
 import android.widget.RemoteViews
@@ -30,6 +31,13 @@ internal class WidgetLook(private val style: WidgetStyle, private val lightWallp
         if (!dark) return
         for (id in texts) views.setTextColor(id, DARK)
         for (id in images) views.setInt(id, "setColorFilter", DARK)
+    }
+
+    /** Only a light wallpaper asks for this, which is not known before Android 12. */
+    fun colourBar(views: RemoteViews, id: Int) {
+        if (!dark || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+        views.setColorStateList(id, "setProgressTintList", ColorStateList.valueOf(DARK))
+        views.setColorStateList(id, "setProgressBackgroundTintList", ColorStateList.valueOf(DARK and 0xFFFFFF or (0x40 shl 24)))
     }
 
     private companion object {

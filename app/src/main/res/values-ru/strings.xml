@@ -158,6 +158,8 @@
     <string name="sun_desc">Путь солнца сегодня и время пяти намазов</string>
     <string name="dial">Большой обратный отсчёт</string>
     <string name="dial_desc">Большое кольцо обратного отсчёта рядом со временем пяти намазов</string>
+    <string name="card">Карточка намазов</string>
+    <string name="card_desc">Пять намазов, место и обратный отсчёт в одной карточке</string>
     <string name="widget_edit">Изменить виджет</string>
     <string name="widget_edit_desc">Изменения действуют только для этого виджета.</string>
     <string name="widget_place">Место и дата</string>

@@ -6,7 +6,6 @@ import android.util.SizeF
 import android.util.TypedValue
 import android.widget.RemoteViews
 import com.nashrulmalik.awqat.R
-import com.nashrulmalik.awqat.core.Prayer
 import com.nashrulmalik.awqat.data.Settings
 import com.nashrulmalik.awqat.data.WidgetOptions
 import com.nashrulmalik.awqat.data.WidgetOptionsStore
@@ -57,10 +56,10 @@ class PrayerWidget : AwqatWidget() {
 
         fun isPlaced(context: Context) = widgetIds(context, PrayerWidget::class.java).isNotEmpty()
 
-        /** When the first of the widgets needs redrawing; null if none is placed. */
+        /** When the first of the widgets with a bar needs redrawing; null if none is placed. */
         fun nextChange(context: Context, settings: Settings, now: Instant): Instant? {
             val edited = WidgetOptionsStore(context)
-            return widgetIds(context, PrayerWidget::class.java)
+            return (widgetIds(context, PrayerWidget::class.java) + widgetIds(context, CardWidget::class.java))
                 .map { edited[it]?.dhuha ?: settings.widgetDhuha }.distinct().minOfOrNull { nextChange(settings, now, it) }
         }
 
@@ -105,11 +104,8 @@ class PrayerWidget : AwqatWidget() {
             val size = space?.let { filled(it, options.countdown) }
             val scale = size?.takeIf { bar || !options.countdown }?.let(::widgetScale)
             val content = WidgetContent(context, now, options)
-            val text = content.text
-            val (from, until, _, day) = content.countdown
+            val until = content.countdown.until
             val cells = content.cells
-            // Only sunrise can be missing from the box.
-            val target = cells.firstOrNull { it.at == until }
             val highlighted = content.highlighted
             val rows = (if (options.place) HEADER else 0) + if (bar) FOOTER else 0
             val large = when {
@@ -140,14 +136,11 @@ class PrayerWidget : AwqatWidget() {
             val end = SystemClock.elapsedRealtime() + Duration.between(now, until).toMillis()
             row.removeAllViews(R.id.footer)
             if (bar) {
-                val left = Duration.between(now, until).seconds * 1000 / Duration.between(from, until).seconds
                 val footer = RemoteViews(
                     context.packageName, if (lightWallpaper) R.layout.widget_footer_dark else R.layout.widget_footer,
                 )
-                footer.setProgressBar(R.id.remaining, 1000, left.toInt(), false)
-                val toSunrise = until == day.instant(Prayer.SUNRISE)
-                val targetName = if (target == null || toSunrise) text.getString(R.string.sunrise) else target.name
-                footer.setTextViewText(R.id.target, text.getString(R.string.countdown_to, targetName))
+                footer.setProgressBar(R.id.remaining, 1000, content.part, false)
+                footer.setTextViewText(R.id.target, content.target)
                 footer.setChronometerCountDown(R.id.countdown, true)
                 footer.setChronometer(R.id.countdown, end, null, true)
                 content.colons(footer)

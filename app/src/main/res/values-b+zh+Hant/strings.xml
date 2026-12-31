@@ -158,6 +158,8 @@
     <string name="sun_desc">今天太陽的軌跡與五次禮拜時間</string>
     <string name="dial">大倒數</string>
     <string name="dial_desc">大環形倒數與五次禮拜時間</string>
+    <string name="card">禮拜時間卡片</string>
+    <string name="card_desc">五次禮拜時間、地點與倒數，集中在一張卡片</string>
     <string name="widget_edit">編輯小工具</string>
     <string name="widget_edit_desc">變更只會套用到這個小工具。</string>
     <string name="widget_place">位置和日期</string>

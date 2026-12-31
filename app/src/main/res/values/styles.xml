@@ -342,6 +342,55 @@
         <item name="android:textColor">@color/widget_next</item>
     </style>
 
+    <!-- The card with everything in one box. CardWidget sets the sizes of the text. -->
+    <style name="CardBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:background">@drawable/card_background</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">8dp</item>
+    </style>
+
+    <style name="CardCells">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:baselineAligned">false</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+
+    <style name="CardCell" parent="WidgetCell" />
+
+    <style name="CardCell.Next">
+        <item name="android:layout_weight">1.25</item>
+        <item name="android:background">@drawable/card_next</item>
+    </style>
+
+    <style name="CardBar" parent="@android:style/Widget.Material.ProgressBar.Horizontal">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">4dp</item>
+        <item name="android:layout_marginHorizontal">6dp</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:max">1000</item>
+        <item name="android:maxHeight">4dp</item>
+        <item name="android:minHeight">4dp</item>
+        <item name="android:mirrorForRtl">true</item>
+        <item name="android:progressDrawable">@drawable/card_bar</item>
+    </style>
+
+    <style name="CardBar.Clear">
+        <item name="android:progressDrawable">@drawable/card_bar_clear</item>
+    </style>
+
+    <style name="CardFooter">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingHorizontal">6dp</item>
+        <item name="android:paddingTop">4dp</item>
+    </style>
+
     <!-- White on the wallpaper itself, when the widget has no background. -->
     <style name="WidgetName.Clear">
         <item name="android:shadowColor">#99000000</item>

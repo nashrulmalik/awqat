@@ -22,6 +22,7 @@ import com.nashrulmalik.awqat.notice.PinNotice
 import com.nashrulmalik.awqat.notice.PrayerNotice
 import com.nashrulmalik.awqat.silence.SilenceController
 import com.nashrulmalik.awqat.silence.SilenceService
+import com.nashrulmalik.awqat.widget.CardWidget
 import com.nashrulmalik.awqat.widget.DialWidget
 import com.nashrulmalik.awqat.widget.PrayerWidget
 import com.nashrulmalik.awqat.widget.RingWidget
@@ -131,6 +132,7 @@ fun refresh(context: Context, now: Instant = Instant.now(), foreground: Boolean 
     RingWidget.update(app, now)
     SunWidget.update(app, now)
     DialWidget.update(app, now)
+    CardWidget.update(app, now)
 }
 
 fun canScheduleExact(context: Context): Boolean = Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||

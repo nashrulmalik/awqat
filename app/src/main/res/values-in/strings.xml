@@ -158,6 +158,8 @@
     <string name="sun_desc">Perjalanan matahari hari ini, dengan lima waktu sholat</string>
     <string name="dial">Hitung mundur besar</string>
     <string name="dial_desc">Lingkaran hitung mundur besar di samping lima waktu sholat</string>
+    <string name="card">Kartu waktu sholat</string>
+    <string name="card_desc">Lima waktu sholat, lokasi, dan hitung mundur dalam satu kotak</string>
     <string name="widget_edit">Edit widget</string>
     <string name="widget_edit_desc">Perubahan hanya berlaku untuk widget ini.</string>
     <string name="widget_place">Lokasi dan tanggal</string>

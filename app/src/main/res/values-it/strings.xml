@@ -158,6 +158,8 @@
     <string name="sun_desc">Il percorso del sole oggi, con le cinque preghiere</string>
     <string name="dial">Conto alla rovescia grande</string>
     <string name="dial_desc">Un grande anello per il conto alla rovescia accanto alle cinque preghiere</string>
+    <string name="card">Scheda delle preghiere</string>
+    <string name="card_desc">Le cinque preghiere, il luogo e il conto alla rovescia in una scheda</string>
     <string name="widget_edit">Modifica widget</string>
     <string name="widget_edit_desc">Le modifiche valgono solo per questo widget.</string>
     <string name="widget_place">Luogo e data</string>

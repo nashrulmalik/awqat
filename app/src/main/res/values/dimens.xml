@@ -5,4 +5,8 @@
     <dimen name="widget_radius">28dp</dimen>
     <dimen name="widget_padding">4dp</dimen>
     <dimen name="widget_inner_radius">24dp</dimen>
+
+    <!-- The card is less round. Its highlight lies 8dp inside it. -->
+    <dimen name="card_radius">24dp</dimen>
+    <dimen name="card_inner_radius">16dp</dimen>
 </resources>

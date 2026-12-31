@@ -146,6 +146,18 @@
                 android:resource="@xml/dial_widget" />
         </receiver>
 
+        <receiver
+            android:name=".widget.CardWidget"
+            android:exported="false"
+            android:label="@string/card">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/card_widget" />
+        </receiver>
+
         <!-- Keeps the in-app language choice below Android 13. -->
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"

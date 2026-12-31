@@ -158,6 +158,8 @@
     <string name="sun_desc">مسیر خورشید در امروز با پنج وقت نماز</string>
     <string name="dial">شمارش معکوس بزرگ</string>
     <string name="dial_desc">حلقهٔ بزرگ شمارش معکوس در کنار پنج وقت نماز</string>
+    <string name="card">کارت نمازها</string>
+    <string name="card_desc">پنج وقت نماز، مکان و شمارش معکوس در یک کارت</string>
     <string name="widget_edit">ویرایش ابزارک</string>
     <string name="widget_edit_desc">تغییرات فقط برای این ابزارک اعمال می‌شود.</string>
     <string name="widget_place">مکان و تاریخ</string>
