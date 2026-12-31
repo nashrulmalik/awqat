@@ -130,6 +130,7 @@
     <string name="home_toggles">Pulsanti nella pagina Oggi</string>
     <string name="home_toggles_desc">Notifica e silenzioso per ogni preghiera. Se disattivato, i pulsanti sono qui.</string>
     <string name="time_now">Ora: %s</string>
+    <string name="no_voluntary">Ora niente preghiere volontarie</string>
     <string name="starts_in">Inizia tra</string>
     <string name="alarm_time">Momento</string>
     <string name="night_middle">Metà della notte</string>

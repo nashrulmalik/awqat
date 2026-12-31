@@ -130,6 +130,7 @@
     <string name="home_toggles">Àwọn bọ́tìnnì ní ojú ìwé Òní</string>
     <string name="home_toggles_desc">Ìfitónilétí àti ìdákẹ́jẹ́ fún ìrun kọ̀ọ̀kan. Tí a bá pa á, àwọn bọ́tìnnì yóò wà níbí.</string>
     <string name="time_now">Nísinsìnyí: %s</string>
+    <string name="no_voluntary">Àkókò tí a kò gbọdọ̀ kí nọ́fílà</string>
     <string name="starts_in">Yóò bẹ̀rẹ̀ ní</string>
     <string name="alarm_time">Àkókò</string>
     <string name="night_middle">Àárín òru</string>

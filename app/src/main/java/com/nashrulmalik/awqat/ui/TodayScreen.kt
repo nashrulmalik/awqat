@@ -127,9 +127,14 @@ fun TodayScreen(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f), Arrangement.spacedBy(4.dp)) {
                             // What the sky shows is the present, not the prayer to come.
-                            remember(schedule, now) { Sky.prayerNow(now, schedule, settings.showDhuha) }?.let {
-                                Text(stringResource(R.string.time_now, stringResource(it)), style = MaterialTheme.typography.titleMedium)
+                            val justRisen = remember(schedule, now) { Sky.isJustRisen(now, schedule) }
+                            val prayerNow = remember(schedule, now) { Sky.prayerNow(now, schedule, settings.showDhuha) }
+                            val present = when {
+                                justRisen -> stringResource(R.string.no_voluntary)
+                                prayerNow != null -> stringResource(R.string.time_now, stringResource(prayerNow))
+                                else -> null
                             }
+                            if (present != null) Text(present, style = MaterialTheme.typography.titleMedium)
                             Column {
                                 Text(
                                     stringResource(nextName), fontWeight = FontWeight.Medium,

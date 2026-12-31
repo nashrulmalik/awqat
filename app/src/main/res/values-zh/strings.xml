@@ -130,6 +130,7 @@
     <string name="home_toggles">在“今天”页面显示按钮</string>
     <string name="home_toggles_desc">每个礼拜的通知和静音。关闭后，按钮会移到这里。</string>
     <string name="time_now">现在：%s</string>
+    <string name="no_voluntary">此时不宜礼副功拜</string>
     <string name="starts_in">距开始还有</string>
     <string name="alarm_time">时间</string>
     <string name="night_middle">夜半</string>

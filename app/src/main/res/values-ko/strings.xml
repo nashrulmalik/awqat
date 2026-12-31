@@ -130,6 +130,7 @@
     <string name="home_toggles">‘오늘’ 페이지에 버튼 표시</string>
     <string name="home_toggles_desc">예배마다의 알림과 무음. 끄면 버튼이 여기에 표시됩니다.</string>
     <string name="time_now">지금: %s</string>
+    <string name="no_voluntary">지금은 임의 예배를 삼가는 시간</string>
     <string name="starts_in">시작까지</string>
     <string name="alarm_time">시간</string>
     <string name="night_middle">밤의 중간</string>

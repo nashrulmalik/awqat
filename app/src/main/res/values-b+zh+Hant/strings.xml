@@ -130,6 +130,7 @@
     <string name="home_toggles">在「今天」頁面顯示按鈕</string>
     <string name="home_toggles_desc">每個禮拜的通知與靜音。關閉後，按鈕會移到這裡。</string>
     <string name="time_now">現在：%s</string>
+    <string name="no_voluntary">此時不宜禮副功拜</string>
     <string name="starts_in">距開始還有</string>
     <string name="alarm_time">時間</string>
     <string name="night_middle">夜半</string>

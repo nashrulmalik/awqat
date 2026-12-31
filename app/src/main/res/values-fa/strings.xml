@@ -130,6 +130,7 @@
     <string name="home_toggles">دکمه‌ها در صفحهٔ امروز</string>
     <string name="home_toggles_desc">اعلان و سکوت هر نماز. اگر خاموش باشد، دکمه‌ها اینجا می‌آیند.</string>
     <string name="time_now">اکنون: %s</string>
+    <string name="no_voluntary">وقت نهی از نماز نافله</string>
     <string name="starts_in">شروع تا</string>
     <string name="alarm_time">زمان</string>
     <string name="night_middle">نیمه‌شب شرعی</string>

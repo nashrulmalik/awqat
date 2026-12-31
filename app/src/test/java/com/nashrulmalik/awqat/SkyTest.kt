@@ -122,6 +122,25 @@ class SkyTest {
         assertEquals(R.string.maghrib, name(at(Prayer.ISHA, -1)))
     }
 
+    @Test
+    fun noVoluntaryPrayersJustAfterSunrise() {
+        val s = settings().schedule
+        fun just(prayer: Prayer, minutes: Long) = Sky.isJustRisen(at(prayer, minutes), s)
+        assertEquals(listOf(false, true, true, false), listOf(-1L, 0L, 14L, 15L).map { just(Prayer.SUNRISE, it) })
+        for (prayer in Prayer.entries - Prayer.SUNRISE) assertFalse(just(prayer, 0))
+        // Never while Dhuha is already on.
+        for (place in Places.all) {
+            val schedule = Settings(place).schedule
+            for (n in 0L until 365 step 30) schedule.day(date.plusDays(n)).dhuha?.let { assertFalse(place.name, Sky.isJustRisen(it, schedule)) }
+        }
+        show("risen", at(Prayer.SUNRISE, 5))
+        compose.onNode(hasText("Waktu larangan sholat sunnah")).assertExists()
+        show("risen_later", at(Prayer.SUNRISE, 20))
+        compose.onNode(hasText("Waktu larangan sholat sunnah")).assertDoesNotExist()
+    }
+
+    @Test @Config(qualifiers = "ru-w320dp-h740dp-port-xhdpi") fun narrowAfterSunrise() { settings(); show("risen_ru", at(Prayer.SUNRISE, 5)) }
+
     private fun contrast(a: Color, b: Color) = listOf(a.luminance(), b.luminance()).let { (it.max() + 0.05f) / (it.min() + 0.05f) }
 
     /** All text on the picture, also where the mosque stands behind it. */

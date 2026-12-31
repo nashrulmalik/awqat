@@ -130,6 +130,7 @@
     <string name="home_toggles">Boutons sur la page Aujourd\'hui</string>
     <string name="home_toggles_desc">Notification et silence de chaque prière. Si désactivé, les boutons sont ici.</string>
     <string name="time_now">Maintenant : %s</string>
+    <string name="no_voluntary">Pas de prière surérogatoire à cette heure</string>
     <string name="starts_in">Commence dans</string>
     <string name="alarm_time">Moment</string>
     <string name="night_middle">Milieu de la nuit</string>

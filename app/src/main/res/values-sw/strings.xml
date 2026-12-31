@@ -130,6 +130,7 @@
     <string name="home_toggles">Vitufe kwenye ukurasa wa Leo</string>
     <string name="home_toggles_desc">Arifa na ukimya kwa kila swala. Ikizimwa, vitufe huonekana hapa.</string>
     <string name="time_now">Sasa: %s</string>
+    <string name="no_voluntary">Si wakati wa sala za sunna</string>
     <string name="starts_in">Inaanza baada ya</string>
     <string name="alarm_time">Wakati</string>
     <string name="night_middle">Nusu ya usiku</string>

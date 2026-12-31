@@ -131,6 +131,7 @@
     <string name="home_toggles">Buttons on the Today page</string>
     <string name="home_toggles_desc">Notification and silence for each prayer. When off, the buttons are here instead.</string>
     <string name="time_now">Now: %s</string>
+    <string name="no_voluntary">No voluntary prayers at this time</string>
     <string name="starts_in">Starts in</string>
     <string name="alarm_time">Time</string>
     <string name="night_middle">Middle of the night</string>

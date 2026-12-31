@@ -130,6 +130,7 @@
     <string name="home_toggles">الأزرار في صفحة اليوم</string>
     <string name="home_toggles_desc">الإشعار والصامت لكل صلاة. عند الإيقاف تنتقل الأزرار إلى هنا.</string>
     <string name="time_now">الآن وقت %s</string>
+    <string name="no_voluntary">وقت النهي عن صلاة النافلة</string>
     <string name="starts_in">يبدأ بعد</string>
     <string name="alarm_time">الوقت</string>
     <string name="night_middle">منتصف الليل</string>

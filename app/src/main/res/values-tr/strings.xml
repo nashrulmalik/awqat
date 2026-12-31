@@ -130,6 +130,7 @@
     <string name="home_toggles">Bugün sayfasındaki düğmeler</string>
     <string name="home_toggles_desc">Her namaz için bildirim ve sessiz mod. Kapatılırsa düğmeler burada görünür.</string>
     <string name="time_now">Şu an: %s</string>
+    <string name="no_voluntary">Nafile namaz için kerahat vakti</string>
     <string name="starts_in">Başlamasına kalan</string>
     <string name="alarm_time">Vakit</string>
     <string name="night_middle">Gece yarısı</string>

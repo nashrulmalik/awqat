@@ -130,6 +130,7 @@
     <string name="home_toggles">Botones en la página Hoy</string>
     <string name="home_toggles_desc">Notificación y silencio de cada oración. Si se desactiva, los botones aparecen aquí.</string>
     <string name="time_now">Ahora: %s</string>
+    <string name="no_voluntary">Ahora no se hacen oraciones voluntarias</string>
     <string name="starts_in">Empieza en</string>
     <string name="alarm_time">Momento</string>
     <string name="night_middle">Mitad de la noche</string>

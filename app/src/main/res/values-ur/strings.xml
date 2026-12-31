@@ -130,6 +130,7 @@
     <string name="home_toggles">’آج‘ کے صفحے پر بٹن</string>
     <string name="home_toggles_desc">ہر نماز کی اطلاع اور خاموشی۔ بند کرنے پر بٹن یہاں نظر آتے ہیں۔</string>
     <string name="time_now">ابھی: %s</string>
+    <string name="no_voluntary">نفل نماز کا ممنوع وقت</string>
     <string name="starts_in">شروع ہونے میں</string>
     <string name="alarm_time">وقت</string>
     <string name="night_middle">آدھی رات</string>

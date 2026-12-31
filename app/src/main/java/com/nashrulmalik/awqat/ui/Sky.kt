@@ -56,6 +56,15 @@ enum class Sky(internal val from: Prayer, private val fade: Long = 0) {
             }
         }
 
+        /**
+         * Whether the sun has only just risen, when no voluntary prayer is prayed (Muslim 831 and 832): until it is a spear's
+         * length up, which is taken to be 15 minutes. Missed prayers are another matter, so the text must speak of voluntary ones.
+         */
+        fun isJustRisen(now: Instant, schedule: Schedule): Boolean {
+            val (sky, day) = begun(now, schedule)
+            return sky == MORNING && now < day.instant(Prayer.SUNRISE).plusSeconds(15 * 60)
+        }
+
         /** From 0 to 1, how near the next sky is. In steps, since nobody sees the difference of a second. */
         fun late(now: Instant, schedule: Schedule): Float {
             val (sky, day) = begun(now, schedule)
@@ -222,7 +231,7 @@ fun Modifier.skyCard(sky: Sky, colors: SkyColors, sun: Float, late: Float) = dra
             drawCircle(Color.White, 76 * unit, at, alpha = 0.28f)
             drawCircle(colors.light, 50 * unit, at)
             val dark = colors.content == Color.White
-            if (sky == Sky.MORNING) {
+            if (sky == Sky.MORNING && sun > 0.1f) { // no birds yet while a longer text stands there
                 for ((x, y, size) in BIRDS) translate(fromEnd(x.toFloat()), y * unit) {
                     scale(unit * size, Offset.Zero) { drawPath(bird, colors.content, alpha = 0.6f, style = Stroke(5f, cap = StrokeCap.Round)) }
                 }
