@@ -70,6 +70,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.IntentCompat
 import com.nashrulmalik.awqat.R
 import com.nashrulmalik.awqat.alarm.AlarmController
+import com.nashrulmalik.awqat.alarm.AlarmNotice
 import com.nashrulmalik.awqat.alarm.nameRes
 import com.nashrulmalik.awqat.core.AlarmTime
 import com.nashrulmalik.awqat.core.PrayerAlarm
@@ -134,7 +135,7 @@ fun AlarmScreen(
                 .sortedBy { (_, at) -> at?.atZone(zone)?.toLocalTime() }
             val controller = remember { AlarmController(context) }
             val nearest = remember(now, settings, version) { controller.next(now) }
-                ?.takeIf { it != snoozed && it.at > now && it.at <= now.plusSeconds(DAY) }
+                ?.takeIf { it != snoozed && it.at > now && it.at <= now + AlarmNotice.AHEAD } // as long as its notification
             val change = { edit: () -> Unit ->
                 edit()
                 update { it } // reschedules
@@ -203,8 +204,6 @@ fun AlarmScreen(
         }
     }
 }
-
-private const val DAY = 24 * 60 * 60L
 
 @Composable
 private fun SmallButton(text: Int, onClick: () -> Unit) = FilledTonalButton(

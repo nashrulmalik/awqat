@@ -7,6 +7,7 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.os.Looper
 import androidx.activity.compose.setContent
+import androidx.compose.runtime.key
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -157,9 +158,9 @@ class AlarmSkipTest {
         assertEquals(true, controller.next(now)!!.at > before)
     }
 
-    private fun page(vararg alarms: PrayerAlarm) {
+    private fun page(vararg alarms: PrayerAlarm, now: Instant = at(2, 0)) {
         set(*alarms)
-        compose.runOnUiThread { compose.activity.setContent { AwqatTheme { AwqatRoot(Tab.ALARM, clock = { at(20, 0, 6) }) } } }
+        compose.runOnUiThread { compose.activity.setContent { AwqatTheme { key(now) { AwqatRoot(Tab.ALARM, clock = { now }) } } } }
         compose.waitForIdle()
     }
 
@@ -175,6 +176,9 @@ class AlarmSkipTest {
 
     @Test
     fun onItsPage() {
+        // Not before the notification comes.
+        page(sahur, PrayerAlarm(3, AlarmTime.MAGHRIB, 0), now = at(1, 34))
+        compose.onNodeWithText("Lewati kali ini").assertDoesNotExist()
         page(sahur, PrayerAlarm(3, AlarmTime.MAGHRIB, 0))
         compose.onAllNodesWithText("Lewati kali ini").assertCountEquals(1)
         draw("before")
@@ -193,7 +197,7 @@ class AlarmSkipTest {
     @Config(qualifiers = "ru-w320dp-h700dp-port-night-xhdpi")
     fun narrow() {
         page(sahur)
-        controller.skip(controller.next(at(20, 0, 6))!!)
+        controller.skip(controller.next(at(2, 0))!!)
         page(sahur, PrayerAlarm(3, AlarmTime.MAGHRIB, 0))
         draw("ru")
     }
