@@ -98,7 +98,12 @@
     <string name="alarm_slide">Deslize para parar</string>
     <string name="alarm_sound">Som</string>
     <string name="alarm_default_sound">Som de alarme padrão</string>
-    <string name="alarm_vibrate_only">Só vibrar</string>
+    <string name="sound_default">Padrão (%s)</string>
+    <string name="sound_silent">Silencioso</string>
+    <string name="sound_add">Adicionar um som</string>
+    <string name="sound_yours">Seus sons</string>
+    <string name="sound_phone">Sons do telefone</string>
+    <string name="sound_error">Não é possível reproduzir este arquivo.</string>
     <string name="alarm_every_day">Todos os dias</string>
     <string name="alarm_delete">Excluir</string>
     <string name="alarm_save">Salvar</string>

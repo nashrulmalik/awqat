@@ -10,8 +10,6 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.media.AudioAttributes
 import android.media.Ringtone
-import android.media.RingtoneManager
-import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.os.IBinder
@@ -74,7 +72,8 @@ class AlarmService : Service() {
             .apply { acquire(TIMEOUT_MINUTES * 60_000L + 10_000) }
         handler.postDelayed(timeout, TIMEOUT_MINUTES * 60_000L)
         ringtone = play(alarm.sound)
-        vibrate()
+        // An alarm that makes no sound has to be noticed somehow.
+        if (alarm.vibrate || ringtone == null) vibrate()
         state.value = alarm
         return START_NOT_STICKY
     }
@@ -94,19 +93,9 @@ class AlarmService : Service() {
     }
 
     private fun play(sound: String?): Ringtone? {
-        if (sound == PrayerAlarm.VIBRATE_ONLY) return null
+        if (sound == PrayerAlarm.SILENT) return null
         // The chosen sound may be gone, for example after moving to another phone.
-        val candidates = listOfNotNull(sound?.let(Uri::parse), RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM))
-        return candidates.firstNotNullOfOrNull { uri ->
-            runCatching {
-                RingtoneManager.getRingtone(this, uri)?.apply {
-                    audioAttributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM)
-                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()
-                    isLooping = true
-                    play()
-                }?.takeIf { it.isPlaying }
-            }.getOrNull()
-        }
+        return Sounds.play(this, sound, loop = true) ?: Sounds.play(this, null, loop = true)
     }
 
     private fun vibrate() {

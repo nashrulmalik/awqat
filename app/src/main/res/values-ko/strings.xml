@@ -98,7 +98,12 @@
     <string name="alarm_slide">밀어서 중지</string>
     <string name="alarm_sound">소리</string>
     <string name="alarm_default_sound">기본 알람음</string>
-    <string name="alarm_vibrate_only">진동만</string>
+    <string name="sound_default">기본 (%s)</string>
+    <string name="sound_silent">무음</string>
+    <string name="sound_add">소리 추가</string>
+    <string name="sound_yours">내 소리</string>
+    <string name="sound_phone">휴대전화 소리</string>
+    <string name="sound_error">이 파일은 재생할 수 없습니다.</string>
     <string name="alarm_every_day">매일</string>
     <string name="alarm_delete">삭제</string>
     <string name="alarm_save">저장</string>

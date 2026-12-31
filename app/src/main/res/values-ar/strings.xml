@@ -98,7 +98,12 @@
     <string name="alarm_slide">اسحب للإيقاف</string>
     <string name="alarm_sound">الصوت</string>
     <string name="alarm_default_sound">صوت المنبه الافتراضي</string>
-    <string name="alarm_vibrate_only">اهتزاز فقط</string>
+    <string name="sound_default">الافتراضي (%s)</string>
+    <string name="sound_silent">صامت</string>
+    <string name="sound_add">إضافة صوت</string>
+    <string name="sound_yours">أصواتك</string>
+    <string name="sound_phone">أصوات الهاتف</string>
+    <string name="sound_error">لا يمكن تشغيل هذا الملف.</string>
     <string name="alarm_every_day">كل يوم</string>
     <string name="alarm_delete">حذف</string>
     <string name="alarm_save">حفظ</string>

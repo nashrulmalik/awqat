@@ -2,14 +2,7 @@
 
 package com.nashrulmalik.awqat.ui
 
-import android.app.Activity
-import android.content.Context
-import android.content.Intent
-import android.media.RingtoneManager
-import android.net.Uri
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -23,6 +16,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardActions
@@ -51,6 +45,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -66,11 +61,13 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.core.content.IntentCompat
 import com.nashrulmalik.awqat.R
 import com.nashrulmalik.awqat.alarm.AlarmController
 import com.nashrulmalik.awqat.alarm.AlarmNotice
+import com.nashrulmalik.awqat.alarm.Sounds
 import com.nashrulmalik.awqat.alarm.nameRes
 import com.nashrulmalik.awqat.core.AlarmTime
 import com.nashrulmalik.awqat.core.PrayerAlarm
@@ -224,7 +221,13 @@ fun AlarmEditor(
 ) {
     val existing = settings.alarms.any { it.id == start.id }
     var alarm by rememberSaveable { mutableStateOf(start) }
+    var choosingSound by rememberSaveable { mutableStateOf(false) }
+    val fields = rememberSaveableStateHolder()
     BackHandler(onBack = close)
+    if (choosingSound) {
+        SoundScreen(alarm.sound, { alarm = alarm.copy(sound = it) }) { choosingSound = false }
+        return
+    }
 
     Column(Modifier.fillMaxSize().imePadding().page()) { // keeps the label in sight above the keyboard
         Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -241,7 +244,10 @@ fun AlarmEditor(
                 }) { Text(stringResource(R.string.alarm_delete), color = MaterialTheme.colorScheme.error) }
             }
         }
-        AlarmFields(settings, now, alarm, Modifier.weight(1f)) { alarm = it }
+        // Keeps what is not part of the alarm, such as how far the page was scrolled.
+        fields.SaveableStateProvider("fields") {
+            AlarmFields(settings, now, alarm, Modifier.weight(1f), { choosingSound = true }) { alarm = it }
+        }
         Button(
             {
                 update { it.withAlarm(alarm.copy(enabled = true, label = alarm.label.trim())) }
@@ -258,6 +264,7 @@ private fun AlarmFields(
     now: Instant,
     alarm: PrayerAlarm,
     modifier: Modifier,
+    chooseSound: () -> Unit,
     onChange: (PrayerAlarm) -> Unit,
 ) {
     val context = LocalContext.current
@@ -363,7 +370,7 @@ private fun AlarmFields(
             }
         }
         Field(stringResource(R.string.alarm_label)) { LabelInput(alarm.label) { onChange(alarm.copy(label = it)) } }
-        Field(stringResource(R.string.alarm_sound)) { SoundRow(alarm.sound) { onChange(alarm.copy(sound = it)) } }
+        SoundRows(alarm, onChange, chooseSound)
     }
 }
 
@@ -430,52 +437,36 @@ private fun LabelInput(label: String, onChange: (String) -> Unit) {
     }
 }
 
+/** Sound and vibration, of which one always stays. */
 @Composable
-private fun SoundRow(sound: String?, onChange: (String?) -> Unit) {
+private fun SoundRows(alarm: PrayerAlarm, onChange: (PrayerAlarm) -> Unit, chooseSound: () -> Unit) {
     val context = LocalContext.current
-    val default = remember { RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM) }
-    val picker = rememberLauncherForActivityResult(StartActivityForResult()) { result ->
-        val data = result.data
-        if (result.resultCode == Activity.RESULT_OK && data != null) {
-            val uri = IntentCompat.getParcelableExtra(data, RingtoneManager.EXTRA_RINGTONE_PICKED_URI, Uri::class.java)
-            onChange(
-                when (uri) {
-                    null -> PrayerAlarm.VIBRATE_ONLY
-                    default -> null
-                    else -> uri.toString()
-                },
-            )
-        }
-    }
-    val title = when (sound) {
-        null -> stringResource(R.string.alarm_default_sound)
-        PrayerAlarm.VIBRATE_ONLY -> stringResource(R.string.alarm_vibrate_only)
-        else -> remember(sound) { soundTitle(context, sound) } ?: stringResource(R.string.alarm_default_sound)
-    }
-    SegmentedListItem(
-        onClick = {
-            val current = when (sound) {
-                null -> default
-                PrayerAlarm.VIBRATE_ONLY -> null
-                else -> Uri.parse(sound)
-            }
-            runCatching {
-                picker.launch(
-                    Intent(RingtoneManager.ACTION_RINGTONE_PICKER)
-                        .putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_ALARM)
-                        .putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true)
-                        .putExtra(RingtoneManager.EXTRA_RINGTONE_DEFAULT_URI, default)
-                        .putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, true)
-                        .putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, current),
+    val silent = alarm.sound == PrayerAlarm.SILENT
+    val vibrates = alarm.vibrate || silent
+    Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
+        SegmentedListItem(
+            onClick = chooseSound,
+            shapes = ListItemDefaults.segmentedShapes(0, 2), colors = rowColors(),
+            verticalAlignment = Alignment.CenterVertically,
+            leadingContent = { Icon(painterResource(R.drawable.ic_ringing), null, Modifier.size(24.dp)) },
+            trailingContent = {
+                Text(
+                    remember(alarm.sound) { Sounds.title(context, alarm.sound) ?: Sounds.title(context, null) }.orEmpty(),
+                    Modifier.widthIn(max = 180.dp), textAlign = TextAlign.End, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    style = MaterialTheme.typography.bodyLarge,
                 )
-            }
-        },
-        shapes = ListItemDefaults.segmentedShapes(0, 1),
-        colors = rowColors(),
-        verticalAlignment = Alignment.CenterVertically,
-        trailingContent = { Icon(painterResource(R.drawable.ic_chevron), null, Modifier.size(24.dp)) },
-    ) { Text(title) }
+            },
+        ) { Text(stringResource(R.string.alarm_sound)) }
+        SegmentedListItem(
+            checked = vibrates, onCheckedChange = { onChange(alarm.copy(vibrate = it)) }, enabled = !silent,
+            // The switch alone tells whether it is on, so that the two rows look like one group.
+            shapes = ListItemDefaults.segmentedShapes(1, 2).let { it.copy(selectedShape = it.shape) },
+            colors = MaterialTheme.colorScheme.surfaceContainer.let {
+                ListItemDefaults.segmentedColors(containerColor = it, selectedContainerColor = it, disabledContainerColor = it)
+            },
+            verticalAlignment = Alignment.CenterVertically,
+            leadingContent = { Icon(painterResource(R.drawable.ic_vibrate), null, Modifier.size(24.dp)) },
+            trailingContent = { Switch(vibrates, null, enabled = !silent) },
+        ) { Text(stringResource(R.string.mode_vibrate)) }
+    }
 }
-
-private fun soundTitle(context: Context, uri: String): String? =
-    runCatching { RingtoneManager.getRingtone(context, Uri.parse(uri))?.getTitle(context) }.getOrNull()

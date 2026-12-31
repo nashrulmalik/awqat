@@ -98,7 +98,12 @@
     <string name="alarm_slide">Leret untuk henti</string>
     <string name="alarm_sound">Bunyi</string>
     <string name="alarm_default_sound">Bunyi penggera lalai</string>
-    <string name="alarm_vibrate_only">Getar sahaja</string>
+    <string name="sound_default">Lalai (%s)</string>
+    <string name="sound_silent">Senyap</string>
+    <string name="sound_add">Tambah bunyi</string>
+    <string name="sound_yours">Bunyi anda</string>
+    <string name="sound_phone">Bunyi telefon</string>
+    <string name="sound_error">Fail ini tidak dapat dimainkan.</string>
     <string name="alarm_every_day">Setiap hari</string>
     <string name="alarm_delete">Padam</string>
     <string name="alarm_save">Simpan</string>

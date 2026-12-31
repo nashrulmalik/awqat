@@ -98,7 +98,12 @@
     <string name="alarm_slide">Kapatmak için kaydır</string>
     <string name="alarm_sound">Ses</string>
     <string name="alarm_default_sound">Varsayılan alarm sesi</string>
-    <string name="alarm_vibrate_only">Yalnızca titreşim</string>
+    <string name="sound_default">Varsayılan (%s)</string>
+    <string name="sound_silent">Sessiz</string>
+    <string name="sound_add">Ses ekle</string>
+    <string name="sound_yours">Sesleriniz</string>
+    <string name="sound_phone">Telefonun sesleri</string>
+    <string name="sound_error">Bu dosya çalınamıyor.</string>
     <string name="alarm_every_day">Her gün</string>
     <string name="alarm_delete">Sil</string>
     <string name="alarm_save">Kaydet</string>

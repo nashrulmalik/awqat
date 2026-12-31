@@ -199,7 +199,7 @@ class SettingsStore private constructor(context: Context) {
             alarms.map {
                 JSONObject().put("id", it.id).put("prayer", it.time.name).put("offset", it.offset)
                     .put("days", JSONArray(it.days.map(DayOfWeek::getValue))).put("enabled", it.enabled)
-                    .put("label", it.label)
+                    .put("label", it.label).put("vibrate", it.vibrate)
                     .put("sound", it.sound) // null leaves the key out
             },
         ).toString()
@@ -217,6 +217,7 @@ class SettingsStore private constructor(context: Context) {
                     enabled = o.getBoolean("enabled"),
                     sound = if (o.has("sound")) o.getString("sound") else null,
                     label = o.optString("label"), // missing before version 2.2
+                    vibrate = o.optBoolean("vibrate", true), // missing before version 2.48
                 )
             }
         }.getOrDefault(emptyList())

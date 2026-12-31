@@ -98,7 +98,12 @@
     <string name="alarm_slide">Zum Stoppen schieben</string>
     <string name="alarm_sound">Ton</string>
     <string name="alarm_default_sound">Standard-Weckton</string>
-    <string name="alarm_vibrate_only">Nur vibrieren</string>
+    <string name="sound_default">Standard (%s)</string>
+    <string name="sound_silent">Lautlos</string>
+    <string name="sound_add">Ton hinzufügen</string>
+    <string name="sound_yours">Eigene Töne</string>
+    <string name="sound_phone">Töne des Telefons</string>
+    <string name="sound_error">Diese Datei kann nicht abgespielt werden.</string>
     <string name="alarm_every_day">Jeden Tag</string>
     <string name="alarm_delete">Löschen</string>
     <string name="alarm_save">Speichern</string>

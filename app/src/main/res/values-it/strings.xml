@@ -98,7 +98,12 @@
     <string name="alarm_slide">Scorri per fermare</string>
     <string name="alarm_sound">Suono</string>
     <string name="alarm_default_sound">Suono sveglia predefinito</string>
-    <string name="alarm_vibrate_only">Solo vibrazione</string>
+    <string name="sound_default">Predefinito (%s)</string>
+    <string name="sound_silent">Silenzioso</string>
+    <string name="sound_add">Aggiungi un suono</string>
+    <string name="sound_yours">I tuoi suoni</string>
+    <string name="sound_phone">Suoni del telefono</string>
+    <string name="sound_error">Impossibile riprodurre questo file.</string>
     <string name="alarm_every_day">Ogni giorno</string>
     <string name="alarm_delete">Elimina</string>
     <string name="alarm_save">Salva</string>

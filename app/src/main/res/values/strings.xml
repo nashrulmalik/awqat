@@ -99,7 +99,12 @@
     <string name="alarm_slide">Slide to stop</string>
     <string name="alarm_sound">Sound</string>
     <string name="alarm_default_sound">Default alarm sound</string>
-    <string name="alarm_vibrate_only">Vibrate only</string>
+    <string name="sound_default">Default (%s)</string>
+    <string name="sound_silent">Silent</string>
+    <string name="sound_add">Add a sound</string>
+    <string name="sound_yours">Your sounds</string>
+    <string name="sound_phone">Phone sounds</string>
+    <string name="sound_error">This file cannot be played.</string>
     <string name="alarm_every_day">Every day</string>
     <string name="alarm_delete">Delete</string>
     <string name="alarm_save">Save</string>

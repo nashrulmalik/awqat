@@ -98,7 +98,12 @@
     <string name="alarm_slide">スライドして停止</string>
     <string name="alarm_sound">サウンド</string>
     <string name="alarm_default_sound">デフォルトのアラーム音</string>
-    <string name="alarm_vibrate_only">バイブのみ</string>
+    <string name="sound_default">デフォルト（%s）</string>
+    <string name="sound_silent">サイレント</string>
+    <string name="sound_add">音を追加</string>
+    <string name="sound_yours">追加した音</string>
+    <string name="sound_phone">スマートフォンの音</string>
+    <string name="sound_error">このファイルは再生できません。</string>
     <string name="alarm_every_day">毎日</string>
     <string name="alarm_delete">削除</string>
     <string name="alarm_save">保存</string>

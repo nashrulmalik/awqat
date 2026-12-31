@@ -98,7 +98,12 @@
     <string name="alarm_slide">Geser untuk mematikan</string>
     <string name="alarm_sound">Suara</string>
     <string name="alarm_default_sound">Suara alarm bawaan</string>
-    <string name="alarm_vibrate_only">Getar saja</string>
+    <string name="sound_default">Bawaan (%s)</string>
+    <string name="sound_silent">Tanpa suara</string>
+    <string name="sound_add">Tambah suara</string>
+    <string name="sound_yours">Suara milikmu</string>
+    <string name="sound_phone">Suara HP</string>
+    <string name="sound_error">Berkas ini tidak bisa diputar.</string>
     <string name="alarm_every_day">Setiap hari</string>
     <string name="alarm_delete">Hapus</string>
     <string name="alarm_save">Simpan</string>

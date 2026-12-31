@@ -98,7 +98,12 @@
     <string name="alarm_slide">滑动以停止</string>
     <string name="alarm_sound">声音</string>
     <string name="alarm_default_sound">默认闹钟铃声</string>
-    <string name="alarm_vibrate_only">仅振动</string>
+    <string name="sound_default">默认（%s）</string>
+    <string name="sound_silent">静音</string>
+    <string name="sound_add">添加声音</string>
+    <string name="sound_yours">你的声音</string>
+    <string name="sound_phone">手机声音</string>
+    <string name="sound_error">无法播放此文件。</string>
     <string name="alarm_every_day">每天</string>
     <string name="alarm_delete">删除</string>
     <string name="alarm_save">保存</string>

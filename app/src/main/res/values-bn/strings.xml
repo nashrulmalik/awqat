@@ -98,7 +98,12 @@
     <string name="alarm_slide">বন্ধ করতে স্লাইড করুন</string>
     <string name="alarm_sound">শব্দ</string>
     <string name="alarm_default_sound">ডিফল্ট অ্যালার্মের শব্দ</string>
-    <string name="alarm_vibrate_only">শুধু কম্পন</string>
+    <string name="sound_default">ডিফল্ট (%s)</string>
+    <string name="sound_silent">নীরব</string>
+    <string name="sound_add">শব্দ যোগ করুন</string>
+    <string name="sound_yours">আপনার শব্দ</string>
+    <string name="sound_phone">ফোনের শব্দ</string>
+    <string name="sound_error">এই ফাইলটি চালানো যাচ্ছে না।</string>
     <string name="alarm_every_day">প্রতিদিন</string>
     <string name="alarm_delete">মুছুন</string>
     <string name="alarm_save">সংরক্ষণ করুন</string>

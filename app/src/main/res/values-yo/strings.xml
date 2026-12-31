@@ -98,7 +98,12 @@
     <string name="alarm_slide">Fà á láti dá a dúró</string>
     <string name="alarm_sound">Ohùn</string>
     <string name="alarm_default_sound">Ohùn ìtaníjí àtilẹ̀wá</string>
-    <string name="alarm_vibrate_only">Gbígbọ̀n nìkan</string>
+    <string name="sound_default">Àtilẹ̀wá (%s)</string>
+    <string name="sound_silent">Láìsí ohùn</string>
+    <string name="sound_add">Fi ohùn kan kún un</string>
+    <string name="sound_yours">Àwọn ohùn rẹ</string>
+    <string name="sound_phone">Àwọn ohùn fóònù</string>
+    <string name="sound_error">Fáìlì yìí kò ṣeé gbọ́.</string>
     <string name="alarm_every_day">Ojoojúmọ́</string>
     <string name="alarm_delete">Pa rẹ́</string>
     <string name="alarm_save">Fi pamọ́</string>

@@ -98,7 +98,12 @@
     <string name="alarm_slide">برای توقف بکشید</string>
     <string name="alarm_sound">صدا</string>
     <string name="alarm_default_sound">صدای پیش‌فرض هشدار</string>
-    <string name="alarm_vibrate_only">فقط لرزش</string>
+    <string name="sound_default">پیش‌فرض (%s)</string>
+    <string name="sound_silent">بی‌صدا</string>
+    <string name="sound_add">افزودن صدا</string>
+    <string name="sound_yours">صداهای شما</string>
+    <string name="sound_phone">صداهای تلفن</string>
+    <string name="sound_error">این فایل پخش نمی‌شود.</string>
     <string name="alarm_every_day">هر روز</string>
     <string name="alarm_delete">حذف</string>
     <string name="alarm_save">ذخیره</string>

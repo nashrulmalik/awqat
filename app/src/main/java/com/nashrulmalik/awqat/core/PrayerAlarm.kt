@@ -26,13 +26,14 @@ data class PrayerAlarm(
     /** The days on which it rings, which near midnight can differ from the prayer's own day. */
     val days: Set<DayOfWeek> = DayOfWeek.entries.toSet(),
     val enabled: Boolean = true,
-    /** A sound's URI, null for the phone's default alarm sound, or [VIBRATE_ONLY]. */
+    /** A sound's URI, null for the phone's default alarm sound, or [SILENT]. */
     val sound: String? = null,
     /** What the alarm is for, in the user's words; may be empty. */
     val label: String = "",
+    val vibrate: Boolean = true,
 ) : Serializable { // so that an unsaved edit survives turning the screen
     companion object {
-        const val VIBRATE_ONLY = ""
+        const val SILENT = ""
         const val MAX_OFFSET = 180
         const val MAX_LABEL = 40
     }

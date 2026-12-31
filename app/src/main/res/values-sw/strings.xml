@@ -98,7 +98,12 @@
     <string name="alarm_slide">Telezesha ili kuzima</string>
     <string name="alarm_sound">Sauti</string>
     <string name="alarm_default_sound">Sauti ya kawaida ya kengele</string>
-    <string name="alarm_vibrate_only">Tetema tu</string>
+    <string name="sound_default">Chaguomsingi (%s)</string>
+    <string name="sound_silent">Kimya</string>
+    <string name="sound_add">Ongeza sauti</string>
+    <string name="sound_yours">Sauti zako</string>
+    <string name="sound_phone">Sauti za simu</string>
+    <string name="sound_error">Faili hii haiwezi kuchezwa.</string>
     <string name="alarm_every_day">Kila siku</string>
     <string name="alarm_delete">Futa</string>
     <string name="alarm_save">Hifadhi</string>

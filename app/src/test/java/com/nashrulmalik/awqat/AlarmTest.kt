@@ -231,8 +231,8 @@ class AlarmTest {
     fun survivesARestart() {
         val alarms = listOf(
             PrayerAlarm(1, AlarmTime.FAJR, -30, setOf(DayOfWeek.MONDAY, DayOfWeek.SUNDAY), false, "content://media/1", "Sahur"),
-            PrayerAlarm(2, AlarmTime.ISHA, 15, sound = PrayerAlarm.VIBRATE_ONLY),
-            PrayerAlarm(3, AlarmTime.SUNRISE, 0),
+            PrayerAlarm(2, AlarmTime.ISHA, 15, sound = PrayerAlarm.SILENT),
+            PrayerAlarm(3, AlarmTime.SUNRISE, 0, vibrate = false),
             PrayerAlarm(4, AlarmTime.NIGHT_LAST_THIRD, 0),
             PrayerAlarm(5, AlarmTime.IMSAK, 0),
             PrayerAlarm(6, AlarmTime.DHUHA, 0),

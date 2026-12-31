@@ -98,7 +98,12 @@
     <string name="alarm_slide">बंद करने के लिए स्लाइड करें</string>
     <string name="alarm_sound">आवाज़</string>
     <string name="alarm_default_sound">डिफ़ॉल्ट अलार्म की आवाज़</string>
-    <string name="alarm_vibrate_only">सिर्फ़ वाइब्रेट</string>
+    <string name="sound_default">डिफ़ॉल्ट (%s)</string>
+    <string name="sound_silent">साइलेंट</string>
+    <string name="sound_add">आवाज़ जोड़ें</string>
+    <string name="sound_yours">आपकी आवाज़ें</string>
+    <string name="sound_phone">फ़ोन की आवाज़ें</string>
+    <string name="sound_error">यह फ़ाइल नहीं चल सकती।</string>
     <string name="alarm_every_day">हर दिन</string>
     <string name="alarm_delete">मिटाएँ</string>
     <string name="alarm_save">सेव करें</string>
