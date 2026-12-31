@@ -112,11 +112,9 @@
     <string name="perm_full_screen">Разрешите полноэкранные уведомления, чтобы будильник появлялся на заблокированном экране.</string>
     <string name="alarm_edit">Изменить будильник</string>
     <string name="alarm_prayer">Время молитвы</string>
-    <string name="alarm_when">Когда</string>
     <string name="alarm_side_before">До</string>
     <string name="alarm_side_after">После</string>
     <string name="alarm_gap">Интервал</string>
-    <string name="alarm_days">Дни</string>
     <string name="alarm_label">Метка</string>
     <string name="alarm_label_suhoor">Сухур</string>
     <string name="alarm_label_wake">Подъём</string>
@@ -132,7 +130,6 @@
     <string name="time_now">Сейчас: %s</string>
     <string name="no_voluntary">Сейчас не совершают добровольную молитву</string>
     <string name="starts_in">Начнётся через</string>
-    <string name="alarm_time">Время</string>
     <string name="night_middle">Середина ночи</string>
     <string name="night_last_third">Последняя треть ночи</string>
     <string name="alarm_side_at">Ровно</string>

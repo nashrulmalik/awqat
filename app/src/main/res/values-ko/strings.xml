@@ -112,11 +112,9 @@
     <string name="perm_full_screen">잠금 화면에 알람이 표시되도록 전체 화면 알림을 허용하세요.</string>
     <string name="alarm_edit">알람 수정</string>
     <string name="alarm_prayer">예배 시간</string>
-    <string name="alarm_when">언제</string>
     <string name="alarm_side_before">전</string>
     <string name="alarm_side_after">후</string>
     <string name="alarm_gap">시간 간격</string>
-    <string name="alarm_days">요일</string>
     <string name="alarm_label">라벨</string>
     <string name="alarm_label_suhoor">수후르</string>
     <string name="alarm_label_wake">기상</string>
@@ -132,7 +130,6 @@
     <string name="time_now">지금: %s</string>
     <string name="no_voluntary">지금은 임의 예배를 삼가는 시간</string>
     <string name="starts_in">시작까지</string>
-    <string name="alarm_time">시간</string>
     <string name="night_middle">밤의 중간</string>
     <string name="night_last_third">밤의 마지막 3분의 1</string>
     <string name="alarm_side_at">정각</string>

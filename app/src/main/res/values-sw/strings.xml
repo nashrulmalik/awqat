@@ -112,11 +112,9 @@
     <string name="perm_full_screen">Ruhusu arifa za skrini nzima ili kengele ionekane kwenye skrini iliyofungwa.</string>
     <string name="alarm_edit">Hariri kengele</string>
     <string name="alarm_prayer">Wakati wa swala</string>
-    <string name="alarm_when">Lini</string>
     <string name="alarm_side_before">Kabla</string>
     <string name="alarm_side_after">Baada</string>
     <string name="alarm_gap">Muda gani</string>
-    <string name="alarm_days">Siku</string>
     <string name="alarm_label">Lebo</string>
     <string name="alarm_label_suhoor">Daku</string>
     <string name="alarm_label_wake">Kuamka</string>
@@ -132,7 +130,6 @@
     <string name="time_now">Sasa: %s</string>
     <string name="no_voluntary">Si wakati wa sala za sunna</string>
     <string name="starts_in">Inaanza baada ya</string>
-    <string name="alarm_time">Wakati</string>
     <string name="night_middle">Nusu ya usiku</string>
     <string name="night_last_third">Theluthi ya mwisho ya usiku</string>
     <string name="alarm_side_at">Wakati huo</string>

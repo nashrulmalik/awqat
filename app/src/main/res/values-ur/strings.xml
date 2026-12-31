@@ -112,11 +112,9 @@
     <string name="perm_full_screen">فل اسکرین اطلاعات کی اجازت دیں تاکہ الارم لاک اسکرین پر نظر آئے۔</string>
     <string name="alarm_edit">الارم میں ترمیم</string>
     <string name="alarm_prayer">نماز کا وقت</string>
-    <string name="alarm_when">کب</string>
     <string name="alarm_side_before">پہلے</string>
     <string name="alarm_side_after">بعد</string>
     <string name="alarm_gap">کتنی دیر</string>
-    <string name="alarm_days">دن</string>
     <string name="alarm_label">لیبل</string>
     <string name="alarm_label_suhoor">سحری</string>
     <string name="alarm_label_wake">جاگنا</string>
@@ -132,7 +130,6 @@
     <string name="time_now">ابھی: %s</string>
     <string name="no_voluntary">نفل نماز کا ممنوع وقت</string>
     <string name="starts_in">شروع ہونے میں</string>
-    <string name="alarm_time">وقت</string>
     <string name="night_middle">آدھی رات</string>
     <string name="night_last_third">رات کا آخری تہائی</string>
     <string name="alarm_side_at">عین وقت</string>

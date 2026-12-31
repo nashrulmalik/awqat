@@ -112,11 +112,9 @@
     <string name="perm_full_screen">Benarkan pemberitahuan skrin penuh supaya penggera muncul pada skrin kunci.</string>
     <string name="alarm_edit">Edit penggera</string>
     <string name="alarm_prayer">Waktu solat</string>
-    <string name="alarm_when">Bila berbunyi</string>
     <string name="alarm_side_before">Sebelum</string>
     <string name="alarm_side_after">Selepas</string>
     <string name="alarm_gap">Berapa lama</string>
-    <string name="alarm_days">Hari</string>
     <string name="alarm_label">Label</string>
     <string name="alarm_label_suhoor">Sahur</string>
     <string name="alarm_label_wake">Bangun pagi</string>
@@ -132,7 +130,6 @@
     <string name="time_now">Sekarang waktu %s</string>
     <string name="no_voluntary">Waktu larangan solat sunat</string>
     <string name="starts_in">Masuk dalam</string>
-    <string name="alarm_time">Waktu</string>
     <string name="night_middle">Pertengahan malam</string>
     <string name="night_last_third">Sepertiga malam terakhir</string>
     <string name="alarm_side_at">Tepat</string>

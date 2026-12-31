@@ -112,11 +112,9 @@
     <string name="perm_full_screen">Autorisez les notifications en plein écran pour afficher l\'alarme sur l\'écran verrouillé.</string>
     <string name="alarm_edit">Modifier l\'alarme</string>
     <string name="alarm_prayer">Heure de prière</string>
-    <string name="alarm_when">Quand</string>
     <string name="alarm_side_before">Avant</string>
     <string name="alarm_side_after">Après</string>
     <string name="alarm_gap">Combien de temps</string>
-    <string name="alarm_days">Jours</string>
     <string name="alarm_label">Libellé</string>
     <string name="alarm_label_suhoor">Souhour</string>
     <string name="alarm_label_wake">Réveil</string>
@@ -132,7 +130,6 @@
     <string name="time_now">Maintenant : %s</string>
     <string name="no_voluntary">Pas de prière surérogatoire à cette heure</string>
     <string name="starts_in">Commence dans</string>
-    <string name="alarm_time">Moment</string>
     <string name="night_middle">Milieu de la nuit</string>
     <string name="night_last_third">Dernier tiers de la nuit</string>
     <string name="alarm_side_at">À l\'heure</string>

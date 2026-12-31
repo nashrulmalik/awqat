@@ -112,11 +112,9 @@
     <string name="perm_full_screen">Permite las notificaciones a pantalla completa para ver la alarma en la pantalla de bloqueo.</string>
     <string name="alarm_edit">Editar alarma</string>
     <string name="alarm_prayer">Hora de oración</string>
-    <string name="alarm_when">Cuándo</string>
     <string name="alarm_side_before">Antes</string>
     <string name="alarm_side_after">Después</string>
     <string name="alarm_gap">Cuánto tiempo</string>
-    <string name="alarm_days">Días</string>
     <string name="alarm_label">Etiqueta</string>
     <string name="alarm_label_suhoor">Suhur</string>
     <string name="alarm_label_wake">Despertar</string>
@@ -132,7 +130,6 @@
     <string name="time_now">Ahora: %s</string>
     <string name="no_voluntary">Ahora no se hacen oraciones voluntarias</string>
     <string name="starts_in">Empieza en</string>
-    <string name="alarm_time">Momento</string>
     <string name="night_middle">Mitad de la noche</string>
     <string name="night_last_third">Último tercio de la noche</string>
     <string name="alarm_side_at">A la hora</string>

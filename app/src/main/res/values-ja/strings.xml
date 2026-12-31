@@ -112,11 +112,9 @@
     <string name="perm_full_screen">ロック画面にアラームを表示するため、全画面通知を許可してください。</string>
     <string name="alarm_edit">アラームを編集</string>
     <string name="alarm_prayer">礼拝時刻</string>
-    <string name="alarm_when">タイミング</string>
     <string name="alarm_side_before">前</string>
     <string name="alarm_side_after">後</string>
     <string name="alarm_gap">時間の長さ</string>
-    <string name="alarm_days">曜日</string>
     <string name="alarm_label">ラベル</string>
     <string name="alarm_label_suhoor">スフール</string>
     <string name="alarm_label_wake">起床</string>
@@ -132,7 +130,6 @@
     <string name="time_now">現在：%s</string>
     <string name="no_voluntary">今は任意の礼拝を控える時間</string>
     <string name="starts_in">開始まで</string>
-    <string name="alarm_time">時刻</string>
     <string name="night_middle">夜の半ば</string>
     <string name="night_last_third">夜の最後の3分の1</string>
     <string name="alarm_side_at">ちょうど</string>

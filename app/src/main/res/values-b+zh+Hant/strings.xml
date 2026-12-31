@@ -112,11 +112,9 @@
     <string name="perm_full_screen">請允許全螢幕通知，讓鬧鐘顯示在鎖定畫面上。</string>
     <string name="alarm_edit">編輯鬧鐘</string>
     <string name="alarm_prayer">禮拜時間</string>
-    <string name="alarm_when">何時</string>
     <string name="alarm_side_before">之前</string>
     <string name="alarm_side_after">之後</string>
     <string name="alarm_gap">時長</string>
-    <string name="alarm_days">日期</string>
     <string name="alarm_label">標籤</string>
     <string name="alarm_label_suhoor">封齋飯</string>
     <string name="alarm_label_wake">起床</string>
@@ -132,7 +130,6 @@
     <string name="time_now">現在：%s</string>
     <string name="no_voluntary">此時不宜禮副功拜</string>
     <string name="starts_in">距開始還有</string>
-    <string name="alarm_time">時間</string>
     <string name="night_middle">夜半</string>
     <string name="night_last_third">後三分之一夜</string>
     <string name="alarm_side_at">準時</string>

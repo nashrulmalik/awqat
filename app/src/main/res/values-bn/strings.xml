@@ -112,11 +112,9 @@
     <string name="perm_full_screen">ফুল-স্ক্রিন বিজ্ঞপ্তির অনুমতি দিন, যাতে লক স্ক্রিনে অ্যালার্ম দেখা যায়।</string>
     <string name="alarm_edit">অ্যালার্ম সম্পাদনা</string>
     <string name="alarm_prayer">নামাজের সময়</string>
-    <string name="alarm_when">কখন</string>
     <string name="alarm_side_before">আগে</string>
     <string name="alarm_side_after">পরে</string>
     <string name="alarm_gap">কতক্ষণ</string>
-    <string name="alarm_days">দিন</string>
     <string name="alarm_label">লেবেল</string>
     <string name="alarm_label_suhoor">সেহরি</string>
     <string name="alarm_label_wake">ঘুম থেকে ওঠা</string>
@@ -132,7 +130,6 @@
     <string name="time_now">এখন: %s</string>
     <string name="no_voluntary">এখন নফল নামাজের নিষিদ্ধ সময়</string>
     <string name="starts_in">শুরু হতে বাকি</string>
-    <string name="alarm_time">সময়</string>
     <string name="night_middle">মধ্যরাত</string>
     <string name="night_last_third">রাতের শেষ তৃতীয়াংশ</string>
     <string name="alarm_side_at">ঠিক সময়ে</string>

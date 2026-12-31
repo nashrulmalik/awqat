@@ -112,11 +112,9 @@
     <string name="perm_full_screen">Consenti le notifiche a schermo intero per vedere la sveglia nella schermata di blocco.</string>
     <string name="alarm_edit">Modifica sveglia</string>
     <string name="alarm_prayer">Orario di preghiera</string>
-    <string name="alarm_when">Quando</string>
     <string name="alarm_side_before">Prima</string>
     <string name="alarm_side_after">Dopo</string>
     <string name="alarm_gap">Quanto tempo</string>
-    <string name="alarm_days">Giorni</string>
     <string name="alarm_label">Etichetta</string>
     <string name="alarm_label_suhoor">Suhur</string>
     <string name="alarm_label_wake">Sveglia</string>
@@ -132,7 +130,6 @@
     <string name="time_now">Ora: %s</string>
     <string name="no_voluntary">Ora niente preghiere volontarie</string>
     <string name="starts_in">Inizia tra</string>
-    <string name="alarm_time">Momento</string>
     <string name="night_middle">Metà della notte</string>
     <string name="night_last_third">Ultimo terzo della notte</string>
     <string name="alarm_side_at">All\'ora</string>

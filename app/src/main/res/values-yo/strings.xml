@@ -112,11 +112,9 @@
     <string name="perm_full_screen">Gba ìfitónilétí ojú ìbòjú kíkún láàyè kí ìtaníjí hàn lórí ìbòjú títì.</string>
     <string name="alarm_edit">Ṣàtúnṣe ìtaníjí</string>
     <string name="alarm_prayer">Àkókò ìrun</string>
-    <string name="alarm_when">Ìgbà wo</string>
     <string name="alarm_side_before">Ṣáájú</string>
     <string name="alarm_side_after">Lẹ́yìn</string>
     <string name="alarm_gap">Báwo ló ṣe pẹ́ tó</string>
-    <string name="alarm_days">Ọjọ́</string>
     <string name="alarm_label">Àmì</string>
     <string name="alarm_label_suhoor">Sààrì</string>
     <string name="alarm_label_wake">Jíjí</string>
@@ -132,7 +130,6 @@
     <string name="time_now">Nísinsìnyí: %s</string>
     <string name="no_voluntary">Àkókò tí a kò gbọdọ̀ kí nọ́fílà</string>
     <string name="starts_in">Yóò bẹ̀rẹ̀ ní</string>
-    <string name="alarm_time">Àkókò</string>
     <string name="night_middle">Àárín òru</string>
     <string name="night_last_third">Ìdá mẹ́ta ìkẹyìn òru</string>
     <string name="alarm_side_at">Ní àkókò</string>

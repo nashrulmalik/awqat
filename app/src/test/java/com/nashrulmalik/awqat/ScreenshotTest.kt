@@ -22,6 +22,8 @@ import android.widget.TextView
 import androidx.activity.ComponentActivity
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.key
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
@@ -30,6 +32,7 @@ import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -66,6 +69,7 @@ import com.nashrulmalik.awqat.data.nameIn
 import com.nashrulmalik.awqat.ui.AwqatRoot
 import com.nashrulmalik.awqat.ui.AwqatTheme
 import com.nashrulmalik.awqat.ui.LANGUAGES
+import com.nashrulmalik.awqat.ui.LabelInput
 import com.nashrulmalik.awqat.ui.PlacePicker
 import com.nashrulmalik.awqat.ui.QiblaContent
 import com.nashrulmalik.awqat.ui.Tab
@@ -284,8 +288,10 @@ class ScreenshotTest {
         assertEquals(PrayerAlarm(1, AlarmTime.FAJR, -30), saved())
 
         compose.onNodeWithText("30 mnt sebelum Subuh").performClick()
-        fun top(text: String) = compose.onNodeWithText(text).fetchSemanticsNode().positionInRoot.y
-        assertTrue(top("Sebelum") < top("Subuh") && top("Subuh") < top("Berapa lama"))
+        val length = compose.onNodeWithContentDescription("Berapa lama")
+        fun top(node: SemanticsNodeInteraction) = node.fetchSemanticsNode().positionInRoot.y
+        assertTrue(top(compose.onNodeWithText("Sebelum")) < top(compose.onNodeWithText("Subuh")))
+        assertTrue(top(compose.onNodeWithText("Subuh")) < top(length))
         compose.onNodeWithText("Sesudah").performScrollTo().performClick()
         compose.onNodeWithContentDescription("Tambah").performScrollTo().performClick()
         compose.onNodeWithText("Simpan").performClick()
@@ -298,7 +304,7 @@ class ScreenshotTest {
 
         compose.onNodeWithText("31 mnt setelah Subuh").performClick()
         compose.onNodeWithText("Saat").performScrollTo().performClick()
-        compose.onNodeWithText("Berapa lama").assertDoesNotExist()
+        length.assertDoesNotExist()
         compose.onNodeWithText("Simpan").performClick()
         assertEquals(0, saved().offset)
 
@@ -359,25 +365,24 @@ class ScreenshotTest {
     }
 
     @Test @Config(qualifiers = "in-w392dp-h750dp-xhdpi")
-    fun alarmLabel() {
-        editor("alarm_label_before")
-        fun saved() = SettingsStore.get(context).flow.value.alarms.first { it.id == 2 }.label
-        fun open() = compose.onAllNodes(hasText("10", substring = true) and hasClickAction()).onFirst().performClick()
-        val chip = compose.onNode(hasText("Sholat malam") and hasClickAction() and !hasSetTextAction())
-        chip.performScrollTo().performClick().assertIsSelected()
-        compose.onNodeWithText("Suara").performScrollTo()
-        compose.waitForIdle()
-        save("alarm_label", draw(compose.activity.window.decorView))
-        compose.onNodeWithText("Simpan").performClick()
-        assertEquals("Sholat malam", saved())
-        compose.onNodeWithText("Sholat malam").assertExists() // in the list
+    fun alarmLabelInput() { // outside its dialog, where a text field never lets the test rest
+        var label by mutableStateOf("Sahur")
+        compose.setContent { AwqatTheme { Surface { LabelInput(label) { label = it } } } }
+        compose.onNode(hasText("Sahur") and !hasSetTextAction()).assertIsSelected().performClick()
+        assertEquals("", label)
+        compose.onNode(hasSetTextAction()).performTextInput("  Kajian " + "x".repeat(60))
+        assertEquals("  Kajian " + "x".repeat(31), label)
+        save("alarm_label_input", draw(compose.activity.window.decorView))
+    }
 
-        open()
-        chip.performScrollTo().performClick() // off again
-        val input = compose.onNode(hasSetTextAction())
-        input.performScrollTo().performTextInput("  Kajian " + "x".repeat(60))
-        compose.onNodeWithText("Simpan").performClick()
-        assertEquals("Kajian " + "x".repeat(31), saved())
+    /** On a phone of a usual size everything can be seen at once. */
+    @Test @Config(qualifiers = "in-w392dp-h773dp-xhdpi")
+    fun alarmEditorNeedsNoScrolling() {
+        editor("alarm_compact") // with the buttons for the days, the longest it gets
+        compose.waitForIdle()
+        save("alarm_compact", draw(compose.activity.window.decorView))
+        val last = compose.onNodeWithText("Getar").fetchSemanticsNode()
+        assertEquals(last.size.height.toFloat(), last.boundsInRoot.height, 1f) // not cut off
     }
 
     @Test @Config(qualifiers = "in-w392dp-h1300dp-xhdpi")

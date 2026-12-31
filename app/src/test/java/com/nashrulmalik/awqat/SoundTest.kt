@@ -184,6 +184,7 @@ class SoundTest {
         compose.onNodeWithText("Setiap hari").performScrollTo().assertIsOff()
         compose.onNodeWithText("Simpan").performClick()
         assertEquals(5, saved.days.size)
+        assertEquals("Sahur", saved.label)
     }
 
     @Test

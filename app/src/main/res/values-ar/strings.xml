@@ -112,11 +112,9 @@
     <string name="perm_full_screen">اسمح بإشعارات ملء الشاشة ليظهر المنبه على شاشة القفل.</string>
     <string name="alarm_edit">تعديل المنبه</string>
     <string name="alarm_prayer">وقت الصلاة</string>
-    <string name="alarm_when">متى</string>
     <string name="alarm_side_before">قبل</string>
     <string name="alarm_side_after">بعد</string>
     <string name="alarm_gap">المدة</string>
-    <string name="alarm_days">الأيام</string>
     <string name="alarm_label">التسمية</string>
     <string name="alarm_label_suhoor">السحور</string>
     <string name="alarm_label_wake">الاستيقاظ</string>
@@ -132,7 +130,6 @@
     <string name="time_now">الآن وقت %s</string>
     <string name="no_voluntary">وقت النهي عن صلاة النافلة</string>
     <string name="starts_in">يبدأ بعد</string>
-    <string name="alarm_time">الوقت</string>
     <string name="night_middle">منتصف الليل</string>
     <string name="night_last_third">الثلث الأخير من الليل</string>
     <string name="alarm_side_at">عند</string>

@@ -112,11 +112,9 @@
     <string name="perm_full_screen">Erlaube Vollbild-Benachrichtigungen, damit der Wecker auf dem Sperrbildschirm erscheint.</string>
     <string name="alarm_edit">Wecker bearbeiten</string>
     <string name="alarm_prayer">Gebetszeit</string>
-    <string name="alarm_when">Wann</string>
     <string name="alarm_side_before">Davor</string>
     <string name="alarm_side_after">Danach</string>
     <string name="alarm_gap">Wie lange</string>
-    <string name="alarm_days">Tage</string>
     <string name="alarm_label">Bezeichnung</string>
     <string name="alarm_label_suhoor">Suhur</string>
     <string name="alarm_label_wake">Aufstehen</string>
@@ -132,7 +130,6 @@
     <string name="time_now">Jetzt: %s</string>
     <string name="no_voluntary">Jetzt keine freiwilligen Gebete</string>
     <string name="starts_in">Beginnt in</string>
-    <string name="alarm_time">Zeitpunkt</string>
     <string name="night_middle">Mitte der Nacht</string>
     <string name="night_last_third">Letztes Drittel der Nacht</string>
     <string name="alarm_side_at">Genau</string>

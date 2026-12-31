@@ -112,11 +112,9 @@
     <string name="perm_full_screen">Izinkan notifikasi layar penuh agar alarm tampil di layar kunci.</string>
     <string name="alarm_edit">Ubah alarm</string>
     <string name="alarm_prayer">Waktu sholat</string>
-    <string name="alarm_when">Kapan berbunyi</string>
     <string name="alarm_side_before">Sebelum</string>
     <string name="alarm_side_after">Sesudah</string>
     <string name="alarm_gap">Berapa lama</string>
-    <string name="alarm_days">Hari</string>
     <string name="alarm_label">Label</string>
     <string name="alarm_label_suhoor">Sahur</string>
     <string name="alarm_label_wake">Bangun pagi</string>
@@ -132,7 +130,6 @@
     <string name="time_now">Sekarang waktu %s</string>
     <string name="no_voluntary">Waktu larangan sholat sunnah</string>
     <string name="starts_in">Tiba dalam</string>
-    <string name="alarm_time">Waktu</string>
     <string name="night_middle">Pertengahan malam</string>
     <string name="night_last_third">Sepertiga malam terakhir</string>
     <string name="alarm_side_at">Saat</string>

@@ -113,11 +113,9 @@
     <string name="perm_full_screen">Allow full-screen notifications so the alarm appears on the lock screen.</string>
     <string name="alarm_edit">Edit alarm</string>
     <string name="alarm_prayer">Prayer time</string>
-    <string name="alarm_when">When</string>
     <string name="alarm_side_before">Before</string>
     <string name="alarm_side_after">After</string>
     <string name="alarm_gap">How long</string>
-    <string name="alarm_days">Days</string>
     <string name="alarm_label">Label</string>
     <string name="alarm_label_suhoor">Suhoor</string>
     <string name="alarm_label_wake">Wake up</string>
@@ -133,7 +131,6 @@
     <string name="time_now">Now: %s</string>
     <string name="no_voluntary">No voluntary prayers at this time</string>
     <string name="starts_in">Starts in</string>
-    <string name="alarm_time">Time</string>
     <string name="night_middle">Middle of the night</string>
     <string name="night_last_third">Last third of the night</string>
     <string name="alarm_side_at">At</string>

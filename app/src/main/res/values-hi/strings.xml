@@ -112,11 +112,9 @@
     <string name="perm_full_screen">फ़ुल-स्क्रीन सूचनाओं की अनुमति दें ताकि अलार्म लॉक स्क्रीन पर दिखे।</string>
     <string name="alarm_edit">अलार्म बदलें</string>
     <string name="alarm_prayer">नमाज़ का समय</string>
-    <string name="alarm_when">कब</string>
     <string name="alarm_side_before">पहले</string>
     <string name="alarm_side_after">बाद</string>
     <string name="alarm_gap">कितनी देर</string>
-    <string name="alarm_days">दिन</string>
     <string name="alarm_label">लेबल</string>
     <string name="alarm_label_suhoor">सहरी</string>
     <string name="alarm_label_wake">जागना</string>
@@ -132,7 +130,6 @@
     <string name="time_now">अभी: %s</string>
     <string name="no_voluntary">अभी नफ़्ल नमाज़ का मना वक़्त है</string>
     <string name="starts_in">शुरू होने में</string>
-    <string name="alarm_time">समय</string>
     <string name="night_middle">आधी रात</string>
     <string name="night_last_third">रात का आख़िरी तिहाई</string>
     <string name="alarm_side_at">ठीक समय</string>

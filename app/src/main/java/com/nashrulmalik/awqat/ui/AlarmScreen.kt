@@ -4,6 +4,7 @@ package com.nashrulmalik.awqat.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
@@ -18,10 +19,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -53,7 +54,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -253,7 +253,7 @@ fun AlarmEditor(
                 update { it.withAlarm(alarm.copy(enabled = true, label = alarm.label.trim())) }
                 close()
             },
-            Modifier.fillMaxWidth().padding(16.dp).heightIn(min = 56.dp),
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).heightIn(min = 56.dp),
         ) { Text(stringResource(R.string.alarm_save), style = MaterialTheme.typography.titleMedium) }
     }
 }
@@ -281,64 +281,61 @@ private fun AlarmFields(
 
     Column(
         modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(20.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Surface(color = MaterialTheme.colorScheme.primaryContainer, shape = MaterialTheme.shapes.extraLarge) {
-            Column(Modifier.fillMaxWidth().padding(20.dp)) {
-                Text(
-                    AlarmController.describe(context, formats, alarm),
-                    style = MaterialTheme.typography.titleMedium,
-                )
-                next?.let {
-                    Text(formats.time(it.toLocalTime()), style = MaterialTheme.typography.displayMediumEmphasized)
-                    Text(
-                        stringResource(R.string.alarm_next, formats.weekday(it.toLocalDate())),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp),
+                Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(AlarmController.describe(context, formats, alarm), style = MaterialTheme.typography.titleMedium)
+                    next?.let {
+                        Text(
+                            stringResource(R.string.alarm_next, formats.weekday(it.toLocalDate())),
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                    }
                 }
+                next?.let { Text(formats.time(it.toLocalTime()), style = MaterialTheme.typography.displaySmallEmphasized, maxLines = 1) }
             }
         }
         // In the order of the sentence they make: before, Fajr, 30 minutes.
-        Field(stringResource(R.string.alarm_when)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
-                listOf(
-                    Triple(-1, R.string.alarm_side_before, ButtonGroupDefaults.connectedLeadingButtonShapes()),
-                    Triple(0, R.string.alarm_side_at, ButtonGroupDefaults.connectedMiddleButtonShapes()),
-                    Triple(1, R.string.alarm_side_after, ButtonGroupDefaults.connectedTrailingButtonShapes()),
-                ).forEach { (value, text, shapes) ->
-                    ToggleButton(
-                        side == value, { set(value) }, Modifier.weight(1f), shapes = shapes,
-                        contentPadding = PaddingValues(horizontal = 8.dp),
-                    ) { Text(stringResource(text), maxLines = 1) }
-                }
+        Row(horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
+            listOf(
+                Triple(-1, R.string.alarm_side_before, ButtonGroupDefaults.connectedLeadingButtonShapes()),
+                Triple(0, R.string.alarm_side_at, ButtonGroupDefaults.connectedMiddleButtonShapes()),
+                Triple(1, R.string.alarm_side_after, ButtonGroupDefaults.connectedTrailingButtonShapes()),
+            ).forEach { (value, text, shapes) ->
+                ToggleButton(
+                    side == value, { set(value) }, Modifier.weight(1f), shapes = shapes,
+                    contentPadding = PaddingValues(horizontal = 8.dp),
+                ) { Text(stringResource(text), maxLines = 1) }
             }
         }
-        Field(stringResource(R.string.alarm_time)) {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                val times = AlarmTime.entries.filter { it != AlarmTime.IMSAK || settings.hasImsak || alarm.time == it }
-                times.forEach { time ->
-                    // An offset meant for a prayer makes no sense here, where most want the time itself.
-                    val toExact = time.prayer == null && alarm.time.prayer != null
-                    ToggleButton(
-                        alarm.time == time,
-                        { onChange(alarm.copy(time = time, offset = if (toExact) 0 else alarm.offset)) },
-                    ) { Text(stringResource(time.nameRes())) }
-                }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            val times = AlarmTime.entries.filter { it != AlarmTime.IMSAK || settings.hasImsak || alarm.time == it }
+            times.forEach { time ->
+                // An offset meant for a prayer makes no sense here, where most want the time itself.
+                val toExact = time.prayer == null && alarm.time.prayer != null
+                ToggleButton(
+                    alarm.time == time,
+                    { onChange(alarm.copy(time = time, offset = if (toExact) 0 else alarm.offset)) },
+                    contentPadding = PaddingValues(horizontal = 12.dp),
+                ) { Text(stringResource(time.nameRes())) }
             }
         }
         if (side != 0) {
             val gap = stringResource(R.string.alarm_gap)
-            Field(gap, trailing = { Text(formats.duration(minutes), style = MaterialTheme.typography.titleMediumEmphasized) }) {
-                // The slider moves in steps of five minutes, the buttons by one.
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    StepButton(R.drawable.ic_remove, R.string.decrease, minutes > 1) { set(side, minutes - 1) }
-                    Slider(
-                        minutes.toFloat(), { set(side, ((it / 5).roundToInt() * 5).coerceAtLeast(1)) },
-                        Modifier.weight(1f).semantics { contentDescription = gap },
-                        valueRange = 1f..PrayerAlarm.MAX_OFFSET.toFloat(),
-                    )
-                    StepButton(R.drawable.ic_add, R.string.increase, minutes < PrayerAlarm.MAX_OFFSET) { set(side, minutes + 1) }
-                }
+            // The slider moves in steps of five minutes, the buttons by one.
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                StepButton(R.drawable.ic_remove, R.string.decrease, minutes > 1) { set(side, minutes - 1) }
+                Slider(
+                    minutes.toFloat(), { set(side, ((it / 5).roundToInt() * 5).coerceAtLeast(1)) },
+                    Modifier.weight(1f).semantics { contentDescription = gap },
+                    valueRange = 1f..PrayerAlarm.MAX_OFFSET.toFloat(),
+                )
+                StepButton(R.drawable.ic_add, R.string.increase, minutes < PrayerAlarm.MAX_OFFSET) { set(side, minutes + 1) }
             }
         }
         // What the switch returns to when it is turned off.
@@ -347,47 +344,63 @@ private fun AlarmFields(
         }
         // Not derived from the days, or the buttons would vanish under the finger that picks the seventh.
         var everyDay by rememberSaveable { mutableStateOf(alarm.days.size == 7) }
-        Field(
-            stringResource(R.string.alarm_days),
-            trailing = {
-                Row(
-                    Modifier.toggleable(everyDay, role = Role.Switch) { on ->
-                        everyDay = on
-                        onChange(alarm.copy(days = if (on) DayOfWeek.entries.toSet() else someDays))
-                    }.heightIn(min = 48.dp),
-                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Text(stringResource(R.string.alarm_every_day), style = MaterialTheme.typography.bodyLarge)
-                    Switch(everyDay, null)
-                }
-            },
-        ) {
+        var naming by rememberSaveable { mutableStateOf(false) }
+        val silent = alarm.sound == PrayerAlarm.SILENT
+        Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
+            SwitchRow(R.drawable.ic_calendar, R.string.alarm_every_day, everyDay, 0) { on ->
+                everyDay = on
+                onChange(alarm.copy(days = if (on) DayOfWeek.entries.toSet() else someDays))
+            }
             if (!everyDay) {
-                DayPicker(alarm.days, formats) {
-                    if (it.size < 7) someDays = it
-                    onChange(alarm.copy(days = it))
+                Surface(color = MaterialTheme.colorScheme.surfaceContainer, shape = ListItemDefaults.segmentedShapes(1, 5).shape) {
+                    Box(Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
+                        DayPicker(alarm.days, formats) {
+                            if (it.size < 7) someDays = it
+                            onChange(alarm.copy(days = it))
+                        }
+                    }
                 }
             }
+            ValueRow(R.drawable.ic_label, R.string.alarm_label, alarm.label.ifEmpty { "–" }) { naming = true }
+            ValueRow(
+                R.drawable.ic_ringing, R.string.alarm_sound,
+                remember(alarm.sound) { Sounds.title(context, alarm.sound) ?: Sounds.title(context, null) }.orEmpty(), chooseSound,
+            )
+            // Of sound and vibration one always stays.
+            SwitchRow(R.drawable.ic_vibrate, R.string.mode_vibrate, alarm.vibrate || silent, 3, !silent) { onChange(alarm.copy(vibrate = it)) }
         }
-        Field(stringResource(R.string.alarm_label)) { LabelInput(alarm.label) { onChange(alarm.copy(label = it)) } }
-        SoundRows(alarm, onChange, chooseSound)
+        if (naming) LabelDialog(alarm.label, { naming = false }) { onChange(alarm.copy(label = it)) }
     }
 }
 
-/** An input under its label, with room for something more at the end of the label's line. */
 @Composable
-private fun Field(label: String, trailing: @Composable () -> Unit = {}, content: @Composable () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                label, Modifier.weight(1f),
-                style = MaterialTheme.typography.titleSmallEmphasized, color = MaterialTheme.colorScheme.primary,
-            )
-            trailing()
-        }
-        content()
-    }
-}
+private fun ValueRow(icon: Int, name: Int, value: String, onClick: () -> Unit) = SegmentedListItem(
+    onClick = onClick,
+    shapes = ListItemDefaults.segmentedShapes(1, 4), colors = rowColors(),
+    verticalAlignment = Alignment.CenterVertically, contentPadding = ROW,
+    leadingContent = { Icon(painterResource(icon), null, Modifier.size(24.dp)) },
+    trailingContent = {
+        Text(
+            value, Modifier.widthIn(max = 180.dp), textAlign = TextAlign.End, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            style = MaterialTheme.typography.bodyLarge,
+        )
+    },
+) { Text(stringResource(name)) }
+
+@Composable
+private fun SwitchRow(icon: Int, name: Int, on: Boolean, index: Int, enabled: Boolean = true, onChange: (Boolean) -> Unit) = SegmentedListItem(
+    checked = on, onCheckedChange = onChange, enabled = enabled,
+    // The switch alone tells whether it is on, so that the rows look like one group.
+    shapes = ListItemDefaults.segmentedShapes(index, 4).let { it.copy(selectedShape = it.shape) },
+    colors = MaterialTheme.colorScheme.surfaceContainer.let {
+        ListItemDefaults.segmentedColors(containerColor = it, selectedContainerColor = it, disabledContainerColor = it)
+    },
+    verticalAlignment = Alignment.CenterVertically, contentPadding = ROW,
+    leadingContent = { Icon(painterResource(icon), null, Modifier.size(24.dp)) },
+    trailingContent = { Switch(on, null, enabled = enabled) },
+) { Text(stringResource(name)) }
+
+private val ROW = PaddingValues(horizontal = 16.dp, vertical = 7.dp)
 
 @Composable
 private fun DayPicker(days: Set<DayOfWeek>, formats: Formats, onChange: (Set<DayOfWeek>) -> Unit) {
@@ -415,9 +428,21 @@ private fun DayPicker(days: Set<DayOfWeek>, formats: Formats, onChange: (Set<Day
     }
 }
 
-/** Free text, with the most common purposes one tap away. */
 @Composable
-private fun LabelInput(label: String, onChange: (String) -> Unit) {
+private fun LabelDialog(label: String, close: () -> Unit, onSave: (String) -> Unit) {
+    var text by rememberSaveable { mutableStateOf(label) }
+    AlertDialog(
+        onDismissRequest = close,
+        confirmButton = { TextButton({ onSave(text.trim()); close() }) { Text(stringResource(R.string.alarm_save)) } },
+        dismissButton = { TextButton(close) { Text(stringResource(R.string.close)) } },
+        title = { Text(stringResource(R.string.alarm_label)) },
+        text = { LabelInput(text) { text = it } },
+    )
+}
+
+/** Free text, with the most common purposes one tap away. Outside the dialog so that tests can type in it. */
+@Composable
+internal fun LabelInput(label: String, onChange: (String) -> Unit) {
     val focus = LocalFocusManager.current
     val name = stringResource(R.string.alarm_label)
     Column {
@@ -437,36 +462,3 @@ private fun LabelInput(label: String, onChange: (String) -> Unit) {
     }
 }
 
-/** Sound and vibration, of which one always stays. */
-@Composable
-private fun SoundRows(alarm: PrayerAlarm, onChange: (PrayerAlarm) -> Unit, chooseSound: () -> Unit) {
-    val context = LocalContext.current
-    val silent = alarm.sound == PrayerAlarm.SILENT
-    val vibrates = alarm.vibrate || silent
-    Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
-        SegmentedListItem(
-            onClick = chooseSound,
-            shapes = ListItemDefaults.segmentedShapes(0, 2), colors = rowColors(),
-            verticalAlignment = Alignment.CenterVertically,
-            leadingContent = { Icon(painterResource(R.drawable.ic_ringing), null, Modifier.size(24.dp)) },
-            trailingContent = {
-                Text(
-                    remember(alarm.sound) { Sounds.title(context, alarm.sound) ?: Sounds.title(context, null) }.orEmpty(),
-                    Modifier.widthIn(max = 180.dp), textAlign = TextAlign.End, maxLines = 2, overflow = TextOverflow.Ellipsis,
-                    style = MaterialTheme.typography.bodyLarge,
-                )
-            },
-        ) { Text(stringResource(R.string.alarm_sound)) }
-        SegmentedListItem(
-            checked = vibrates, onCheckedChange = { onChange(alarm.copy(vibrate = it)) }, enabled = !silent,
-            // The switch alone tells whether it is on, so that the two rows look like one group.
-            shapes = ListItemDefaults.segmentedShapes(1, 2).let { it.copy(selectedShape = it.shape) },
-            colors = MaterialTheme.colorScheme.surfaceContainer.let {
-                ListItemDefaults.segmentedColors(containerColor = it, selectedContainerColor = it, disabledContainerColor = it)
-            },
-            verticalAlignment = Alignment.CenterVertically,
-            leadingContent = { Icon(painterResource(R.drawable.ic_vibrate), null, Modifier.size(24.dp)) },
-            trailingContent = { Switch(vibrates, null, enabled = !silent) },
-        ) { Text(stringResource(R.string.mode_vibrate)) }
-    }
-}

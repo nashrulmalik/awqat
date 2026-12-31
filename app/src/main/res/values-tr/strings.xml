@@ -112,11 +112,9 @@
     <string name="perm_full_screen">Alarmın kilit ekranında görünmesi için tam ekran bildirimlere izin verin.</string>
     <string name="alarm_edit">Alarmı düzenle</string>
     <string name="alarm_prayer">Namaz vakti</string>
-    <string name="alarm_when">Ne zaman</string>
     <string name="alarm_side_before">Önce</string>
     <string name="alarm_side_after">Sonra</string>
     <string name="alarm_gap">Ne kadar süre</string>
-    <string name="alarm_days">Günler</string>
     <string name="alarm_label">Etiket</string>
     <string name="alarm_label_suhoor">Sahur</string>
     <string name="alarm_label_wake">Uyanma</string>
@@ -132,7 +130,6 @@
     <string name="time_now">Şu an: %s</string>
     <string name="no_voluntary">Nafile namaz için kerahat vakti</string>
     <string name="starts_in">Başlamasına kalan</string>
-    <string name="alarm_time">Vakit</string>
     <string name="night_middle">Gece yarısı</string>
     <string name="night_last_third">Gecenin son üçte biri</string>
     <string name="alarm_side_at">Vaktinde</string>
