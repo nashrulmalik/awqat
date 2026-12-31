@@ -5,7 +5,6 @@ package com.nashrulmalik.awqat.alarm
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -49,6 +48,7 @@ import com.nashrulmalik.awqat.R
 import com.nashrulmalik.awqat.core.PrayerAlarm
 import com.nashrulmalik.awqat.data.SettingsStore
 import com.nashrulmalik.awqat.ui.AwqatTheme
+import com.nashrulmalik.awqat.ui.fillScreen
 import com.nashrulmalik.awqat.ui.rememberFormats
 import com.nashrulmalik.awqat.ui.rememberNow
 import java.time.Instant
@@ -57,7 +57,7 @@ import java.time.Instant
 class AlarmActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         applyTheme()
-        enableEdgeToEdge()
+        fillScreen()
         super.onCreate(savedInstanceState)
         setShowWhenLocked(true)
         setTurnScreenOn(true)

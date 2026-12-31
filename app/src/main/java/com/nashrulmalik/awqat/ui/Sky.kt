@@ -191,8 +191,8 @@ private val STARS = listOf(
     120 to 210, 90 to 60, 50 to 130, 40 to 25, 680 to 110, 720 to 40, 350 to 255, 270 to 265,
 )
 
-private val BIRDS = listOf(Triple(245, 70, 1f), Triple(292, 100, 0.75f), Triple(212, 118, 0.65f))
-private val CLOUDS = listOf(Triple(82, 176, 1f), Triple(268, 82, 0.7f))
+private val BIRDS = listOf(Triple(232, 70, 1f), Triple(276, 100, 0.75f), Triple(208, 122, 0.65f))
+private val CLOUDS = listOf(Triple(82, 176, 1f), Triple(224, 64, 0.6f))
 
 /** The sun or the moon above a mosque. [sun] is what [sunHeight] tells and [late] what [Sky.late] does. */
 fun Modifier.skyCard(sky: Sky, colors: SkyColors, sun: Float, late: Float) = drawBehind {

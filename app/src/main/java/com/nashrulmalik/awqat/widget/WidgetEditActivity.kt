@@ -6,7 +6,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -20,6 +19,7 @@ import com.nashrulmalik.awqat.data.WidgetOptionsStore
 import com.nashrulmalik.awqat.refresh
 import com.nashrulmalik.awqat.ui.AwqatTheme
 import com.nashrulmalik.awqat.ui.WidgetEditor
+import com.nashrulmalik.awqat.ui.fillScreen
 import com.nashrulmalik.awqat.ui.rememberNow
 import java.time.Instant
 
@@ -27,7 +27,7 @@ import java.time.Instant
 class WidgetEditActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         applyTheme()
-        enableEdgeToEdge()
+        fillScreen()
         super.onCreate(savedInstanceState)
         val id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID)
         val kind = WidgetKind.placed(this).firstOrNull { it.second == id }?.first ?: return finish()

@@ -130,13 +130,13 @@ fun TodayScreen(
                             remember(schedule, now) { Sky.prayerNow(now, schedule, settings.showDhuha) }?.let {
                                 Text(stringResource(R.string.time_now, stringResource(it)), style = MaterialTheme.typography.titleMedium)
                             }
-                            FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Column {
                                 Text(
-                                    stringResource(nextName), Modifier.alignByBaseline(), fontWeight = FontWeight.Medium,
-                                    style = with(MaterialTheme.typography) { if (sky == null) headlineMediumEmphasized else headlineLargeEmphasized },
+                                    stringResource(nextName), fontWeight = FontWeight.Medium,
+                                    style = MaterialTheme.typography.headlineLargeEmphasized,
                                 )
                                 Text(
-                                    formats.time(next.until.atZone(zone).toLocalTime()), Modifier.alignByBaseline(),
+                                    formats.time(next.until.atZone(zone).toLocalTime()),
                                     style = MaterialTheme.typography.displayMediumEmphasized, maxLines = 1,
                                 )
                             }

@@ -181,6 +181,15 @@ class SkyTest {
 
     @Test fun withoutTheSky() { settings(sky = false); show("plain", at(Prayer.ASR, 15)) }
 
+    /** No strip of another colour under the navigation. */
+    @Test
+    fun navigationReachesTheBottom() {
+        settings()
+        val bitmap = show("bottom", at(Prayer.ASR, 15))
+        assertFalse(compose.activity.window.isNavigationBarContrastEnforced)
+        assertEquals(Sky.ASR.scheme(dynamicLightColorScheme(context), false).surfaceContainer, Color(bitmap.getPixel(5, bitmap.height - 3)))
+    }
+
     @Test
     fun plainOnceTurnedOff() {
         assertTrue(Settings(Places.all.first(), placeIsGuess = false).sky)
