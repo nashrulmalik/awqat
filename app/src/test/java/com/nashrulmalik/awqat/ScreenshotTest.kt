@@ -27,6 +27,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
@@ -67,6 +69,7 @@ import com.nashrulmalik.awqat.data.SilentMode
 import com.nashrulmalik.awqat.data.WidgetOptions
 import com.nashrulmalik.awqat.data.WidgetOptionsStore
 import com.nashrulmalik.awqat.data.WidgetStyle
+import com.nashrulmalik.awqat.data.WidgetTheme
 import com.nashrulmalik.awqat.data.nameIn
 import com.nashrulmalik.awqat.ui.AwqatRoot
 import com.nashrulmalik.awqat.ui.AwqatTheme
@@ -988,6 +991,7 @@ class ScreenshotTest {
             compose.onNodeWithText(label).performScrollTo().performClick()
             compose.waitForIdle()
             assertEquals(style, SettingsStore.get(context).flow.value.widgetStyle)
+            compose.onAllNodesWithText("Tema widget").assertCountEquals(if (style == WidgetStyle.CLEAR) 0 else 1)
             if (style == WidgetStyle.SEMI) save("settings_style", draw(compose.activity.window.decorView))
             for (ring in listOf(true, false)) assertEquals(opacity, opacity(styled(style, ring, "light"), ring), 0.01f)
         }
@@ -1324,12 +1328,13 @@ class ScreenshotTest {
                 if (all) return@use
                 compose.onNodeWithText(text.getString(R.string.widget_reset)).assertIsNotEnabled()
                 tap(R.string.style_semi)
+                tap(R.string.theme_dark)
                 tap(R.string.dhuha)
                 if (kind.canShowSunrise) tap(R.string.sunrise)
                 if (kind.canShowPlace) tap(R.string.widget_place) else compose.onNodeWithText(text.getString(R.string.widget_place)).assertDoesNotExist()
                 tap(R.string.widget_countdown)
                 save("own")
-                assertEquals(WidgetOptions(WidgetStyle.SEMI, kind.canShowSunrise, true, !kind.canShowPlace, false), store[id])
+                assertEquals(WidgetOptions(WidgetStyle.SEMI, kind.canShowSunrise, true, !kind.canShowPlace, false, WidgetTheme.DARK), store[id])
                 assertNull(store[other])
                 val times = { widget: Int -> shadow.getViewFor(widget).texts().map { it.text.toString() } }
                 if (kind.canShowSunrise) assertTrue("Dhuha" in times(id) && "Dhuha" !in times(other))
@@ -1343,6 +1348,7 @@ class ScreenshotTest {
                 compose.waitForIdle()
                 assertNull(store[id])
                 tap(R.string.style_clear)
+                compose.onNodeWithText(text.getString(R.string.widget_theme)).assertDoesNotExist()
                 compose.onNodeWithText(text.getString(R.string.close)).performClick()
                 assertEquals(Activity.RESULT_OK, scenario.result.resultCode)
                 assertEquals(id, scenario.result.resultData.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0))

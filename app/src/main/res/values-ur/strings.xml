@@ -155,6 +155,8 @@
     <string name="style_app">ایپ جیسا</string>
     <string name="style_semi">نیم شفاف</string>
     <string name="style_clear">شفاف</string>
+    <string name="widget_theme">ویجیٹ کی تھیم</string>
+    <string name="theme_auto">خودکار</string>
     <string name="sun">سورج کا راستہ</string>
     <string name="sun_desc">آج سورج کا سفر، پانچ نمازوں کے اوقات کے ساتھ</string>
     <string name="dial">بڑی الٹی گنتی</string>

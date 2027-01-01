@@ -155,6 +155,8 @@
     <string name="style_app">Ikut aplikasi</string>
     <string name="style_semi">Separa lut sinar</string>
     <string name="style_clear">Lut sinar</string>
+    <string name="widget_theme">Tema widget</string>
+    <string name="theme_auto">Automatik</string>
     <string name="sun">Laluan matahari</string>
     <string name="sun_desc">Perjalanan matahari hari ini, dengan lima waktu solat</string>
     <string name="dial">Kiraan detik besar</string>

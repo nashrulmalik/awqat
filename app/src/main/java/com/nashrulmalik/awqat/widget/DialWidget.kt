@@ -40,7 +40,7 @@ class DialWidget : AwqatWidget() {
             options: WidgetOptions = defaultOptions(context),
         ): RemoteViews {
             val content = WidgetContent(context, now, options)
-            val look = WidgetLook(context, now, options.style, lightWallpaper)
+            val look = WidgetLook(context, now, options, lightWallpaper)
             val views = RemoteViews(context.packageName, look.layout(R.layout.dial, R.layout.dial_clear))
             val density = context.resources.displayMetrics.density
             look.setBackground(

@@ -155,6 +155,8 @@
     <string name="style_app">Comme l’appli</string>
     <string name="style_semi">Semi-transparent</string>
     <string name="style_clear">Transparent</string>
+    <string name="widget_theme">Thème du widget</string>
+    <string name="theme_auto">Auto</string>
     <string name="sun">Course du soleil</string>
     <string name="sun_desc">La course du soleil aujourd\'hui, avec les cinq prières</string>
     <string name="dial">Grand compte à rebours</string>

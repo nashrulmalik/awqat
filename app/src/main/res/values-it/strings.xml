@@ -155,6 +155,8 @@
     <string name="style_app">Come l’app</string>
     <string name="style_semi">Semi­trasparente</string>
     <string name="style_clear">Trasparente</string>
+    <string name="widget_theme">Tema del widget</string>
+    <string name="theme_auto">Auto</string>
     <string name="sun">Percorso del sole</string>
     <string name="sun_desc">Il percorso del sole oggi, con le cinque preghiere</string>
     <string name="dial">Conto alla rovescia grande</string>

@@ -7,18 +7,18 @@ import android.content.res.ColorStateList
 import android.graphics.Color
 import android.os.Build
 import android.widget.RemoteViews
-import androidx.compose.ui.graphics.toArgb
 import com.nashrulmalik.awqat.R
+import com.nashrulmalik.awqat.data.WidgetOptions
 import com.nashrulmalik.awqat.data.WidgetStyle
 import java.time.Instant
 
 /**
- * With a background the colours follow the theme, which only resources do by themselves.
+ * With a background the colours follow the phone's theme unless the options say otherwise, which only resources do by themselves.
  * Without one the text is on the wallpaper, and only that decides: white with a shadow, or dark on a light one.
  */
-internal class WidgetLook(private val style: WidgetStyle, private val lightWallpaper: Boolean, private val app: AppColors?) {
-    constructor(context: Context, now: Instant, style: WidgetStyle, lightWallpaper: Boolean) :
-        this(style, lightWallpaper, if (style == WidgetStyle.APP) AppColors.at(context, now) else null)
+internal class WidgetLook(private val style: WidgetStyle, private val lightWallpaper: Boolean, private val own: WidgetColors?) {
+    constructor(context: Context, now: Instant, options: WidgetOptions, lightWallpaper: Boolean) :
+        this(options.style, lightWallpaper, WidgetColors.of(context, now, options))
 
     private val dark = style == WidgetStyle.CLEAR && lightWallpaper
 
@@ -32,7 +32,7 @@ internal class WidgetLook(private val style: WidgetStyle, private val lightWallp
         }
         views.setInt(id, "setBackgroundResource", background)
         // The launcher may still have the colour of an earlier drawing.
-        if (app == null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        if (own == null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             views.setColorStateList(id, "setBackgroundTintList", null as ColorStateList?)
         }
     }
@@ -43,10 +43,10 @@ internal class WidgetLook(private val style: WidgetStyle, private val lightWallp
         for (id in images) views.setInt(id, "setColorFilter", DARK)
     }
 
-    /** Gives views one of the app's own colours, if the widget is to look like the app. */
+    /** Gives views the colour of a [part], if it is another one than the layout's: see [WidgetColors.of]. A background keeps its opacity. */
     fun paint(views: RemoteViews, part: Part, texts: List<Int> = emptyList(), images: List<Int> = emptyList(), boxes: List<Int> = emptyList()) {
-        if (app == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
-        val (day, night) = listOf(app.day, app.night).map { part.color(it).toArgb() }
+        if (own == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+        val (day, night) = listOf(own.day, own.night).map { it.getValue(part) }
         for (id in texts) views.setColorInt(id, "setTextColor", day, night)
         for (id in images) views.setColorInt(id, "setColorFilter", day, night)
         for (id in boxes) views.setColorStateList(id, "setBackgroundTintList", ColorStateList.valueOf(day), ColorStateList.valueOf(night))
@@ -64,9 +64,9 @@ internal class WidgetLook(private val style: WidgetStyle, private val lightWallp
     }
 
     fun paintBar(views: RemoteViews, id: Int) {
-        if (app == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+        if (own == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
         for ((method, part) in listOf("setProgressTintList" to Part.NEXT, "setProgressBackgroundTintList" to Part.BOX)) {
-            val (day, night) = listOf(app.day, app.night).map { ColorStateList.valueOf(part.color(it).toArgb()) }
+            val (day, night) = listOf(own.day, own.night).map { ColorStateList.valueOf(it.getValue(part)) }
             views.setColorStateList(id, method, day, night)
         }
     }

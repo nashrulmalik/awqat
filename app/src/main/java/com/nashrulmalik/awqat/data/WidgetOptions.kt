@@ -11,8 +11,9 @@ data class WidgetOptions(
     /** Whether it tells the place and date, if it has room for them at all. */
     val place: Boolean = true,
     val countdown: Boolean = true,
+    val theme: WidgetTheme = WidgetTheme.AUTO,
 ) {
-    constructor(settings: Settings) : this(settings.widgetStyle, settings.widgetSunrise, settings.widgetDhuha)
+    constructor(settings: Settings) : this(settings.widgetStyle, settings.widgetSunrise, settings.widgetDhuha, theme = settings.widgetTheme)
 }
 
 /** The options of the edited widgets, by the number that Android gave them on this phone. */
@@ -26,18 +27,20 @@ class WidgetOptionsStore(context: Context) {
             WidgetStyle.entries.firstOrNull { it.name == style } ?: return null,
             prefs.getBoolean("sunrise_$id", false), prefs.getBoolean("dhuha_$id", false),
             prefs.getBoolean("place_$id", true), prefs.getBoolean("countdown_$id", true),
+            prefs.getString("theme_$id", null).let { name -> WidgetTheme.entries.firstOrNull { it.name == name } } ?: WidgetTheme.AUTO,
         )
     }
 
     operator fun set(id: Int, options: WidgetOptions?) = prefs.edit {
         if (options == null) {
-            for (key in listOf("style", "sunrise", "dhuha", "place", "countdown")) remove("${key}_$id")
+            for (key in listOf("style", "sunrise", "dhuha", "place", "countdown", "theme")) remove("${key}_$id")
         } else {
             putString("style_$id", options.style.name)
             putBoolean("sunrise_$id", options.sunrise)
             putBoolean("dhuha_$id", options.dhuha)
             putBoolean("place_$id", options.place)
             putBoolean("countdown_$id", options.countdown)
+            putString("theme_$id", options.theme.name)
         }
     }
 }

@@ -80,7 +80,7 @@ class CardWidget : AwqatWidget() {
             options: WidgetOptions = defaultOptions(context),
         ): RemoteViews {
             val content = WidgetContent(context, now, options)
-            val look = WidgetLook(context, now, options.style, lightWallpaper)
+            val look = WidgetLook(context, now, options, lightWallpaper)
             val views = RemoteViews(context.packageName, look.layout(R.layout.card, R.layout.card_clear))
             val density = context.resources.displayMetrics.density
             look.setBackground(
@@ -96,7 +96,8 @@ class CardWidget : AwqatWidget() {
             )
             look.paint(views, Part.LOWER, boxes = listOf(android.R.id.background))
             look.paint(views, Part.BOX, boxes = listOf(R.id.cells))
-            look.paint(views, Part.TIME, listOf(R.id.place, R.id.date, R.id.target, R.id.countdown, R.id.colons))
+            look.paint(views, Part.INFO, listOf(R.id.place, R.id.date, R.id.target))
+            look.paint(views, Part.TIME, listOf(R.id.countdown, R.id.colons))
             look.paint(views, Part.NEXT, images = listOf(R.id.ring_track, R.id.ring_left))
 
             val low = size.height < LOW

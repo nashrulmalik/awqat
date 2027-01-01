@@ -126,7 +126,7 @@ class PrayerWidget : AwqatWidget() {
                 if (scale != null) header.enlarge(scale, R.id.header_row, HEADER, listOf(R.id.place, R.id.date), listOf(R.id.place_icon, R.id.date_icon))
                 row.addView(R.id.header, header)
             }
-            val look = WidgetLook(context, now, options.style, lightWallpaper)
+            val look = WidgetLook(context, now, options, lightWallpaper)
             look.setBackground(
                 row, R.drawable.widget_background, R.drawable.widget_background_semi,
                 R.drawable.widget_outline_light, R.drawable.widget_outline_dark,

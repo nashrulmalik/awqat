@@ -68,7 +68,7 @@ class SunWidget : AwqatWidget() {
             options: WidgetOptions = defaultOptions(context),
         ): RemoteViews {
             val content = WidgetContent(context, now, options)
-            val look = WidgetLook(context, now, options.style, lightWallpaper)
+            val look = WidgetLook(context, now, options, lightWallpaper)
             val views = RemoteViews(context.packageName, look.layout(R.layout.sun, R.layout.sun_clear))
             val density = context.resources.displayMetrics.density
             look.setBackground(
@@ -84,6 +84,7 @@ class SunWidget : AwqatWidget() {
             look.paint(views, Part.TIME, listOf(R.id.time))
             look.paint(views, Part.ON_NEXT, listOf(R.id.left, R.id.colons))
             look.paint(views, Part.NEXT, images = listOf(R.id.sun_passed, R.id.sun_ahead), boxes = listOf(R.id.left))
+            look.paint(views, Part.SUN, images = listOf(R.id.sun))
             val width = size.width - 2 * PADDING
             val height = size.height - 2 * PADDING
 

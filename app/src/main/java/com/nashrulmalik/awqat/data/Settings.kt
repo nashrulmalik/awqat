@@ -27,6 +27,16 @@ enum class SilentMode { VIBRATE, SILENT }
 enum class ThemeChoice { SYSTEM, SUN, LIGHT, DARK }
 
 /** The background of the widgets. */
+/** Of a widget with a background. [AUTO] is the phone's theme, or the app's for a widget that looks like the app. */
+enum class WidgetTheme {
+    AUTO, LIGHT, DARK;
+
+    companion object {
+        /** Before Android 12 a widget cannot have other colours than the phone's theme gives it. */
+        val isAvailable get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    }
+}
+
 /** [APP] has the colours of our own pages, sky and theme included. Widgets can be coloured like that since Android 12. */
 enum class WidgetStyle {
     SOLID, APP, SEMI, CLEAR;
@@ -78,6 +88,7 @@ data class Settings(
     val widgetSunrise: Boolean = false,
     val widgetDhuha: Boolean = false,
     val widgetStyle: WidgetStyle = WidgetStyle.SOLID,
+    val widgetTheme: WidgetTheme = WidgetTheme.AUTO,
 ) {
     /** Elsewhere the word is unknown or, as in Turkey, means the start of Fajr itself. */
     val hasImsak get() = place.country in IMSAK_COUNTRIES
@@ -161,6 +172,7 @@ class SettingsStore private constructor(context: Context) {
                 widgetSunrise = p.getBoolean("widgetSunrise", false),
                 widgetDhuha = p.getBoolean("widgetDhuha", false),
                 // 2.20 saved a percentage.
+                widgetTheme = p.enum<WidgetTheme>("widgetTheme") ?: WidgetTheme.AUTO,
                 widgetStyle = p.enum<WidgetStyle>("widgetStyle")
                     ?: if (p.getInt("widgetOpacity", 100) < 100) WidgetStyle.SEMI else WidgetStyle.SOLID,
             )
@@ -195,6 +207,7 @@ class SettingsStore private constructor(context: Context) {
             putBoolean("widgetSunrise", s.widgetSunrise)
             putBoolean("widgetDhuha", s.widgetDhuha)
             putString("widgetStyle", s.widgetStyle.name)
+            putString("widgetTheme", s.widgetTheme.name)
             putBoolean("autoSilent", s.autoSilent)
             putString("silentMode", s.silentMode.name)
             putInt("silentMinutes", s.silentMinutes)

@@ -155,6 +155,8 @@
     <string name="style_app">ऐप जैसा</string>
     <string name="style_semi">अर्ध-पारदर्शी</string>
     <string name="style_clear">पारदर्शी</string>
+    <string name="widget_theme">विजेट की थीम</string>
+    <string name="theme_auto">ऑटो</string>
     <string name="sun">सूर्य का पथ</string>
     <string name="sun_desc">आज सूर्य का पथ, पाँचों नमाज़ों के समय के साथ</string>
     <string name="dial">बड़ी उलटी गिनती</string>

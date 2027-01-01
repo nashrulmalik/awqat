@@ -155,6 +155,8 @@
     <string name="style_app">앱과 동일</string>
     <string name="style_semi">반투명</string>
     <string name="style_clear">투명</string>
+    <string name="widget_theme">위젯 테마</string>
+    <string name="theme_auto">자동</string>
     <string name="sun">태양의 길</string>
     <string name="sun_desc">오늘 태양의 움직임과 다섯 번의 예배 시간</string>
     <string name="dial">큰 카운트다운</string>

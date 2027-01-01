@@ -56,7 +56,7 @@ class RingWidget : AwqatWidget() {
             val content = WidgetContent(context, now, options)
             val name = content.name
             val time = content.time
-            val look = WidgetLook(context, now, options.style, lightWallpaper)
+            val look = WidgetLook(context, now, options, lightWallpaper)
             val views = RemoteViews(context.packageName, look.layout(R.layout.ring, R.layout.ring_clear))
             val density = context.resources.displayMetrics.density
             look.setBackground(

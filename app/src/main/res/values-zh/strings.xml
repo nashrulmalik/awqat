@@ -155,6 +155,8 @@
     <string name="style_app">跟随应用</string>
     <string name="style_semi">半透明</string>
     <string name="style_clear">透明</string>
+    <string name="widget_theme">小组件主题</string>
+    <string name="theme_auto">自动</string>
     <string name="sun">太阳轨迹</string>
     <string name="sun_desc">今天太阳的轨迹与五次礼拜时间</string>
     <string name="dial">大倒计时</string>

@@ -24,6 +24,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -76,11 +77,13 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.os.LocaleListCompat
@@ -96,6 +99,7 @@ import com.nashrulmalik.awqat.data.Settings
 import com.nashrulmalik.awqat.data.SilentMode
 import com.nashrulmalik.awqat.data.ThemeChoice
 import com.nashrulmalik.awqat.data.WidgetStyle
+import com.nashrulmalik.awqat.data.WidgetTheme
 import com.nashrulmalik.awqat.data.nameIn
 import com.nashrulmalik.awqat.data.sortedFor
 import com.nashrulmalik.awqat.notice.Greeting
@@ -257,21 +261,27 @@ fun SettingsScreen(settings: Settings, now: Instant, update: ((Settings) -> Sett
         ) { Text(stringResource(R.string.dhuha)) }
 
         Spacer(Modifier.height(16.dp))
-        val widgetRows = 1 + placed.size + if (canAdd) WidgetKind.entries.size else 0
+        val themed = canHaveTheme(settings.widgetStyle)
+        val before = if (themed) 2 else 1
+        val widgetRows = before + placed.size + if (canAdd) WidgetKind.entries.size else 0
         SegmentedListItem(
             shapes = ListItemDefaults.segmentedShapes(0, widgetRows), colors = rowColors(),
             supportingContent = {
                 WidgetStylePicker(settings.widgetStyle) { style -> update { it.copy(widgetStyle = style) } }
             },
         ) { Text(stringResource(R.string.widget_style)) }
+        if (themed) SegmentedListItem(
+            shapes = ListItemDefaults.segmentedShapes(1, widgetRows), colors = rowColors(),
+            supportingContent = { WidgetThemePicker(settings.widgetTheme) { theme -> update { it.copy(widgetTheme = theme) } } },
+        ) { Text(stringResource(R.string.widget_theme)) }
         for ((index, widget) in placed.withIndex()) {
-            Row1(stringResource(R.string.widget_edit), stringResource(widget.first.description), index + 1, widgetRows) {
+            Row1(stringResource(R.string.widget_edit), stringResource(widget.first.description), before + index, widgetRows) {
                 context.startActivity(WidgetEditActivity.intent(context, widget.second))
             }
         }
         if (canAdd) {
             for ((index, kind) in WidgetKind.entries.withIndex()) {
-                Row1(stringResource(R.string.add_widget), stringResource(kind.description), 1 + placed.size + index, widgetRows) {
+                Row1(stringResource(R.string.add_widget), stringResource(kind.description), before + placed.size + index, widgetRows) {
                     widgets.requestPinAppWidget(ComponentName(context, kind.provider), null, null)
                 }
             }
@@ -401,6 +411,33 @@ private fun ModePicker(mode: SilentMode, onChange: (SilentMode) -> Unit) {
             icon = { Icon(painterResource(R.drawable.ic_dnd), null, Modifier.size(20.dp)) },
             shapes = ButtonGroupDefaults.connectedTrailingButtonShapes(),
         ) { Text(stringResource(R.string.mode_silent), maxLines = 1) }
+    }
+}
+
+/** Without a background the wallpaper decides. */
+internal fun canHaveTheme(style: WidgetStyle) = style != WidgetStyle.CLEAR && WidgetTheme.isAvailable
+
+@Composable
+internal fun WidgetThemePicker(chosen: WidgetTheme, onChange: (WidgetTheme) -> Unit) {
+    Row(
+        Modifier.padding(top = 8.dp).selectableGroup(), horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+    ) {
+        for (theme in WidgetTheme.entries) ToggleButton(
+            theme == chosen, { onChange(theme) }, Modifier.weight(1f).semantics { role = Role.RadioButton },
+            shapes = when (theme) {
+                WidgetTheme.AUTO -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                WidgetTheme.LIGHT -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                WidgetTheme.DARK -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+            },
+            contentPadding = PaddingValues(horizontal = 8.dp),
+        ) {
+            val name = when (theme) {
+                WidgetTheme.AUTO -> R.string.theme_auto
+                WidgetTheme.LIGHT -> R.string.theme_light
+                WidgetTheme.DARK -> R.string.theme_dark
+            }
+            Text(stringResource(name), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
     }
 }
 

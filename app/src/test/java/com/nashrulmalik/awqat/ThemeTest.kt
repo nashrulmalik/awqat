@@ -15,6 +15,7 @@ import com.nashrulmalik.awqat.data.Places
 import com.nashrulmalik.awqat.data.Settings
 import com.nashrulmalik.awqat.data.SettingsStore
 import com.nashrulmalik.awqat.data.ThemeChoice
+import com.nashrulmalik.awqat.data.WidgetTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -53,7 +54,8 @@ class ThemeTest {
         choose("Terang")
         assertEquals(Configuration.UI_MODE_NIGHT_NO, night())
         assertEquals(ThemeChoice.LIGHT, SettingsStore.get(compose.activity).flow.value.theme)
-        compose.onAllNodes(hasText("Terang")).assertCountEquals(1) // still in the settings, now closed
+        // In the row, and for the widgets where they can have a theme. The dialog is closed.
+        compose.onAllNodes(hasText("Terang")).assertCountEquals(if (WidgetTheme.isAvailable) 2 else 1)
         choose("Gelap")
         assertEquals(Configuration.UI_MODE_NIGHT_YES, night())
 

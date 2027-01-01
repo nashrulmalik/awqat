@@ -155,6 +155,8 @@
     <string name="style_app">Wie die App</string>
     <string name="style_semi">Halb­transparent</string>
     <string name="style_clear">Transparent</string>
+    <string name="widget_theme">Widget-Design</string>
+    <string name="theme_auto">Auto</string>
     <string name="sun">Sonnenlauf</string>
     <string name="sun_desc">Der Lauf der Sonne heute mit den fünf Gebetszeiten</string>
     <string name="dial">Großer Countdown</string>

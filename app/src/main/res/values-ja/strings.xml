@@ -155,6 +155,8 @@
     <string name="style_app">アプリに合わせる</string>
     <string name="style_semi">半透明</string>
     <string name="style_clear">透明</string>
+    <string name="widget_theme">ウィジェットのテーマ</string>
+    <string name="theme_auto">自動</string>
     <string name="sun">太陽の道</string>
     <string name="sun_desc">今日の太陽の動きと5回の礼拝時刻</string>
     <string name="dial">大きなカウントダウン</string>

@@ -155,6 +155,8 @@
     <string name="style_app">مثل التطبيق</string>
     <string name="style_semi">شبه شفافة</string>
     <string name="style_clear">شفافة</string>
+    <string name="widget_theme">مظهر الأداة</string>
+    <string name="theme_auto">تلقائي</string>
     <string name="sun">مسار الشمس</string>
     <string name="sun_desc">مسار الشمس اليوم مع أوقات الصلوات الخمس</string>
     <string name="dial">عد تنازلي كبير</string>

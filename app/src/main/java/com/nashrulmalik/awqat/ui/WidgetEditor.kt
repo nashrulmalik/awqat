@@ -67,10 +67,18 @@ fun WidgetEditor(
             Preview(kind, size, options, now)
 
             Spacer(Modifier.height(16.dp))
-            SegmentedListItem(
-                shapes = ListItemDefaults.segmentedShapes(0, 1), colors = rowColors(),
-                supportingContent = { WidgetStylePicker(options.style) { update(options.copy(style = it)) } },
-            ) { Text(stringResource(R.string.widget_style)) }
+            Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
+                val themed = canHaveTheme(options.style)
+                val count = if (themed) 2 else 1
+                SegmentedListItem(
+                    shapes = ListItemDefaults.segmentedShapes(0, count), colors = rowColors(),
+                    supportingContent = { WidgetStylePicker(options.style) { update(options.copy(style = it)) } },
+                ) { Text(stringResource(R.string.widget_style)) }
+                if (themed) SegmentedListItem(
+                    shapes = ListItemDefaults.segmentedShapes(1, count), colors = rowColors(),
+                    supportingContent = { WidgetThemePicker(options.theme) { update(options.copy(theme = it)) } },
+                ) { Text(stringResource(R.string.widget_theme)) }
+            }
 
             Spacer(Modifier.height(16.dp))
             val switches = buildList {

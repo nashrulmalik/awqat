@@ -18,14 +18,16 @@ import com.nashrulmalik.awqat.data.SettingsStore
 import com.nashrulmalik.awqat.data.ThemeChoice
 import com.nashrulmalik.awqat.data.WidgetOptions
 import com.nashrulmalik.awqat.data.WidgetStyle
+import com.nashrulmalik.awqat.data.WidgetTheme
 import com.nashrulmalik.awqat.ui.Sky
 import com.nashrulmalik.awqat.ui.plainColors
 import com.nashrulmalik.awqat.ui.scheme
-import com.nashrulmalik.awqat.widget.AppColors
 import com.nashrulmalik.awqat.widget.Part
+import com.nashrulmalik.awqat.widget.WidgetColors
 import com.nashrulmalik.awqat.widget.WidgetKind
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -65,8 +67,8 @@ class WidgetColorsTest {
         view.layout(0, 0, w, h)
     }
 
-    private fun drawing(kind: WidgetKind, now: Instant, style: WidgetStyle) =
-        kind.preview(context, now, size(kind), WidgetOptions(style, sunrise = false, dhuha = false))
+    private fun drawing(kind: WidgetKind, now: Instant, style: WidgetStyle, theme: WidgetTheme = WidgetTheme.AUTO) =
+        kind.preview(context, now, size(kind), WidgetOptions(style, sunrise = false, dhuha = false, theme = theme))
 
     private fun picture(view: View) = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888).also { view.draw(Canvas(it)) }
 
@@ -76,12 +78,12 @@ class WidgetColorsTest {
     /** Everything in the box has one of the app's colours; a layout's own colour would be one that was forgotten. */
     private fun check(about: String, view: View, now: Instant, dark: Boolean, sky: Sky?) {
         val scheme = plainColors(context, dark).let { sky?.scheme(it, dark) ?: it }
-        val parts = Part.entries.associateWith { it.color(scheme).toArgb() }
+        val parts = Part.entries.associateWith { it.app(scheme)?.toArgb() }
         for (v in all(view.findViewById(android.R.id.background))) {
             val name = "$about ${v.javaClass.simpleName} ${runCatching { context.resources.getResourceEntryName(v.id) }.getOrNull()}"
             if (v is TextView) assertTrue(name, v.currentTextColor in listOf(Part.NAME, Part.TIME, Part.NEXT, Part.ON_NEXT).map { parts[it] })
             if (v.background != null) assertTrue(name, v.backgroundTintList?.defaultColor in listOf(Part.BOX, Part.LOWER, Part.NEXT).map { parts[it] })
-            if (v is ImageView && v.id != R.id.sun) assertTrue(name, v.colorFilter != null)
+            if (v is ImageView) assertTrue(name, v.colorFilter != null)
         }
         view.findViewById<ProgressBar>(R.id.remaining)?.let { assertEquals(about, parts[Part.NEXT], it.progressTintList?.defaultColor) }
     }
@@ -161,7 +163,7 @@ class WidgetColorsTest {
     fun textCanBeReadInAllColours() {
         for (sky in Sky.entries + null) for (dark in listOf(false, true)) {
             val scheme = plainColors(context, dark).let { sky?.scheme(it, dark) ?: it }
-            fun contrast(text: Part, box: Part) = ColorUtils.calculateContrast(text.color(scheme).toArgb(), box.color(scheme).toArgb())
+            fun contrast(text: Part, box: Part) = ColorUtils.calculateContrast(text.app(scheme)!!.toArgb(), box.app(scheme)!!.toArgb())
             for ((text, box) in listOf(
                 Part.NAME to Part.BOX, Part.TIME to Part.BOX, Part.NEXT to Part.BOX, Part.ON_NEXT to Part.NEXT, Part.TIME to Part.LOWER,
             )) assertTrue("$sky $dark $text on $box: ${contrast(text, box)}", contrast(text, box) >= 4.5)
@@ -185,9 +187,56 @@ class WidgetColorsTest {
 
     @Test
     fun onlyAnAppThatFollowsThePhoneHasTwoSets() {
+        val options = WidgetOptions(WidgetStyle.APP, sunrise = false, dhuha = false)
+        fun colors(options: WidgetOptions) = WidgetColors.of(context, at(9.0), options)
         settings(ThemeChoice.SYSTEM)
-        AppColors.at(context, at(9.0)).run { assertFalse(day.surfaceContainer == night.surfaceContainer) }
+        colors(options)!!.run { assertFalse(day == night) }
+        val light = colors(options.copy(theme = WidgetTheme.LIGHT))!!.run { assertEquals(day, night); day }
         settings(ThemeChoice.LIGHT)
-        AppColors.at(context, at(9.0)).run { assertEquals(day.surfaceContainer, night.surfaceContainer) }
+        colors(options)!!.run { assertEquals(light, day); assertEquals(light, night) }
+        // Left to the layouts, and to the wallpaper.
+        assertNull(colors(options.copy(style = WidgetStyle.SOLID)))
+        assertNull(colors(options.copy(style = WidgetStyle.CLEAR, theme = WidgetTheme.DARK)))
+    }
+
+    private fun shown(kind: WidgetKind, style: WidgetStyle, theme: WidgetTheme) =
+        drawing(kind, at(11.3), style, theme).apply(context, FrameLayout(context)).let { lay(it, size(kind)); picture(it) }
+
+    /** A widget that is always dark looks on a light phone as any widget does on a dark one, and the other way round. */
+    @Test
+    fun widgetsHaveAThemeOfTheirOwn() {
+        settings(ThemeChoice.SYSTEM)
+        val styles = listOf(WidgetStyle.SOLID, WidgetStyle.SEMI, WidgetStyle.APP)
+        fun all(theme: WidgetTheme) = WidgetKind.entries.flatMap { kind -> styles.map { "$kind $it" to shown(kind, it, theme) } }.toMap()
+        RuntimeEnvironment.setQualifiers("+notnight")
+        val light = all(WidgetTheme.AUTO)
+        val alwaysDark = all(WidgetTheme.DARK)
+        RuntimeEnvironment.setQualifiers("+night")
+        val dark = all(WidgetTheme.AUTO)
+        val alwaysLight = all(WidgetTheme.LIGHT)
+        for (name in light.keys) {
+            assertFalse(name, light[name]!!.sameAs(dark[name]))
+            // The lower line of the card lies on its own shape, where tinting may round a channel differently.
+            assertTrue("$name dark", near(dark[name]!!, alwaysDark[name]!!))
+            assertTrue("$name light", near(light[name]!!, alwaysLight[name]!!))
+        }
+        val gap = 16
+        val rows = WidgetKind.entries
+        val sheet = Bitmap.createBitmap(styles.size * (light.values.first().width + gap) + gap, rows.sumOf { light["$it SOLID"]!!.height + gap } + gap, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(sheet).apply { drawColor(0xFF5B7F95.toInt()) }
+        for ((x, style) in styles.withIndex()) {
+            var y = gap
+            for (kind in rows) alwaysDark["$kind $style"]!!.let {
+                canvas.drawBitmap(it, (gap + x * (it.width + gap)).toFloat(), y.toFloat(), null)
+                y += it.height + gap
+            }
+        }
+        File("build/screenshots/always_dark.png").outputStream().use { sheet.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    private fun near(a: Bitmap, b: Bitmap): Boolean {
+        val (p, q) = listOf(a, b).map { IntArray(it.width * it.height).also { to -> it.getPixels(to, 0, it.width, 0, 0, it.width, it.height) } }
+        return a.width == b.width && a.height == b.height &&
+            p.indices.all { i -> (0..24 step 8).all { kotlin.math.abs((p[i] ushr it and 255) - (q[i] ushr it and 255)) <= 3 } }
     }
 }
