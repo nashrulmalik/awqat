@@ -688,6 +688,17 @@ class ScreenshotTest {
         assertEquals(box.paddingTop, box.paddingLeft)
     }
 
+    @Test
+    fun allBoxesAreEquallyRound() {
+        settings()
+        val (size, now) = SizeF(340f, 290f) to LocalDate.of(2027, 1, 7).atTime(10, 0).atZone(ZoneId.of("Asia/Jakarta")).toInstant()
+        for (kind in WidgetKind.entries - WidgetKind.RING) for (style in WidgetStyle.entries) {
+            val view = kind.preview(context, now, size, WidgetOptions(style, sunrise = false, dhuha = false)).apply(context, FrameLayout(context))
+            val box = view.findViewById<View>(android.R.id.background).background as GradientDrawable
+            assertEquals("$kind $style", 24 * context.resources.displayMetrics.density, box.cornerRadius, 0.01f)
+        }
+    }
+
     @Test @Config(qualifiers = "in-night-xhdpi")
     fun widgetTallDark() = widget("widget_tall_dark", 360, 115, hour = 5)
 
