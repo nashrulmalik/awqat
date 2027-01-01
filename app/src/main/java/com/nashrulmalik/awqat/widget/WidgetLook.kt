@@ -16,9 +16,9 @@ import java.time.Instant
  * With a background the colours follow the phone's theme unless the options say otherwise, which only resources do by themselves.
  * Without one the text is on the wallpaper, and only that decides: white with a shadow, or dark on a light one.
  */
-internal class WidgetLook(private val style: WidgetStyle, private val lightWallpaper: Boolean, private val own: WidgetColors?) {
+internal class WidgetLook(private val style: WidgetStyle, private val lightWallpaper: Boolean, private val outline: Boolean, private val own: WidgetColors?) {
     constructor(context: Context, now: Instant, options: WidgetOptions, lightWallpaper: Boolean) :
-        this(options.style, lightWallpaper, WidgetColors.of(context, now, options))
+        this(options.style, lightWallpaper, options.outline, WidgetColors.of(context, now, options))
 
     private val dark = style == WidgetStyle.CLEAR && lightWallpaper
 
@@ -28,7 +28,8 @@ internal class WidgetLook(private val style: WidgetStyle, private val lightWallp
         val background = when (style) {
             WidgetStyle.SOLID, WidgetStyle.APP -> solid
             WidgetStyle.SEMI -> semi
-            WidgetStyle.CLEAR -> if (lightWallpaper) dark else light
+            // The one of the whole widget is only an outline.
+            WidgetStyle.CLEAR -> if (!outline && id == android.R.id.background) 0 else if (lightWallpaper) dark else light
         }
         views.setInt(id, "setBackgroundResource", background)
         // The launcher may still have the colour of an earlier drawing.

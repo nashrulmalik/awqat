@@ -155,6 +155,7 @@
     <string name="style_app">ऐप जैसा</string>
     <string name="style_semi">अर्ध-पारदर्शी</string>
     <string name="style_clear">पारदर्शी</string>
+    <string name="widget_outline">किनारे की रेखा</string>
     <string name="widget_theme">विजेट की थीम</string>
     <string name="theme_auto">ऑटो</string>
     <string name="sun">सूर्य का पथ</string>

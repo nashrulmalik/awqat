@@ -155,6 +155,7 @@
     <string name="style_app">Как в приложении</string>
     <string name="style_semi">Полу­прозрачный</string>
     <string name="style_clear">Прозрачный</string>
+    <string name="widget_outline">Контур</string>
     <string name="widget_theme">Тема виджета</string>
     <string name="theme_auto">Авто</string>
     <string name="sun">Путь солнца</string>

@@ -155,6 +155,7 @@
     <string name="style_app">অ্যাপের মতো</string>
     <string name="style_semi">আধা স্বচ্ছ</string>
     <string name="style_clear">স্বচ্ছ</string>
+    <string name="widget_outline">প্রান্তরেখা</string>
     <string name="widget_theme">উইজেটের থিম</string>
     <string name="theme_auto">অটো</string>
     <string name="sun">সূর্যের পথ</string>

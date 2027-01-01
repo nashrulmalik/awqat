@@ -89,6 +89,8 @@ data class Settings(
     val widgetDhuha: Boolean = false,
     val widgetStyle: WidgetStyle = WidgetStyle.SOLID,
     val widgetTheme: WidgetTheme = WidgetTheme.AUTO,
+    /** Around widgets without a background. */
+    val widgetOutline: Boolean = true,
 ) {
     /** Elsewhere the word is unknown or, as in Turkey, means the start of Fajr itself. */
     val hasImsak get() = place.country in IMSAK_COUNTRIES
@@ -172,6 +174,7 @@ class SettingsStore private constructor(context: Context) {
                 widgetSunrise = p.getBoolean("widgetSunrise", false),
                 widgetDhuha = p.getBoolean("widgetDhuha", false),
                 // 2.20 saved a percentage.
+                widgetOutline = p.getBoolean("widgetOutline", true),
                 widgetTheme = p.enum<WidgetTheme>("widgetTheme") ?: WidgetTheme.AUTO,
                 widgetStyle = p.enum<WidgetStyle>("widgetStyle")
                     ?: if (p.getInt("widgetOpacity", 100) < 100) WidgetStyle.SEMI else WidgetStyle.SOLID,
@@ -208,6 +211,7 @@ class SettingsStore private constructor(context: Context) {
             putBoolean("widgetDhuha", s.widgetDhuha)
             putString("widgetStyle", s.widgetStyle.name)
             putString("widgetTheme", s.widgetTheme.name)
+            putBoolean("widgetOutline", s.widgetOutline)
             putBoolean("autoSilent", s.autoSilent)
             putString("silentMode", s.silentMode.name)
             putInt("silentMinutes", s.silentMinutes)

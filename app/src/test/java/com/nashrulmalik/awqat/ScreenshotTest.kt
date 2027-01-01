@@ -19,6 +19,7 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.ProgressBar
 import android.widget.TextView
+import android.widget.RemoteViews
 import androidx.activity.ComponentActivity
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.key
@@ -97,6 +98,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -1288,6 +1290,61 @@ class ScreenshotTest {
         card("hour_clear_light", hour = 11, minute = 20, style = WidgetStyle.CLEAR, light = true)
     }
 
+    /** The launcher keeps its views, so the outline has to go from them and come back, and nothing else may change. */
+    @Test
+    fun outlineOfClearWidgetsCanBeHidden() {
+        settings()
+        val density = context.resources.displayMetrics.density
+        val now = LocalDate.of(2027, 1, 8).atTime(11, 20).atZone(ZoneId.of("Asia/Jakarta")).toInstant()
+        val sheets = listOf(false, true).map { light ->
+            WidgetKind.entries.map { kind ->
+                val size = SizeF(340f, when (kind) { WidgetKind.SUN -> 290f; WidgetKind.DIAL -> 190f; else -> 90f })
+                val (w, h) = listOf(size.width, size.height).map { (it * density).toInt() }
+                fun drawing(style: WidgetStyle, outline: Boolean): RemoteViews {
+                    val options = WidgetOptions(style, sunrise = false, dhuha = false, outline = outline)
+                    return when (kind) {
+                        WidgetKind.TIMES -> PrayerWidget.build(context, now, true, size, light, options)
+                        WidgetKind.RING -> RingWidget.build(context, now, size, light, options)
+                        WidgetKind.SUN -> SunWidget.build(context, now, size, light, options)
+                        WidgetKind.DIAL -> DialWidget.build(context, now, size, light, options)
+                        WidgetKind.CARD -> CardWidget.build(context, now, size, light, options)
+                    }
+                }
+                fun picture(view: View): Bitmap {
+                    view.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY))
+                    view.layout(0, 0, w, h)
+                    return draw(view)
+                }
+                fun View.box() = findViewById<View>(android.R.id.background)
+                val view = drawing(WidgetStyle.CLEAR, true).apply(context, FrameLayout(context))
+                val with = picture(view)
+                val padding = view.box().paddingLeft
+                assertNotNull("$kind", view.box().background)
+                drawing(WidgetStyle.CLEAR, false).reapply(context, view)
+                val without = picture(view)
+                assertNull("$kind", view.box().background)
+                assertEquals("$kind", padding, view.box().paddingLeft)
+                // At the middle of the left edge of the box there is nothing any more.
+                val y = (view.box().parent as View).let { if (kind == WidgetKind.TIMES) view.box().top + view.box().height / 2 else h / 2 }
+                assertTrue("$kind", with.getPixel(1, y) ushr 24 > 0 && (kind == WidgetKind.CARD || without.getPixel(1, y) ushr 24 == 0))
+                drawing(WidgetStyle.CLEAR, true).reapply(context, view)
+                assertTrue("$kind", picture(view).sameAs(with))
+                // Other styles keep their background.
+                assertNotNull("$kind", drawing(WidgetStyle.SOLID, false).apply(context, FrameLayout(context)).box().background)
+                without
+            }
+        }
+        val gap = 16
+        val sheet = Bitmap.createBitmap(sheets[0][0].width * 2 + 4 * gap, sheets[0].sumOf { it.height + gap } + gap, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(sheet).apply { drawColor(0xFF5B7F95.toInt()) }
+        canvas.drawRect(sheet.width / 2f, 0f, sheet.width.toFloat(), sheet.height.toFloat(), android.graphics.Paint().apply { color = 0xFFEBEBE6.toInt() })
+        for ((x, sheetColumn) in sheets.withIndex()) {
+            var y = gap
+            for (b in sheetColumn) { canvas.drawBitmap(b, (gap + x * (b.width + 2 * gap)).toFloat(), y.toFloat(), null); y += b.height + gap }
+        }
+        save("no_outline", sheet)
+    }
+
     /** With the colon on the point that Indonesian has there. */
     @Test
     fun allWidgetsCountDownInBold() {
@@ -1408,12 +1465,17 @@ class ScreenshotTest {
                 assertNull(store[id])
                 tap(R.string.style_clear)
                 compose.onNodeWithText(text.getString(R.string.widget_theme)).assertDoesNotExist()
+                fun box() = shadow.getViewFor(id).findViewById<View>(android.R.id.background).background
+                assertNotNull("$kind", box())
+                tap(R.string.widget_outline)
+                save("no_outline")
+                assertNull("$kind", box())
                 compose.onNodeWithText(text.getString(R.string.close)).performClick()
                 assertEquals(Activity.RESULT_OK, scenario.result.resultCode)
                 assertEquals(id, scenario.result.resultData.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0))
             }
             if (all) continue
-            assertEquals(WidgetStyle.CLEAR, store[id]?.style)
+            assertEquals(WidgetStyle.CLEAR to false, store[id]?.run { style to outline })
             kind.provider.getDeclaredConstructor().newInstance().onDeleted(context, intArrayOf(id))
             assertNull(store[id])
         }

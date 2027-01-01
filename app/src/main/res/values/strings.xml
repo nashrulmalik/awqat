@@ -158,6 +158,7 @@
     <string name="style_app">Like the app</string>
     <string name="style_semi">Semi-transparent</string>
     <string name="style_clear">Transparent</string>
+    <string name="widget_outline">Outline</string>
     <string name="widget_theme">Widget theme</string>
     <string name="theme_auto">Auto</string>
     <string name="sun">Sun path</string>

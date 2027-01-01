@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.nashrulmalik.awqat.R
 import com.nashrulmalik.awqat.data.WidgetOptions
+import com.nashrulmalik.awqat.data.WidgetStyle
 import com.nashrulmalik.awqat.widget.WidgetKind
 import java.time.Instant
 
@@ -69,15 +70,17 @@ fun WidgetEditor(
             Spacer(Modifier.height(16.dp))
             Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
                 val themed = canHaveTheme(options.style)
-                val count = if (themed) 2 else 1
+                val clear = options.style == WidgetStyle.CLEAR
+                val count = if (themed || clear) 2 else 1
                 SegmentedListItem(
                     shapes = ListItemDefaults.segmentedShapes(0, count), colors = rowColors(),
-                    supportingContent = { WidgetStylePicker(options.style) { update(options.copy(style = it)) } },
+                    supportingContent = { WidgetStylePicker(options.style, options.outline) { update(options.copy(style = it)) } },
                 ) { Text(stringResource(R.string.widget_style)) }
                 if (themed) SegmentedListItem(
                     shapes = ListItemDefaults.segmentedShapes(1, count), colors = rowColors(),
                     supportingContent = { WidgetThemePicker(options.theme) { update(options.copy(theme = it)) } },
                 ) { Text(stringResource(R.string.widget_theme)) }
+                if (clear) WidgetOutlineSwitch(options.outline, count) { update(options.copy(outline = it)) }
             }
 
             Spacer(Modifier.height(16.dp))

@@ -12,8 +12,10 @@ data class WidgetOptions(
     val place: Boolean = true,
     val countdown: Boolean = true,
     val theme: WidgetTheme = WidgetTheme.AUTO,
+    /** Only without a background. */
+    val outline: Boolean = true,
 ) {
-    constructor(settings: Settings) : this(settings.widgetStyle, settings.widgetSunrise, settings.widgetDhuha, theme = settings.widgetTheme)
+    constructor(settings: Settings) : this(settings.widgetStyle, settings.widgetSunrise, settings.widgetDhuha, theme = settings.widgetTheme, outline = settings.widgetOutline)
 }
 
 /** The options of the edited widgets, by the number that Android gave them on this phone. */
@@ -28,12 +30,13 @@ class WidgetOptionsStore(context: Context) {
             prefs.getBoolean("sunrise_$id", false), prefs.getBoolean("dhuha_$id", false),
             prefs.getBoolean("place_$id", true), prefs.getBoolean("countdown_$id", true),
             prefs.getString("theme_$id", null).let { name -> WidgetTheme.entries.firstOrNull { it.name == name } } ?: WidgetTheme.AUTO,
+            prefs.getBoolean("outline_$id", true),
         )
     }
 
     operator fun set(id: Int, options: WidgetOptions?) = prefs.edit {
         if (options == null) {
-            for (key in listOf("style", "sunrise", "dhuha", "place", "countdown", "theme")) remove("${key}_$id")
+            for (key in listOf("style", "sunrise", "dhuha", "place", "countdown", "theme", "outline")) remove("${key}_$id")
         } else {
             putString("style_$id", options.style.name)
             putBoolean("sunrise_$id", options.sunrise)
@@ -41,6 +44,7 @@ class WidgetOptionsStore(context: Context) {
             putBoolean("place_$id", options.place)
             putBoolean("countdown_$id", options.countdown)
             putString("theme_$id", options.theme.name)
+            putBoolean("outline_$id", options.outline)
         }
     }
 }

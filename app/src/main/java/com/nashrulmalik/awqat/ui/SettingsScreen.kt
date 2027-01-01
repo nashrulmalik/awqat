@@ -262,18 +262,20 @@ fun SettingsScreen(settings: Settings, now: Instant, update: ((Settings) -> Sett
 
         Spacer(Modifier.height(16.dp))
         val themed = canHaveTheme(settings.widgetStyle)
-        val before = if (themed) 2 else 1
+        val clear = settings.widgetStyle == WidgetStyle.CLEAR
+        val before = if (themed || clear) 2 else 1
         val widgetRows = before + placed.size + if (canAdd) WidgetKind.entries.size else 0
         SegmentedListItem(
             shapes = ListItemDefaults.segmentedShapes(0, widgetRows), colors = rowColors(),
             supportingContent = {
-                WidgetStylePicker(settings.widgetStyle) { style -> update { it.copy(widgetStyle = style) } }
+                WidgetStylePicker(settings.widgetStyle, settings.widgetOutline) { style -> update { it.copy(widgetStyle = style) } }
             },
         ) { Text(stringResource(R.string.widget_style)) }
         if (themed) SegmentedListItem(
             shapes = ListItemDefaults.segmentedShapes(1, widgetRows), colors = rowColors(),
             supportingContent = { WidgetThemePicker(settings.widgetTheme) { theme -> update { it.copy(widgetTheme = theme) } } },
         ) { Text(stringResource(R.string.widget_theme)) }
+        if (clear) WidgetOutlineSwitch(settings.widgetOutline, widgetRows) { on -> update { it.copy(widgetOutline = on) } }
         for ((index, widget) in placed.withIndex()) {
             Row1(stringResource(R.string.widget_edit), stringResource(widget.first.description), before + index, widgetRows) {
                 context.startActivity(WidgetEditActivity.intent(context, widget.second))
@@ -414,6 +416,16 @@ private fun ModePicker(mode: SilentMode, onChange: (SilentMode) -> Unit) {
     }
 }
 
+/** The second of [rows] rows, for widgets without a background. */
+@Composable
+internal fun WidgetOutlineSwitch(on: Boolean, rows: Int, onChange: (Boolean) -> Unit) = SegmentedListItem(
+    checked = on,
+    onCheckedChange = onChange,
+    shapes = ListItemDefaults.segmentedShapes(1, rows), colors = rowColors(),
+    trailingContent = { Switch(on, null) },
+    verticalAlignment = Alignment.CenterVertically,
+) { Text(stringResource(R.string.widget_outline)) }
+
 /** Without a background the wallpaper decides. */
 internal fun canHaveTheme(style: WidgetStyle) = style != WidgetStyle.CLEAR && WidgetTheme.isAvailable
 
@@ -443,7 +455,7 @@ internal fun WidgetThemePicker(chosen: WidgetTheme, onChange: (WidgetTheme) -> U
 
 /** Each style as a small widget on a wallpaper. */
 @Composable
-internal fun WidgetStylePicker(chosen: WidgetStyle, onChange: (WidgetStyle) -> Unit) {
+internal fun WidgetStylePicker(chosen: WidgetStyle, outline: Boolean, onChange: (WidgetStyle) -> Unit) {
     // Four beside each other would be too narrow for their names.
     val styles = WidgetStyle.available
     Column(Modifier.padding(top = 8.dp).selectableGroup(), Arrangement.spacedBy(4.dp)) {
@@ -470,7 +482,7 @@ internal fun WidgetStylePicker(chosen: WidgetStyle, onChange: (WidgetStyle) -> U
                         }
                         Row(
                             Modifier.fillMaxWidth().height(32.dp).background(background, CircleShape)
-                                .border(1.dp, if (clear) Color.White.copy(alpha = 0.7f) else Color.Transparent, CircleShape)
+                                .border(1.dp, if (clear && outline) Color.White.copy(alpha = 0.7f) else Color.Transparent, CircleShape)
                                 .padding(start = 10.dp, end = 5.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {

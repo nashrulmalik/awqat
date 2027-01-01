@@ -156,6 +156,7 @@
     <string name="style_app">Ikuti aplikasi</string>
     <string name="style_semi">Semi transparan</string>
     <string name="style_clear">Transparan</string>
+    <string name="widget_outline">Garis tepi</string>
     <string name="widget_theme">Tema widget</string>
     <string name="theme_auto">Otomatis</string>
     <string name="sun">Jalur matahari</string>
