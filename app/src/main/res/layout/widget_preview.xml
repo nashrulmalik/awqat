@@ -105,6 +105,8 @@
         <TextView
             android:id="@+id/countdown"
             style="@style/WidgetInfo"
+            android:fontFamily="sans-serif"
+            android:textStyle="bold"
             android:layout_marginStart="8dp"
             android:text="1:23:45" />
     </LinearLayout>

@@ -145,7 +145,7 @@ class PrayerWidget : AwqatWidget() {
                 footer.setTextViewText(R.id.target, content.target)
                 footer.setChronometerCountDown(R.id.countdown, true)
                 footer.setChronometer(R.id.countdown, end, null, true)
-                content.colons(footer)
+                content.colons(footer, size = 12 * (scale ?: 1f) * context.resources.displayMetrics.density)
                 if (scale != null) {
                     footer.enlarge(scale, R.id.footer_row, FOOTER, listOf(R.id.target, R.id.countdown, R.id.colons))
                     footer.setInt(R.id.target, "setMaxWidth", (size.width * 0.45f * context.resources.displayMetrics.density).toInt())

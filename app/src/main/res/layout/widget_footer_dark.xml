@@ -23,12 +23,16 @@
         <Chronometer
             android:id="@+id/countdown"
             style="@style/WidgetInfo.Dark"
+            android:fontFamily="sans-serif"
+            android:textStyle="bold"
             android:layout_gravity="end" />
 
         <!-- Lies on the view above, to write its separators as colons: see WidgetContent.colons. -->
         <TextView
             android:id="@+id/colons"
             style="@style/WidgetInfo.Dark"
+            android:fontFamily="sans-serif"
+            android:textStyle="bold"
             android:layout_gravity="end"
             android:importantForAccessibility="no"
             android:shadowColor="@android:color/transparent" />

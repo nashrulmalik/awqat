@@ -1288,17 +1288,30 @@ class ScreenshotTest {
         card("hour_clear_light", hour = 11, minute = 20, style = WidgetStyle.CLEAR, light = true)
     }
 
+    /** With the colon on the point that Indonesian has there. */
     @Test
-    fun cardCountsDownInBold() {
-        for (style in listOf(WidgetStyle.SOLID, WidgetStyle.CLEAR)) for (hour in listOf(9, 11)) {
-            val view = card("bold_${style}_$hour", hour = hour, minute = 20, style = style)
-            val (ticking, colons) = listOf(R.id.countdown, R.id.colons).map { view.findViewById<TextView>(it) }
-            assertTrue(ticking.typeface.isBold && colons.typeface.isBold && !view.findViewById<TextView>(R.id.target).typeface.isBold)
-            assertTrue(ticking.text.contains('.') && colons.isVisible)
+    fun allWidgetsCountDownInBold() {
+        settings()
+        val density = context.resources.displayMetrics.density
+        for (kind in WidgetKind.entries) for (style in listOf(WidgetStyle.SOLID, WidgetStyle.CLEAR)) for (hour in listOf(9, 11)) {
+            val now = LocalDate.of(2027, 1, 8).atTime(hour, 20).atZone(ZoneId.of("Asia/Jakarta")).toInstant()
+            val size = SizeF(340f, when (kind) { WidgetKind.SUN -> 290f; WidgetKind.DIAL -> 190f; else -> 90f })
+            val view = kind.preview(context, now, size, WidgetOptions(style, sunrise = false, dhuha = false)).apply(context, FrameLayout(context))
+            val (w, h) = listOf(size.width, size.height).map { View.MeasureSpec.makeMeasureSpec((it * density).toInt(), View.MeasureSpec.EXACTLY) }
+            view.measure(w, h)
+            view.layout(0, 0, view.measuredWidth, view.measuredHeight)
+            save("bold_${kind}_${style}_$hour", draw(view))
+            val about = "$kind $style $hour"
+            val ticking = view.findViewById<TextView>(R.id.countdown) ?: view.findViewById(R.id.left)
+            val colons = view.findViewById<TextView>(R.id.colons)
+            assertTrue(about, ticking.typeface.isBold && colons.typeface.isBold)
+            for (id in listOf(R.id.target, R.id.left_unit)) view.findViewById<TextView>(id)?.let { assertFalse(about, it.typeface.isBold) }
+            assertEquals(about, ticking.text.contains('.'), colons.isVisible)
+            if (!colons.isVisible) continue
             val at = ticking.text.indexOf('.')
             fun middle(t: TextView) = t.left + t.layout.getPrimaryHorizontal(at) + t.paint.measureText(t.text, at, at + 1) / 2
-            assertEquals(middle(ticking), middle(colons), 0.6f)
-            assertEquals(ticking.top + ticking.baseline, colons.top + colons.baseline)
+            assertEquals(about, middle(ticking), middle(colons), 0.6f)
+            assertEquals(about, ticking.top + ticking.baseline, colons.top + colons.baseline)
         }
     }
 
@@ -1385,7 +1398,9 @@ class ScreenshotTest {
                 if (kind.canShowPlace) {
                     // The date, since at the smallest size the place itself gives way to a long name, such as Maghrib.
                     fun date(widget: Int) = shadow.getViewFor(widget).findViewById<View>(R.id.date)
-                    assertTrue("$kind", date(other).isShownIn())
+                    // Shortly before sunrise the smallest card says what it counts down to instead.
+                    val target = if (kind == WidgetKind.CARD) shadow.getViewFor(other).findViewById<View>(R.id.target) else null
+                    assertTrue("$kind", date(other).isShownIn() || target?.isShownIn() == true)
                     assertFalse("$kind", date(id)?.isShownIn() == true)
                 }
                 tap(R.string.widget_reset)

@@ -72,12 +72,12 @@ class DialWidget : AwqatWidget() {
             if (content.lastHour) {
                 content.countDown(views, R.id.left)
                 content.colons(views)
-                for (id in listOf(R.id.left, R.id.colons)) size(id, content.widestSeconds, MEDIUM, 0.54f, 0.12f)
+                for (id in listOf(R.id.left, R.id.colons)) size(id, content.widestSeconds, BOLD, 0.54f, 0.12f)
             } else {
                 val left = content.left.joinToString(" ")
                 views.setViewVisibility(R.id.colons, View.GONE)
                 content.stand(views, R.id.left, left)
-                size(R.id.left, left, MEDIUM, 0.54f, 0.1f)
+                size(R.id.left, left, BOLD, 0.54f, 0.1f)
             }
             views.setViewVisibility(R.id.left, View.VISIBLE)
             if (!options.countdown) {

@@ -81,13 +81,14 @@ internal class WidgetContent(context: Context, now: Instant, options: WidgetOpti
     /**
      * Android writes 29.45 where the phone's language has points in its times, which looks like one of the prayer times.
      * The point lies where the lower dot of a colon does, so that a colon over it makes 29:45. All else is invisible.
+     * At a large [size], in pixels, it should be the true one, since the widths of letters are rounded.
      */
-    fun colons(views: RemoteViews, before: String = "", font: Typeface = MEDIUM) {
+    fun colons(views: RemoteViews, before: String = "", font: Typeface = BOLD, size: Float = 100f) {
         val shown = countsWithPoints(text)
         views.setViewVisibility(R.id.colons, if (shown) View.VISIBLE else View.GONE)
         if (!shown) return
         val line = SpannableStringBuilder(before + if (lastHour) "00:00" else "0".repeat(if (remaining.toHours() < 10) 1 else 2) + ":00:00")
-        val asWide = width(".", font) / width(":", font)
+        val asWide = width(".", font, size) / width(":", font, size)
         for (i in line.indices) {
             if (i < before.length || line[i] != ':') {
                 line.setSpan(ForegroundColorSpan(Color.TRANSPARENT), i, i + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
@@ -218,8 +219,8 @@ internal val MEDIUM = Typeface.create("sans-serif-medium", Typeface.NORMAL)
 internal val BOLD = Typeface.create("sans-serif", Typeface.BOLD)
 
 /** For a text size of 1. */
-internal fun width(text: String, font: Typeface) =
-    Paint().apply { typeface = font; textSize = 100f }.measureText(text) / 100
+internal fun width(text: String, font: Typeface, measured: Float = 100f) =
+    Paint().apply { typeface = font; textSize = measured }.measureText(text) / measured
 
 internal fun smallUnits(line: String) = SpannableStringBuilder(line).apply {
     var from = 0

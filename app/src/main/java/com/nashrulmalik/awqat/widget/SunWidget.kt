@@ -92,7 +92,7 @@ class SunWidget : AwqatWidget() {
 
             val header = height * HEADER
             val left = if (content.lastHour) content.widestSeconds else content.left.joinToString(" ")
-            val leftWidth = width(left, MEDIUM)
+            val leftWidth = width(left, BOLD)
             val leftSize = minOf(header * 0.3f, (width * 0.4f - 2 * PILL_PADDING) / leftWidth, MOST_LEFT * scale)
             if (content.lastHour) {
                 content.countDown(views, R.id.left)

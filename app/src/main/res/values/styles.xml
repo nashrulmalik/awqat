@@ -244,12 +244,14 @@
         <item name="android:alpha">0.25</item>
     </style>
 
+    <!-- Countdowns are bold, since in some phones' own fonts a medium weight looks like the regular one. -->
     <style name="RingLeft">
         <item name="android:fontFeatureSettings">tnum</item>
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:fallbackLineSpacing">false</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textStyle">bold</item>
         <item name="android:includeFontPadding">false</item>
         <item name="android:maxLines">1</item>
         <item name="android:textColor">@color/widget_time</item>
@@ -257,7 +259,7 @@
     </style>
 
     <style name="RingLeft.Unit">
-        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textStyle">normal</item>
         <item name="android:textColor">@color/widget_name</item>
     </style>
 
@@ -281,7 +283,8 @@
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:background">@drawable/widget_next</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textStyle">bold</item>
         <item name="android:maxLines">1</item>
         <item name="android:paddingHorizontal">14dp</item>
         <item name="android:paddingVertical">5dp</item>
@@ -338,7 +341,8 @@
 
     <style name="DialText.Left">
         <item name="android:fontFeatureSettings">tnum</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/widget_next</item>
     </style>
 

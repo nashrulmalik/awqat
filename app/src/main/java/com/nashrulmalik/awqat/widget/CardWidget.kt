@@ -155,8 +155,7 @@ class CardWidget : AwqatWidget() {
             var left = room
             if (options.countdown) {
                 content.countDown(views, R.id.countdown)
-                // In some phones' own fonts a medium weight looks like the regular one of the words before it.
-                content.colons(views, font = BOLD)
+                content.colons(views)
                 left -= wide(content.widestCountdown, true) + GAP
             } else {
                 for (id in listOf(R.id.countdown, R.id.colons)) show(id, false)

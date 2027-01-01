@@ -106,12 +106,12 @@ class RingWidget : AwqatWidget() {
             if (content.lastHour) {
                 content.countDown(views, R.id.left)
                 content.colons(views)
-                for (id in listOf(R.id.left, R.id.colons)) size(id, width(content.widestSeconds, MEDIUM), 0.63f, 0.3f)
+                for (id in listOf(R.id.left, R.id.colons)) size(id, width(content.widestSeconds, BOLD), 0.63f, 0.3f)
             } else {
                 views.setViewVisibility(R.id.colons, View.GONE)
                 content.stand(views, R.id.left, smallUnits(content.hours))
                 val (digits, unit) = content.hours.partition(Char::isDigit)
-                size(R.id.left, width(digits, MEDIUM) + UNIT * width(unit, MEDIUM), 0.62f, 0.28f)
+                size(R.id.left, width(digits, BOLD) + UNIT * width(unit, BOLD), 0.62f, 0.28f)
             }
             views.setViewVisibility(R.id.left, View.VISIBLE)
             val below = content.minutesBeyond.takeUnless { content.lastHour }
