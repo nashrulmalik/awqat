@@ -48,7 +48,8 @@
                 android:text="4:20" />
         </LinearLayout>
 
-        <LinearLayout style="@style/WidgetCell.Next">
+        <LinearLayout style="@style/WidgetCell.Next"
+            android:background="@drawable/row_next">
 
             <TextView
                 style="@style/WidgetName.Next"

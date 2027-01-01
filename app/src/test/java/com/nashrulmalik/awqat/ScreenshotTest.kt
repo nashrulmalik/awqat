@@ -683,6 +683,7 @@ class ScreenshotTest {
             .findViewById<ViewGroup>(android.R.id.background)
         val outer = (box.background as GradientDrawable).cornerRadius
         val inner = (box.getChildAt(0).background as GradientDrawable).cornerRadius
+        assertEquals(24 * context.resources.displayMetrics.density, outer, 0.01f)
         assertEquals(box.paddingLeft.toFloat(), outer - inner, 0.01f)
         assertEquals(box.paddingTop, box.paddingLeft)
     }

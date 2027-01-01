@@ -128,8 +128,8 @@ class PrayerWidget : AwqatWidget() {
             }
             val look = WidgetLook(context, now, options, lightWallpaper)
             look.setBackground(
-                row, R.drawable.widget_background, R.drawable.widget_background_semi,
-                R.drawable.widget_outline_light, R.drawable.widget_outline_dark,
+                row, R.drawable.card_panel, R.drawable.row_background_semi,
+                R.drawable.card_outline_light, R.drawable.card_outline_dark,
             )
             look.paint(row, Part.BOX, boxes = listOf(android.R.id.background))
             row.removeAllViews(android.R.id.background)
@@ -170,6 +170,7 @@ class PrayerWidget : AwqatWidget() {
                 }
                 cell.setTextViewText(R.id.time, c.time)
                 if (!here) look.colour(cell, listOf(R.id.name, R.id.time))
+                if (here) cell.setInt(R.id.highlight, "setBackgroundResource", R.drawable.row_next)
                 look.paintCell(cell, here)
                 if (large != null) {
                     cell.setTextViewTextSize(R.id.time, TypedValue.COMPLEX_UNIT_DIP, large.time)

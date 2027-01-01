@@ -9,4 +9,7 @@
     <!-- The card is less round. Its highlight lies 8dp inside it. -->
     <dimen name="card_radius">24dp</dimen>
     <dimen name="card_inner_radius">16dp</dimen>
+
+    <!-- The five times in a row have the card's corners, and their highlight lies 4dp inside. -->
+    <dimen name="row_inner_radius">20dp</dimen>
 </resources>
