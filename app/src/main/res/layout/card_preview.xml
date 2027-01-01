@@ -87,6 +87,8 @@
 
         <TextView
             style="@style/RingLeft"
+            android:fontFamily="sans-serif"
+            android:textStyle="bold"
             android:text="1:23:45" />
     </LinearLayout>
 </LinearLayout>

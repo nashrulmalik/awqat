@@ -147,7 +147,7 @@ class CardWidget : AwqatWidget() {
         private fun footer(
             views: RemoteViews, content: WidgetContent, options: WidgetOptions, now: Instant, room: Float, info: Float, density: Float,
         ) {
-            fun wide(text: String, bold: Boolean = false) = width(text, if (bold) MEDIUM else REGULAR) * info + 1
+            fun wide(text: String, bold: Boolean = false) = width(text, if (bold) BOLD else REGULAR) * info + 1
             fun show(id: Int, shown: Boolean) = views.setViewVisibility(id, if (shown) View.VISIBLE else View.GONE)
             for (id in listOf(R.id.place, R.id.date, R.id.target, R.id.countdown, R.id.colons)) {
                 views.setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_DIP, info)
@@ -155,7 +155,8 @@ class CardWidget : AwqatWidget() {
             var left = room
             if (options.countdown) {
                 content.countDown(views, R.id.countdown)
-                content.colons(views)
+                // In some phones' own fonts a medium weight looks like the regular one of the words before it.
+                content.colons(views, font = BOLD)
                 left -= wide(content.widestCountdown, true) + GAP
             } else {
                 for (id in listOf(R.id.countdown, R.id.colons)) show(id, false)

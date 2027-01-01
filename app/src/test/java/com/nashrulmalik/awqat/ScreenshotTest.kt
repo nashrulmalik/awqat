@@ -1288,6 +1288,20 @@ class ScreenshotTest {
         card("hour_clear_light", hour = 11, minute = 20, style = WidgetStyle.CLEAR, light = true)
     }
 
+    @Test
+    fun cardCountsDownInBold() {
+        for (style in listOf(WidgetStyle.SOLID, WidgetStyle.CLEAR)) for (hour in listOf(9, 11)) {
+            val view = card("bold_${style}_$hour", hour = hour, minute = 20, style = style)
+            val (ticking, colons) = listOf(R.id.countdown, R.id.colons).map { view.findViewById<TextView>(it) }
+            assertTrue(ticking.typeface.isBold && colons.typeface.isBold && !view.findViewById<TextView>(R.id.target).typeface.isBold)
+            assertTrue(ticking.text.contains('.') && colons.isVisible)
+            val at = ticking.text.indexOf('.')
+            fun middle(t: TextView) = t.left + t.layout.getPrimaryHorizontal(at) + t.paint.measureText(t.text, at, at + 1) / 2
+            assertEquals(middle(ticking), middle(colons), 0.6f)
+            assertEquals(ticking.top + ticking.baseline, colons.top + colons.baseline)
+        }
+    }
+
     @Test @Config(qualifiers = "in-night-xhdpi") fun cardAtNight() { card("dark"); card("hour_dark", hour = 11, minute = 20) }
     @Test @Config(qualifiers = "ar-ldrtl-night-xhdpi") fun cardInArabic() { card("ar"); card("ar_fajr", hour = 4, minute = 30) }
     @Test @Config(sdk = [29]) fun cardOnAndroid10() { card("29"); card("29_clear", style = WidgetStyle.CLEAR) }

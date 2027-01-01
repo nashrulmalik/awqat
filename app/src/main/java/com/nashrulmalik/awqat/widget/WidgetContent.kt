@@ -215,6 +215,7 @@ internal fun rings(until: Instant, now: Instant, pixels: Int = PIXELS, stroke: F
 
 internal val REGULAR = Typeface.create("sans-serif", Typeface.NORMAL)
 internal val MEDIUM = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+internal val BOLD = Typeface.create("sans-serif", Typeface.BOLD)
 
 /** For a text size of 1. */
 internal fun width(text: String, font: Typeface) =
