@@ -322,7 +322,11 @@ private fun AlarmFields(
                     alarm.time == time,
                     { onChange(alarm.copy(time = time, offset = if (toExact) 0 else alarm.offset)) },
                     contentPadding = PaddingValues(horizontal = 12.dp),
-                ) { Text(stringResource(time.nameRes())) }
+                ) {
+                    val name = stringResource(time.nameRes())
+                    val short = if (time == AlarmTime.NIGHT_LAST_THIRD) stringResource(R.string.night_last_third_short) else name
+                    Text(short, if (short == name) Modifier else Modifier.clearAndSetSemantics { contentDescription = name })
+                }
             }
         }
         if (side != 0) {

@@ -239,6 +239,16 @@ class ScreenshotTest {
     @Test @Config(qualifiers = "in-w392dp-h750dp-xhdpi")
     fun alarmEditor() = editor("alarm_editor")
 
+    /** Also on a narrow phone. The short name is read aloud in full. */
+    @Test @Config(qualifiers = "in-w360dp-h750dp-xhdpi")
+    fun alarmNightTimesShareALine() {
+        editor("alarm_editor_narrow")
+        val (middle, last) = listOf(compose.onNodeWithText("Pertengahan malam"), compose.onNodeWithContentDescription("Sepertiga malam terakhir"))
+            .map { it.fetchSemanticsNode().boundsInRoot }
+        assertEquals(middle.top, last.top, 1f)
+        assertTrue(last.left > middle.right)
+    }
+
     @Test @Config(qualifiers = "de-w360dp-h640dp-xhdpi")
     fun alarmEditorGerman() = editor("alarm_editor_de")
 
@@ -360,7 +370,7 @@ class ScreenshotTest {
     @Test @Config(qualifiers = "in-w392dp-h850dp-xhdpi")
     fun alarmAtNight() {
         editor("alarm_night_before")
-        compose.onNodeWithText("Sepertiga malam terakhir").performScrollTo().performClick()
+        compose.onNodeWithContentDescription("Sepertiga malam terakhir").performScrollTo().performClick()
         compose.waitForIdle()
         save("alarm_night", draw(compose.activity.window.decorView))
         compose.onNodeWithText("Simpan").performClick()

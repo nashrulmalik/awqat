@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name" translatable="false">Awqat</string>
     <string name="fajr">Fajr</string>
     <string name="sunrise">Sunrise</string>
@@ -133,6 +133,8 @@
     <string name="starts_in">Starts in</string>
     <string name="night_middle">Middle of the night</string>
     <string name="night_last_third">Last third of the night</string>
+    <!-- On its button. Only where the full name, in the language in use, is too long for that. -->
+    <string name="night_last_third_short" tools:ignore="MissingTranslation">@string/night_last_third</string>
     <string name="alarm_side_at">At</string>
     <string name="alarm_missed">Missed alarm</string>
     <string name="hijri_date">Hijri date</string>

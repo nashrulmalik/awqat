@@ -132,6 +132,7 @@
     <string name="starts_in">Tiba dalam</string>
     <string name="night_middle">Pertengahan malam</string>
     <string name="night_last_third">Sepertiga malam terakhir</string>
+    <string name="night_last_third_short">1/3 malam terakhir</string>
     <string name="alarm_side_at">Saat</string>
     <string name="alarm_missed">Alarm terlewat</string>
     <string name="hijri_date">Tanggal Hijriah</string>
