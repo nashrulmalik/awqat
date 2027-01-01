@@ -249,6 +249,14 @@ class ScreenshotTest {
         assertTrue(last.left > middle.right)
     }
 
+    @Test @Config(qualifiers = "in-w430dp-h900dp-xhdpi")
+    fun alarmTimesAreInThreeLines() {
+        editor("alarm_editor_wide")
+        fun line(vararg names: String) = names.map { compose.onNode(hasText(it) and hasClickAction()).fetchSemanticsNode().boundsInRoot.top }.distinct().single()
+        val lines = listOf(line("Imsak", "Subuh", "Terbit", "Dhuha"), line("Dzuhur", "Ashar", "Maghrib", "Isya"), line("Pertengahan malam"))
+        assertEquals(lines.sorted().distinct(), lines)
+    }
+
     @Test @Config(qualifiers = "de-w360dp-h640dp-xhdpi")
     fun alarmEditorGerman() = editor("alarm_editor_de")
 

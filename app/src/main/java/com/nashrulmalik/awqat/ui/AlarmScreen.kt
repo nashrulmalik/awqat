@@ -313,19 +313,24 @@ private fun AlarmFields(
                 ) { Text(stringResource(text), maxLines = 1) }
             }
         }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            val times = AlarmTime.entries.filter { it != AlarmTime.IMSAK || settings.hasImsak || alarm.time == it }
-            times.forEach { time ->
-                // An offset meant for a prayer makes no sense here, where most want the time itself.
-                val toExact = time.prayer == null && alarm.time.prayer != null
-                ToggleButton(
-                    alarm.time == time,
-                    { onChange(alarm.copy(time = time, offset = if (toExact) 0 else alarm.offset)) },
-                    contentPadding = PaddingValues(horizontal = 12.dp),
-                ) {
-                    val name = stringResource(time.nameRes())
-                    val short = if (time == AlarmTime.NIGHT_LAST_THIRD) stringResource(R.string.night_last_third_short) else name
-                    Text(short, if (short == name) Modifier else Modifier.clearAndSetSemantics { contentDescription = name })
+        val times = AlarmTime.entries.filter { it != AlarmTime.IMSAK || settings.hasImsak || alarm.time == it }
+        // A line each for the morning, the rest of the day and the night, or more where the names are long.
+        val (night, day) = times.partition { it == AlarmTime.NIGHT_MIDDLE || it == AlarmTime.NIGHT_LAST_THIRD }
+        val (morning, later) = day.partition { it < AlarmTime.DHUHR }
+        Column {
+            for (group in listOf(morning, later, night)) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                group.forEach { time ->
+                    // An offset meant for a prayer makes no sense here, where most want the time itself.
+                    val toExact = time.prayer == null && alarm.time.prayer != null
+                    ToggleButton(
+                        alarm.time == time,
+                        { onChange(alarm.copy(time = time, offset = if (toExact) 0 else alarm.offset)) },
+                        contentPadding = PaddingValues(horizontal = 12.dp),
+                    ) {
+                        val name = stringResource(time.nameRes())
+                        val short = if (time == AlarmTime.NIGHT_LAST_THIRD) stringResource(R.string.night_last_third_short) else name
+                        Text(short, if (short == name) Modifier else Modifier.clearAndSetSemantics { contentDescription = name })
+                    }
                 }
             }
         }
