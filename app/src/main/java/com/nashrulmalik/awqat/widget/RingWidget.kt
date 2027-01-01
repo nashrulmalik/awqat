@@ -56,7 +56,7 @@ class RingWidget : AwqatWidget() {
             val content = WidgetContent(context, now, options)
             val name = content.name
             val time = content.time
-            val look = WidgetLook(options.style, lightWallpaper)
+            val look = WidgetLook(context, now, options.style, lightWallpaper)
             val views = RemoteViews(context.packageName, look.layout(R.layout.ring, R.layout.ring_clear))
             val density = context.resources.displayMetrics.density
             look.setBackground(
@@ -67,6 +67,10 @@ class RingWidget : AwqatWidget() {
                 views, listOf(R.id.name, R.id.time, R.id.place, R.id.date, R.id.left, R.id.colons, R.id.left_unit),
                 listOf(R.id.place_icon, R.id.date_icon, R.id.ring_track, R.id.ring_left),
             )
+            look.paint(views, Part.BOX, boxes = listOf(android.R.id.background))
+            look.paint(views, Part.NAME, listOf(R.id.name, R.id.place, R.id.date, R.id.left_unit), listOf(R.id.place_icon, R.id.date_icon))
+            look.paint(views, Part.TIME, listOf(R.id.time, R.id.left, R.id.colons))
+            look.paint(views, Part.NEXT, images = listOf(R.id.ring_track, R.id.ring_left))
 
             // In a high cell the ring must leave room for the text.
             val ring = if (options.countdown) minOf(size.height - 2 * PADDING, size.width * 0.3f) else 0f

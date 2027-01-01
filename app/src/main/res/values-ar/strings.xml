@@ -152,6 +152,7 @@
     <string name="ring_desc">وقت الصلاة القادمة مع حلقة للعد التنازلي</string>
     <string name="widget_style">خلفية الأداة</string>
     <string name="style_solid">معتمة</string>
+    <string name="style_app">مثل التطبيق</string>
     <string name="style_semi">شبه شفافة</string>
     <string name="style_clear">شفافة</string>
     <string name="sun">مسار الشمس</string>

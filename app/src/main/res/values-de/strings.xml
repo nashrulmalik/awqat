@@ -152,6 +152,7 @@
     <string name="ring_desc">Die nächste Gebetszeit mit einem Ring als Countdown</string>
     <string name="widget_style">Widget-Hintergrund</string>
     <string name="style_solid">Deckend</string>
+    <string name="style_app">Wie die App</string>
     <string name="style_semi">Halb­transparent</string>
     <string name="style_clear">Transparent</string>
     <string name="sun">Sonnenlauf</string>

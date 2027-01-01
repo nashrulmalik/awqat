@@ -2,6 +2,7 @@ package com.nashrulmalik.awqat.data
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.os.Build
 import androidx.core.content.edit
 import com.nashrulmalik.awqat.core.AlarmTime
 import com.nashrulmalik.awqat.core.CalcParams
@@ -9,16 +10,16 @@ import com.nashrulmalik.awqat.core.Method
 import com.nashrulmalik.awqat.core.Prayer
 import com.nashrulmalik.awqat.core.PrayerAlarm
 import com.nashrulmalik.awqat.core.Schedule
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import org.json.JSONArray
-import org.json.JSONObject
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.chrono.HijrahDate
 import java.time.temporal.ChronoField
 import java.util.TimeZone
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import org.json.JSONArray
+import org.json.JSONObject
 
 enum class SilentMode { VIBRATE, SILENT }
 
@@ -26,7 +27,14 @@ enum class SilentMode { VIBRATE, SILENT }
 enum class ThemeChoice { SYSTEM, SUN, LIGHT, DARK }
 
 /** The background of the widgets. */
-enum class WidgetStyle { SOLID, SEMI, CLEAR }
+/** [APP] has the colours of our own pages, sky and theme included. Widgets can be coloured like that since Android 12. */
+enum class WidgetStyle {
+    SOLID, APP, SEMI, CLEAR;
+
+    companion object {
+        val available get() = entries.filter { it != APP || Build.VERSION.SDK_INT >= Build.VERSION_CODES.S }
+    }
+}
 
 data class Settings(
     val place: Place,

@@ -152,6 +152,7 @@
     <string name="ring_desc">পরের নামাজের সময়, গোল কাউন্টডাউনসহ</string>
     <string name="widget_style">উইজেটের পটভূমি</string>
     <string name="style_solid">নিরেট</string>
+    <string name="style_app">অ্যাপের মতো</string>
     <string name="style_semi">আধা স্বচ্ছ</string>
     <string name="style_clear">স্বচ্ছ</string>
     <string name="sun">সূর্যের পথ</string>

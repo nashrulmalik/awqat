@@ -18,6 +18,8 @@ import com.nashrulmalik.awqat.data.WidgetOptions
 import com.nashrulmalik.awqat.data.WidgetOptionsStore
 import com.nashrulmalik.awqat.refresh
 import com.nashrulmalik.awqat.ui.AwqatTheme
+import com.nashrulmalik.awqat.ui.Sky
+import com.nashrulmalik.awqat.ui.SkyTheme
 import com.nashrulmalik.awqat.ui.WidgetEditor
 import com.nashrulmalik.awqat.ui.fillScreen
 import com.nashrulmalik.awqat.ui.rememberNow
@@ -38,11 +40,14 @@ class WidgetEditActivity : AppCompatActivity() {
             val settings by SettingsStore.get(this).flow.collectAsStateWithLifecycle()
             var own by remember { mutableStateOf(store[id]) }
             val now by rememberNow(Instant::now)
+            val sky = if (settings.sky) remember(settings, now) { Sky.at(now, settings.schedule) } else null
             AwqatTheme {
-                WidgetEditor(kind, kind.size(this, id), own ?: WidgetOptions(settings), own != null, now, ::finish) {
-                    own = it
-                    store[id] = it
-                    refresh(this, foreground = true)
+                SkyTheme(sky) {
+                    WidgetEditor(kind, kind.size(this, id), own ?: WidgetOptions(settings), own != null, now, ::finish) {
+                        own = it
+                        store[id] = it
+                        refresh(this, foreground = true)
+                    }
                 }
             }
         }

@@ -34,7 +34,7 @@ Tanpa iklan, akun, atau server.
 - **Widget jalur matahari** (4×3): matahari bergerak di lengkungan dari Subuh sampai Isya, di atas lima waktu sholat.
 - **Widget hitung mundur besar** (4×2): lingkaran besar yang menyusut selama satu jam terakhir, di samping daftar ringkas lima waktu.
 - **Widget kartu waktu sholat** (4×1): lima waktu, lokasi, tanggal, dan hitung mundur dalam satu kotak, dengan lingkaran menit selama satu jam terakhir. Tetap terbaca di wallpaper apa pun.
-- **Edit tiap widget**: tahan widgetnya, lalu ketuk ikon pensil, untuk memilih latar, waktu tambahan, serta tampil tidaknya lokasi, tanggal, dan hitung mundur.
+- **Edit tiap widget**: tahan widgetnya, lalu ketuk ikon pensil, untuk memilih latar (bisa juga mengikuti warna aplikasi, yang berganti tiap waktu sholat), waktu tambahan, serta tampil tidaknya lokasi, tanggal, dan hitung mundur.
 - **Tablet dan foldable**: menu di samping, dan dua kolom kalau layarnya cukup lebar.
 - **Latar langit**: langit dengan siluet masjid yang berubah dari fajar sampai malam, dan warna seluruh aplikasi ikut berganti. Bisa dimatikan dari setelan.
 - **Senyap otomatis** saat masuk waktu, atau pada jam yang disematkan, lalu suara dikembalikan.

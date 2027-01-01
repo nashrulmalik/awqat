@@ -982,7 +982,8 @@ class ScreenshotTest {
         settings()
         compose.setContent { AwqatTheme { AwqatRoot(Tab.SETTINGS) } }
         for ((label, style, opacity) in listOf(
-            Triple("Semi transparan", WidgetStyle.SEMI, 0.8f), Triple("Transparan", WidgetStyle.CLEAR, 0f), Triple("Solid", WidgetStyle.SOLID, 1f),
+            Triple("Semi transparan", WidgetStyle.SEMI, 0.8f), Triple("Transparan", WidgetStyle.CLEAR, 0f),
+            Triple("Ikuti aplikasi", WidgetStyle.APP, 1f), Triple("Solid", WidgetStyle.SOLID, 1f),
         )) {
             compose.onNodeWithText(label).performScrollTo().performClick()
             compose.waitForIdle()

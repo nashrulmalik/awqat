@@ -37,7 +37,7 @@ class AwqatApp : Application() {
     }
 }
 
-/** The night mode of our activities. The widgets keep following the phone, like the rest of the home screen. */
+/** The night mode of our activities. The widgets follow the phone, like the rest of the home screen, unless they are to look like the app. */
 fun Settings.nightMode(now: Instant): Int = when (theme) {
     ThemeChoice.SYSTEM -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
     ThemeChoice.LIGHT -> AppCompatDelegate.MODE_NIGHT_NO

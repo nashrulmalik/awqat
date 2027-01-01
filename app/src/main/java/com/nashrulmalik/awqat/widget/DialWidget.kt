@@ -40,7 +40,7 @@ class DialWidget : AwqatWidget() {
             options: WidgetOptions = defaultOptions(context),
         ): RemoteViews {
             val content = WidgetContent(context, now, options)
-            val look = WidgetLook(options.style, lightWallpaper)
+            val look = WidgetLook(context, now, options.style, lightWallpaper)
             val views = RemoteViews(context.packageName, look.layout(R.layout.dial, R.layout.dial_clear))
             val density = context.resources.displayMetrics.density
             look.setBackground(
@@ -50,6 +50,10 @@ class DialWidget : AwqatWidget() {
             look.colour(
                 views, listOf(R.id.name, R.id.time, R.id.left, R.id.colons), listOf(R.id.ring_track, R.id.ring_left),
             )
+            look.paint(views, Part.BOX, boxes = listOf(android.R.id.background))
+            look.paint(views, Part.NAME, listOf(R.id.name))
+            look.paint(views, Part.TIME, listOf(R.id.time))
+            look.paint(views, Part.NEXT, listOf(R.id.left, R.id.colons), listOf(R.id.ring_track, R.id.ring_left))
 
             val width = size.width - 2 * PADDING
             val height = size.height - 2 * PADDING
@@ -101,6 +105,7 @@ class DialWidget : AwqatWidget() {
                 line.setTextViewTextSize(R.id.name, TypedValue.COMPLEX_UNIT_DIP, time * 0.82f)
                 line.setTextViewTextSize(R.id.time, TypedValue.COMPLEX_UNIT_DIP, time)
                 if (!next) look.colour(line, listOf(R.id.name, R.id.time))
+                look.paintCell(line, next)
                 views.addView(R.id.cells, line)
             }
             views.setDirection(content.rtl)

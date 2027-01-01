@@ -152,6 +152,7 @@
     <string name="ring_desc">次の礼拝時刻と、円形のカウントダウン</string>
     <string name="widget_style">ウィジェットの背景</string>
     <string name="style_solid">不透明</string>
+    <string name="style_app">アプリに合わせる</string>
     <string name="style_semi">半透明</string>
     <string name="style_clear">透明</string>
     <string name="sun">太陽の道</string>

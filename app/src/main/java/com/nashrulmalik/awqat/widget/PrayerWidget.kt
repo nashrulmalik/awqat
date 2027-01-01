@@ -126,11 +126,12 @@ class PrayerWidget : AwqatWidget() {
                 if (scale != null) header.enlarge(scale, R.id.header_row, HEADER, listOf(R.id.place, R.id.date), listOf(R.id.place_icon, R.id.date_icon))
                 row.addView(R.id.header, header)
             }
-            val look = WidgetLook(options.style, lightWallpaper)
+            val look = WidgetLook(context, now, options.style, lightWallpaper)
             look.setBackground(
                 row, R.drawable.widget_background, R.drawable.widget_background_semi,
                 R.drawable.widget_outline_light, R.drawable.widget_outline_dark,
             )
+            look.paint(row, Part.BOX, boxes = listOf(android.R.id.background))
             row.removeAllViews(android.R.id.background)
             // The launcher counts down by itself. Only the bar needs redrawing.
             val end = SystemClock.elapsedRealtime() + Duration.between(now, until).toMillis()
@@ -140,6 +141,7 @@ class PrayerWidget : AwqatWidget() {
                     context.packageName, if (lightWallpaper) R.layout.widget_footer_dark else R.layout.widget_footer,
                 )
                 footer.setProgressBar(R.id.remaining, 1000, content.part, false)
+                look.paintBar(footer, R.id.remaining)
                 footer.setTextViewText(R.id.target, content.target)
                 footer.setChronometerCountDown(R.id.countdown, true)
                 footer.setChronometer(R.id.countdown, end, null, true)
@@ -168,6 +170,7 @@ class PrayerWidget : AwqatWidget() {
                 }
                 cell.setTextViewText(R.id.time, c.time)
                 if (!here) look.colour(cell, listOf(R.id.name, R.id.time))
+                look.paintCell(cell, here)
                 if (large != null) {
                     cell.setTextViewTextSize(R.id.time, TypedValue.COMPLEX_UNIT_DIP, large.time)
                     cell.setTextViewTextSize(R.id.name, TypedValue.COMPLEX_UNIT_DIP, large.name)

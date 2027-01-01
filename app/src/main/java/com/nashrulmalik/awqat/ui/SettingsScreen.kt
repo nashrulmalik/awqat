@@ -407,47 +407,60 @@ private fun ModePicker(mode: SilentMode, onChange: (SilentMode) -> Unit) {
 /** Each style as a small widget on a wallpaper. */
 @Composable
 internal fun WidgetStylePicker(chosen: WidgetStyle, onChange: (WidgetStyle) -> Unit) {
-    Row(Modifier.padding(top = 8.dp).selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        for (style in WidgetStyle.entries) {
-            val selected = style == chosen
-            Column(
-                Modifier.weight(1f).clip(MaterialTheme.shapes.large)
-                    .selectable(selected, role = Role.RadioButton) { onChange(style) }.padding(4.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                val border = if (selected) MaterialTheme.colorScheme.primary else Color.Transparent
-                Box(
-                    Modifier.fillMaxWidth().height(72.dp).border(3.dp, border, MaterialTheme.shapes.large).padding(5.dp)
-                        .clip(MaterialTheme.shapes.medium).background(PREVIEW_WALLPAPER).padding(horizontal = 6.dp),
-                    Alignment.Center,
+    // Four beside each other would be too narrow for their names.
+    val styles = WidgetStyle.available
+    Column(Modifier.padding(top = 8.dp).selectableGroup(), Arrangement.spacedBy(4.dp)) {
+        for (row in styles.chunked(if (styles.size == 4) 2 else 3)) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            for (style in row) {
+                val selected = style == chosen
+                Column(
+                    Modifier.weight(1f).clip(MaterialTheme.shapes.large)
+                        .selectable(selected, role = Role.RadioButton) { onChange(style) }.padding(4.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    val clear = style == WidgetStyle.CLEAR
-                    val background = when (style) {
-                        WidgetStyle.SOLID -> colorResource(R.color.widget_background)
-                        WidgetStyle.SEMI -> colorResource(R.color.widget_background_semi)
-                        WidgetStyle.CLEAR -> Color.Transparent
-                    }
-                    Row(
-                        Modifier.fillMaxWidth().height(32.dp).background(background, CircleShape)
-                            .border(1.dp, if (clear) Color.White.copy(alpha = 0.7f) else Color.Transparent, CircleShape)
-                            .padding(start = 10.dp, end = 5.dp),
-                        verticalAlignment = Alignment.CenterVertically,
+                    val border = if (selected) MaterialTheme.colorScheme.primary else Color.Transparent
+                    Box(
+                        Modifier.fillMaxWidth().height(72.dp).border(3.dp, border, MaterialTheme.shapes.large).padding(5.dp)
+                            .clip(MaterialTheme.shapes.medium).background(PREVIEW_WALLPAPER).padding(horizontal = 6.dp),
+                        Alignment.Center,
                     ) {
-                        // Lines instead of text, since there is no room for it on a narrow screen.
-                        val line = if (clear) Color.White else colorResource(R.color.widget_time)
-                        Column(Modifier.weight(1f).padding(end = 6.dp), Arrangement.spacedBy(4.dp)) {
-                            Box(Modifier.fillMaxWidth(0.9f).height(6.dp).background(line, CircleShape))
-                            Box(Modifier.fillMaxWidth(0.6f).height(3.dp).background(line.copy(alpha = 0.7f), CircleShape))
+                        val clear = style == WidgetStyle.CLEAR
+                        val background = when (style) {
+                            WidgetStyle.SOLID -> colorResource(R.color.widget_background)
+                            WidgetStyle.APP -> MaterialTheme.colorScheme.surfaceContainer
+                            WidgetStyle.SEMI -> colorResource(R.color.widget_background_semi)
+                            WidgetStyle.CLEAR -> Color.Transparent
                         }
-                        val ring = if (clear) Color.White else colorResource(R.color.widget_next)
-                        Box(Modifier.size(20.dp).border(3.dp, ring, CircleShape))
+                        Row(
+                            Modifier.fillMaxWidth().height(32.dp).background(background, CircleShape)
+                                .border(1.dp, if (clear) Color.White.copy(alpha = 0.7f) else Color.Transparent, CircleShape)
+                                .padding(start = 10.dp, end = 5.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            // Lines instead of text, since there is no room for it on a narrow screen.
+                            val line = when (style) {
+                                WidgetStyle.CLEAR -> Color.White
+                                WidgetStyle.APP -> MaterialTheme.colorScheme.onSurface
+                                else -> colorResource(R.color.widget_time)
+                            }
+                            Column(Modifier.weight(1f).padding(end = 6.dp), Arrangement.spacedBy(4.dp)) {
+                                Box(Modifier.fillMaxWidth(0.9f).height(6.dp).background(line, CircleShape))
+                                Box(Modifier.fillMaxWidth(0.6f).height(3.dp).background(line.copy(alpha = 0.7f), CircleShape))
+                            }
+                            val ring = when (style) {
+                                WidgetStyle.CLEAR -> Color.White
+                                WidgetStyle.APP -> MaterialTheme.colorScheme.primary
+                                else -> colorResource(R.color.widget_next)
+                            }
+                            Box(Modifier.size(20.dp).border(3.dp, ring, CircleShape))
+                        }
                     }
+                    Text(
+                        stringResource(style.nameRes()), Modifier.padding(top = 4.dp), textAlign = TextAlign.Center,
+                        color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.labelMedium.copy(hyphens = Hyphens.Auto),
+                    )
                 }
-                Text(
-                    stringResource(style.nameRes()), Modifier.padding(top = 4.dp), textAlign = TextAlign.Center,
-                    color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                    style = MaterialTheme.typography.labelMedium.copy(hyphens = Hyphens.Auto),
-                )
             }
         }
     }
@@ -457,6 +470,7 @@ internal val PREVIEW_WALLPAPER = Brush.linearGradient(listOf(Color(0xFF3F7FB8), 
 
 private fun WidgetStyle.nameRes() = when (this) {
     WidgetStyle.SOLID -> R.string.style_solid
+    WidgetStyle.APP -> R.string.style_app
     WidgetStyle.SEMI -> R.string.style_semi
     WidgetStyle.CLEAR -> R.string.style_clear
 }

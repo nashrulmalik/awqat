@@ -68,7 +68,7 @@ class SunWidget : AwqatWidget() {
             options: WidgetOptions = defaultOptions(context),
         ): RemoteViews {
             val content = WidgetContent(context, now, options)
-            val look = WidgetLook(options.style, lightWallpaper)
+            val look = WidgetLook(context, now, options.style, lightWallpaper)
             val views = RemoteViews(context.packageName, look.layout(R.layout.sun, R.layout.sun_clear))
             val density = context.resources.displayMetrics.density
             look.setBackground(
@@ -79,6 +79,11 @@ class SunWidget : AwqatWidget() {
                 views, listOf(R.id.name, R.id.time, R.id.place, R.id.date),
                 listOf(R.id.place_icon, R.id.date_icon, R.id.sun_passed, R.id.sun_ahead),
             )
+            look.paint(views, Part.BOX, boxes = listOf(android.R.id.background))
+            look.paint(views, Part.NAME, listOf(R.id.name, R.id.place, R.id.date), listOf(R.id.place_icon, R.id.date_icon))
+            look.paint(views, Part.TIME, listOf(R.id.time))
+            look.paint(views, Part.ON_NEXT, listOf(R.id.left, R.id.colons))
+            look.paint(views, Part.NEXT, images = listOf(R.id.sun_passed, R.id.sun_ahead), boxes = listOf(R.id.left))
             val width = size.width - 2 * PADDING
             val height = size.height - 2 * PADDING
 
@@ -139,6 +144,7 @@ class SunWidget : AwqatWidget() {
                 cell.setTextViewTextSize(R.id.name, TypedValue.COMPLEX_UNIT_DIP, name)
                 cell.setTextViewTextSize(R.id.time, TypedValue.COMPLEX_UNIT_DIP, time)
                 if (!next) look.colour(cell, listOf(R.id.name, R.id.time))
+                look.paintCell(cell, next)
                 views.addView(R.id.cells, cell)
             }
             views.setDirection(content.rtl)

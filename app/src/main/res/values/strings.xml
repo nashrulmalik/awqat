@@ -153,6 +153,7 @@
     <string name="ring_desc">The next prayer time, with a ring that counts down</string>
     <string name="widget_style">Widget background</string>
     <string name="style_solid">Solid</string>
+    <string name="style_app">Like the app</string>
     <string name="style_semi">Semi-transparent</string>
     <string name="style_clear">Transparent</string>
     <string name="sun">Sun path</string>

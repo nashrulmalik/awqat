@@ -152,6 +152,7 @@
     <string name="ring_desc">다음 예배 시간과 원형 카운트다운</string>
     <string name="widget_style">위젯 배경</string>
     <string name="style_solid">불투명</string>
+    <string name="style_app">앱과 동일</string>
     <string name="style_semi">반투명</string>
     <string name="style_clear">투명</string>
     <string name="sun">태양의 길</string>

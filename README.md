@@ -37,7 +37,7 @@ No ads, accounts or servers.
 - **Sun path widget** (4×3): the sun moves along a curve from Fajr to Isha, above the five prayer times.
 - **Large countdown widget** (4×2): a large ring that shrinks during the last hour, beside a short list of the five times.
 - **Prayer times card** (4×1): the five times, place, date and countdown in one box, with a ring for the minutes of the last hour. Readable on any wallpaper.
-- **Edit each widget**: touch and hold it, then tap the pencil, to choose its background, the extra times, and whether it shows the place and date and the countdown.
+- **Edit each widget**: touch and hold it, then tap the pencil, to choose its background (or the app's own colours, which change with the prayer times), the extra times, and whether it shows the place and date and the countdown.
 - **Tablets and foldables**: navigation at the side, and two panes when the window is wide enough.
 - **Sky background**: a sky with a mosque that changes from dawn to night, with colours throughout the app to match. It can be turned off in the settings.
 - **Auto silent** when a prayer starts, or at the pinned time, with the sound restored afterwards.

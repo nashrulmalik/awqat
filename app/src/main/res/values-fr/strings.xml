@@ -152,6 +152,7 @@
     <string name="ring_desc">La prochaine prière, avec un anneau de compte à rebours</string>
     <string name="widget_style">Fond du widget</string>
     <string name="style_solid">Opaque</string>
+    <string name="style_app">Comme l’appli</string>
     <string name="style_semi">Semi-transparent</string>
     <string name="style_clear">Transparent</string>
     <string name="sun">Course du soleil</string>

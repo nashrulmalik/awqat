@@ -152,6 +152,7 @@
     <string name="ring_desc">A próxima oração, com um anel de contagem regressiva</string>
     <string name="widget_style">Fundo do widget</string>
     <string name="style_solid">Sólido</string>
+    <string name="style_app">Como o app</string>
     <string name="style_semi">Semi­transparente</string>
     <string name="style_clear">Transparente</string>
     <string name="sun">Percurso do sol</string>

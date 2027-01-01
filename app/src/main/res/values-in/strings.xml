@@ -152,6 +152,7 @@
     <string name="ring_desc">Waktu sholat berikutnya, dengan lingkaran hitung mundur</string>
     <string name="widget_style">Latar widget</string>
     <string name="style_solid">Solid</string>
+    <string name="style_app">Ikuti aplikasi</string>
     <string name="style_semi">Semi transparan</string>
     <string name="style_clear">Transparan</string>
     <string name="sun">Jalur matahari</string>

@@ -152,6 +152,7 @@
     <string name="ring_desc">Sıradaki namaz vakti ve geri sayan bir halka</string>
     <string name="widget_style">Widget arka planı</string>
     <string name="style_solid">Düz</string>
+    <string name="style_app">Uygulama gibi</string>
     <string name="style_semi">Yarı saydam</string>
     <string name="style_clear">Saydam</string>
     <string name="sun">Güneşin yolu</string>

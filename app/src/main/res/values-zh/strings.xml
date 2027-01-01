@@ -152,6 +152,7 @@
     <string name="ring_desc">下一次礼拜时间，配有环形倒计时</string>
     <string name="widget_style">小组件背景</string>
     <string name="style_solid">不透明</string>
+    <string name="style_app">跟随应用</string>
     <string name="style_semi">半透明</string>
     <string name="style_clear">透明</string>
     <string name="sun">太阳轨迹</string>

@@ -104,7 +104,7 @@ private fun Preview(kind: WidgetKind, size: SizeF, options: WidgetOptions, now: 
     Modifier.fillMaxWidth().clip(MaterialTheme.shapes.extraLarge).background(PREVIEW_WALLPAPER).padding(16.dp),
     Alignment.Center,
 ) {
-    // Not the activity's: AppCompat's views refuse remote calls, and the widget follows the phone's theme, not the app's.
+    // Not the activity's: AppCompat's views refuse remote calls, and most widgets follow the phone's theme, not the app's.
     val app = LocalContext.current.applicationContext
     val views = remember(kind, size, options, now) { kind.preview(app, Instant.now(), size, options) }
     val scale = minOf(1f, maxWidth.value / size.width, MAX_HEIGHT / size.height)

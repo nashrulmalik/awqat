@@ -2,6 +2,7 @@
 
 package com.nashrulmalik.awqat.ui
 
+import android.content.Context
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -113,16 +114,19 @@ internal val TextStyle.evenDigits get() = copy(fontFeatureSettings = "tnum")
 @Composable
 fun rowColors() = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
 
+/** The phone's own colours, or ours before Android 12. */
+internal fun plainColors(context: Context, isDark: Boolean) = when {
+    Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
+        if (isDark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+    isDark -> dark
+    else -> light
+}
+
 @Composable
 fun AwqatTheme(content: @Composable () -> Unit) {
     val isDark = isSystemInDarkTheme()
     val context = LocalContext.current
-    val colors = when {
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
-            if (isDark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        isDark -> dark
-        else -> light
-    }
+    val colors = plainColors(context, isDark)
     val language = LocalConfiguration.current.locales[0].language
     val typography = remember(language) { typographyFor(language) }
     MaterialExpressiveTheme(colors, MotionScheme.expressive(), typography = typography, content = content)

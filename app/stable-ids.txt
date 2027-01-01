@@ -46,6 +46,7 @@ com.nashrulmalik.awqat:id/ring_left = 0x7f0a009f
 com.nashrulmalik.awqat:id/ring_track = 0x7f0a00a0
 com.nashrulmalik.awqat:id/root = 0x7f0a00a1
 com.nashrulmalik.awqat:id/space = 0x7f0a0120
+com.nashrulmalik.awqat:id/highlight = 0x7f0a0121
 com.nashrulmalik.awqat:id/sun = 0x7f0a00be
 com.nashrulmalik.awqat:id/sun_ahead = 0x7f0a00bf
 com.nashrulmalik.awqat:id/sun_passed = 0x7f0a00c0

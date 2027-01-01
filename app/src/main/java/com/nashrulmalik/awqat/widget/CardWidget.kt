@@ -80,7 +80,7 @@ class CardWidget : AwqatWidget() {
             options: WidgetOptions = defaultOptions(context),
         ): RemoteViews {
             val content = WidgetContent(context, now, options)
-            val look = WidgetLook(options.style, lightWallpaper)
+            val look = WidgetLook(context, now, options.style, lightWallpaper)
             val views = RemoteViews(context.packageName, look.layout(R.layout.card, R.layout.card_clear))
             val density = context.resources.displayMetrics.density
             look.setBackground(
@@ -94,6 +94,10 @@ class CardWidget : AwqatWidget() {
             look.colour(
                 views, listOf(R.id.place, R.id.date, R.id.target, R.id.countdown, R.id.colons), listOf(R.id.ring_track, R.id.ring_left),
             )
+            look.paint(views, Part.LOWER, boxes = listOf(android.R.id.background))
+            look.paint(views, Part.BOX, boxes = listOf(R.id.cells))
+            look.paint(views, Part.TIME, listOf(R.id.place, R.id.date, R.id.target, R.id.countdown, R.id.colons))
+            look.paint(views, Part.NEXT, images = listOf(R.id.ring_track, R.id.ring_left))
 
             val low = size.height < LOW
             val vertical = if (low) LOW_PADDING else PADDING
@@ -126,6 +130,7 @@ class CardWidget : AwqatWidget() {
                 cell.setTextViewTextSize(R.id.name, TypedValue.COMPLEX_UNIT_DIP, name)
                 cell.setTextViewTextSize(R.id.time, TypedValue.COMPLEX_UNIT_DIP, time)
                 if (!next) look.colour(cell, listOf(R.id.name, R.id.time))
+                look.paintCell(cell, next)
                 views.addView(R.id.cells, cell)
             }
             views.setDirection(content.rtl)

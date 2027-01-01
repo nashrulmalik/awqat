@@ -152,6 +152,7 @@
     <string name="ring_desc">下一次禮拜時間，配有環形倒數</string>
     <string name="widget_style">小工具背景</string>
     <string name="style_solid">不透明</string>
+    <string name="style_app">跟隨應用程式</string>
     <string name="style_semi">半透明</string>
     <string name="style_clear">透明</string>
     <string name="sun">太陽軌跡</string>
